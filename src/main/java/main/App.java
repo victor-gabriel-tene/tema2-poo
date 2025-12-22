@@ -3,6 +3,8 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import tickets.Ticket;
+import tickets.tickettypes.Bug;
 
 import java.io.File;
 import java.io.IOException;
