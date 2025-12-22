@@ -1,12 +1,11 @@
 package tickets.factories;
 
-import tickets.Ticket;
 import tickets.TicketFactory;
 import tickets.types.Bug;
 
-public class BugFactory extends TicketFactory {
+public class BugFactory extends TicketFactory<Bug> {
     @Override
-    public Ticket createTicket() {
+    public Bug createTicket() {
         return new Bug();
     }
 }

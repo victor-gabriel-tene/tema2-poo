@@ -1,12 +1,11 @@
 package tickets.factories;
 
-import tickets.Ticket;
 import tickets.TicketFactory;
 import tickets.types.FeatureRequest;
 
-public class FeatureRequestFactory extends TicketFactory {
+public class FeatureRequestFactory extends TicketFactory<FeatureRequest> {
     @Override
-    public Ticket createTicket() {
+    public FeatureRequest createTicket() {
         return new FeatureRequest();
     }
 }
