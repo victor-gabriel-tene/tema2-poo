@@ -2,10 +2,10 @@ package tickets.builders;
 
 import lombok.Getter;
 import tickets.TicketBuilder;
-import tickets.enums.Expertise;
-import tickets.enums.Impact;
-import tickets.enums.Priority;
-import tickets.enums.Status;
+import enums.Expertise;
+import enums.Impact;
+import enums.Priority;
+import enums.Status;
 import tickets.types.UIFeedback;
 
 @Getter

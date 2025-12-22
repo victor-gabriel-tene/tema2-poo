@@ -1,8 +1,8 @@
 package tickets;
 
-import tickets.enums.Expertise;
-import tickets.enums.Priority;
-import tickets.enums.Status;
+import enums.Expertise;
+import enums.Priority;
+import enums.Status;
 
 public interface TicketBuilder {
     void setId(int id);

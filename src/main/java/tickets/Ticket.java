@@ -2,9 +2,9 @@ package tickets;
 
 import lombok.Getter;
 import lombok.Setter;
-import tickets.enums.Expertise;
-import tickets.enums.Priority;
-import tickets.enums.Status;
+import enums.Expertise;
+import enums.Priority;
+import enums.Status;
 
 @Setter
 @Getter

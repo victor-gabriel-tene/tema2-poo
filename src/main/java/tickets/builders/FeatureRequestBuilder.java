@@ -1,8 +1,8 @@
 package tickets.builders;
 
+import enums.*;
 import lombok.Getter;
 import tickets.TicketBuilder;
-import tickets.enums.*;
 import tickets.types.FeatureRequest;
 
 @Getter

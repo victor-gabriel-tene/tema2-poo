@@ -2,8 +2,8 @@ package tickets.types;
 
 import lombok.Setter;
 import tickets.Ticket;
-import tickets.enums.Demand;
-import tickets.enums.Impact;
+import enums.Demand;
+import enums.Impact;
 
 @Setter
 public class FeatureRequest extends Ticket {

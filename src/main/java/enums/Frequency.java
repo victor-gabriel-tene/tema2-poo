@@ -1,4 +1,4 @@
-package tickets.enums;
+package enums;
 
 public enum Frequency {
     RARE,

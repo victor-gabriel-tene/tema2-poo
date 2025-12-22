@@ -2,8 +2,8 @@ package tickets.types;
 
 import lombok.Setter;
 import tickets.Ticket;
-import tickets.enums.Frequency;
-import tickets.enums.Severity;
+import enums.Frequency;
+import enums.Severity;
 
 @Setter
 public class Bug extends Ticket {

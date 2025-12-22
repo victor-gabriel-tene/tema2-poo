@@ -1,4 +1,4 @@
-package tickets.enums;
+package enums;
 
 public enum Priority {
     LOW,
