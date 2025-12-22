@@ -3,6 +3,9 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import fileio.CommandInput;
+import fileio.InputLoader;
+import fileio.UserInput;
 
 import java.io.File;
 import java.io.IOException;
@@ -41,6 +44,15 @@ public class App {
             however you can use some of the more advanced features of
             jackson library, available here: https://www.baeldung.com/jackson-annotations
         */
+        try {
+            InputLoader inputLoader = new InputLoader(INPUT_USERS_FIELD, inputPath);
+            ArrayList<UserInput> users = inputLoader.getUsers();
+            ArrayList<CommandInput> commands = inputLoader.getCommands();
+
+
+        } catch (IOException e) {
+            System.err.println("error reading from input file: " + e.getMessage());
+        }
 
         // TODO 2: process commands.
 

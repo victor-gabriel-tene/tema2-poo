@@ -1,8 +1,0 @@
-package users.types;
-
-import users.User;
-
-public class Manager extends User {
-    private String hireDate;
-    private String[] subordinates;
-}

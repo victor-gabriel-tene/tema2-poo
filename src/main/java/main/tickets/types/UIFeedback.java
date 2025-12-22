@@ -1,0 +1,14 @@
+package main.tickets.types;
+
+import lombok.Setter;
+import main.tickets.Ticket;
+import main.enums.Impact;
+
+@Setter
+public class UIFeedback extends Ticket {
+    private String uiElementId;
+    private Impact businessValue;
+    private int usabilityScore;
+    private String screenshotUrl;
+    private String suggestedFix;
+}
