@@ -1,35 +1,14 @@
 package tickets;
 
-public abstract class Ticket {
-    public enum Impact {
-        S,
-        M,
-        L,
-        XL
-    }
+import lombok.Getter;
+import lombok.Setter;
+import tickets.enums.Expertise;
+import tickets.enums.Priority;
+import tickets.enums.Status;
 
-    public enum Priority {
-        LOW,
-        MEDIUM,
-        HIGH,
-        CRITICAL
-    }
-
-    public enum Status {
-        OPEN,
-        IN_PROGRESS,
-        RESOLVED,
-        CLOSED
-    }
-
-    public enum Expertise {
-        FRONTEND,
-        BACKEND,
-        DEVOPS,
-        DESIGN,
-        DB
-    }
-
+@Setter
+@Getter
+public class Ticket {
     private int id;
     private String type;
     private String title;

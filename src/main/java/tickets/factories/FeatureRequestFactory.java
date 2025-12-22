@@ -1,8 +1,8 @@
-package tickets.ticketfactories;
+package tickets.factories;
 
 import tickets.Ticket;
 import tickets.TicketFactory;
-import tickets.tickettypes.FeatureRequest;
+import tickets.types.FeatureRequest;
 
 public class FeatureRequestFactory extends TicketFactory {
     @Override

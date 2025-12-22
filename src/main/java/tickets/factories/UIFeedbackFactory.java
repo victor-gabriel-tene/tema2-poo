@@ -1,8 +1,8 @@
-package tickets.ticketfactories;
+package tickets.factories;
 
 import tickets.Ticket;
 import tickets.TicketFactory;
-import tickets.tickettypes.UIFeedback;
+import tickets.types.UIFeedback;
 
 public class UIFeedbackFactory extends TicketFactory {
     @Override

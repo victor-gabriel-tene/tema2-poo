@@ -1,8 +1,8 @@
-package tickets.ticketfactories;
+package tickets.factories;
 
 import tickets.Ticket;
 import tickets.TicketFactory;
-import tickets.tickettypes.Bug;
+import tickets.types.Bug;
 
 public class BugFactory extends TicketFactory {
     @Override

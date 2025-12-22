@@ -1,21 +1,12 @@
-package tickets.tickettypes;
+package tickets.types;
 
+import lombok.Setter;
 import tickets.Ticket;
+import tickets.enums.Frequency;
+import tickets.enums.Severity;
 
+@Setter
 public class Bug extends Ticket {
-    public enum Frequency {
-        RARE,
-        OCCASIONAL,
-        FREQUENT,
-        ALWAYS
-    }
-
-    public enum Severity {
-        MINOR,
-        MODERATE,
-        SEVERE
-    }
-
     private String expectedBehavior;
     private String actualBehavior;
     private Frequency frequency;
