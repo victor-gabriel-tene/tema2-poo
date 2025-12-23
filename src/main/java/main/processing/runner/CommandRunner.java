@@ -6,14 +6,16 @@ import fileio.InputLoader;
 import fileio.UserInput;
 import main.processing.commands.Command;
 import main.processing.commands.CommandInvoker;
-import main.processing.commands.concrete.ReportTicket;
-import main.processing.commands.concrete.ViewTickets;
-import main.processing.errors.InexistentUserException;
+import main.processing.commands.concrete.ReportTicketCommand;
+import main.processing.commands.concrete.ViewTicketsCommand;
+import main.processing.exceptions.DeniedPermissionsException;
+import main.processing.exceptions.InexistentUserException;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static main.processing.commands.CommandUtils.checkPermissions;
 import static main.processing.commands.CommandUtils.findUser;
 
 public class CommandRunner {
@@ -29,30 +31,34 @@ public class CommandRunner {
 
     public void run() throws IOException, RuntimeException {
         InputLoader inputLoader = new InputLoader(usersPath, commandsPath);
-        ArrayList<UserInput> users = inputLoader.getUsers();
-        ArrayList<CommandInput> commands = inputLoader.getCommands();
+        ArrayList<UserInput> userInputs = inputLoader.getUsers();
+        ArrayList<CommandInput> commandInputs = inputLoader.getCommands();
 
         CommandInvoker invoker = new CommandInvoker();
+        OutputHandler handler = new OutputHandler(outputs);
 
-        for (CommandInput commandInput : commands) {
+        for (CommandInput commandInput : commandInputs) {
+            handler.setCommandInput(commandInput);
+
             String commandName = commandInput.getCommand();
             String username = commandInput.getUsername();
             String timestamp = commandInput.getTimestamp();
 
             try {
-                UserInput userInput = findUser(users, username);
+                UserInput userInput = findUser(userInputs, username);
 
                 Command command = switch (commandName) {
-                    case "reportTicket" -> new ReportTicket(commandInput);
-                    case "viewTicket" -> new ViewTickets();
+                    case "reportTicket" -> new ReportTicketCommand(commandInput);
+                    case "viewTicket" -> new ViewTicketsCommand();
                     default -> null;
                 };
 
+                checkPermissions(command, userInput.getRole());
+
                 invoker.setCommand(command);
                 invoker.executeCommand();
-            } catch (InexistentUserException e) {
-                OutputHandler handler = new OutputHandler(commandInput, outputs);
-                handler.errorOutput("The user " + username + " does not exist.");
+            } catch (InexistentUserException | DeniedPermissionsException e) {
+                handler.errorOutput(e.getMessage());
             }
         }
     }

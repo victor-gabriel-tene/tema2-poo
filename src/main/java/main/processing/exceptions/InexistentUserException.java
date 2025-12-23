@@ -1,4 +1,4 @@
-package main.processing.errors;
+package main.processing.exceptions;
 
 public class InexistentUserException extends RuntimeException {
     public InexistentUserException(String username) {

@@ -3,16 +3,19 @@ package main.processing.runner;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@Setter
+@Getter
 public class OutputHandler {
-    private final CommandInput commandInput;
+    private CommandInput commandInput;
     private final List<ObjectNode> outputs;
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    public OutputHandler(CommandInput commandInput, List<ObjectNode> outputs) {
-        this.commandInput = commandInput;
+    public OutputHandler(List<ObjectNode> outputs) {
         this.outputs = outputs;
     }
 
