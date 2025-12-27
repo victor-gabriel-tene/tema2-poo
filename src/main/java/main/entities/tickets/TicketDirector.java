@@ -31,6 +31,7 @@ public class TicketDirector {
                 params.getBusinessPriority());
         builder.setStatus(Status.OPEN);
         builder.setCreatedAt(commandInput.getTimestamp());
+        builder.setAssignedAt(null);
         builder.setSolvedAt(null);
         builder.setAssignedTo(null);
         builder.setReportedBy(params.getReportedBy());

@@ -19,6 +19,7 @@ public class Ticket {
     private Priority businessPriority;
     private Status status;
     private LocalDate createdAt;
+    private LocalDate assignedAt;
     private LocalDate solvedAt;
     private String assignedTo;
     private String reportedBy;

@@ -14,7 +14,7 @@ public class BugBuilder implements TicketBuilder {
     private final Bug bug = new Bug();
 
     @Override
-    public void setId(int id) {
+    public void setId(Integer id) {
         bug.setId(id);
     }
 
@@ -41,6 +41,11 @@ public class BugBuilder implements TicketBuilder {
     @Override
     public void setCreatedAt(LocalDate createdAt) {
         bug.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setAssignedAt(LocalDate assignedAt) {
+        bug.setAssignedAt(assignedAt);
     }
 
     @Override
@@ -93,7 +98,7 @@ public class BugBuilder implements TicketBuilder {
         bug.setEnvironment(environment);
     }
 
-    public void setErrorCode(int errorCode) {
+    public void setErrorCode(Integer errorCode) {
         bug.setErrorCode(errorCode);
     }
 }

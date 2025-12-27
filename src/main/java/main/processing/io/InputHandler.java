@@ -27,11 +27,14 @@ public class InputHandler {
     private final String usersPath;
     private final String commandsPath;
     private final Workflow workflow;
+    private final OutputHandler outputHandler;
 
-    public InputHandler(String usersPath, String commandsPath, Workflow workflow) {
+    public InputHandler(String usersPath, String commandsPath, Workflow workflow,
+                        OutputHandler outputHandler) {
         this.usersPath = usersPath;
         this.commandsPath = commandsPath;
         this.workflow = workflow;
+        this.outputHandler = outputHandler;
     }
 
     public void getInput() throws IOException {
@@ -62,7 +65,7 @@ public class InputHandler {
         for (CommandInput commandInput : commandInputs) {
             Command command = switch (commandInput.getCommand()) {
                 case "reportTicket" -> new ReportTicketCommand(commandInput, workflow);
-                case "viewTickets" -> new ViewTicketsCommand(commandInput, workflow);
+                case "viewTickets" -> new ViewTicketsCommand(commandInput, workflow, outputHandler);
                 default -> null;
             };
 

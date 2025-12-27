@@ -14,7 +14,7 @@ public class FeatureRequestBuilder implements TicketBuilder {
     private final FeatureRequest featureRequest = new FeatureRequest();
 
     @Override
-    public void setId(int id) {
+    public void setId(Integer id) {
         featureRequest.setId(id);
     }
 
@@ -41,6 +41,11 @@ public class FeatureRequestBuilder implements TicketBuilder {
     @Override
     public void setCreatedAt(LocalDate createdAt) {
         featureRequest.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setAssignedAt(LocalDate assignedAt) {
+        featureRequest.setAssignedAt(assignedAt);
     }
 
     @Override

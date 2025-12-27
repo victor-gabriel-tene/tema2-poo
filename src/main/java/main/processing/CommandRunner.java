@@ -12,6 +12,7 @@ import main.processing.io.InputHandler;
 import main.processing.io.OutputHandler;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -29,8 +30,8 @@ public class CommandRunner {
     }
 
     public void run() throws IOException, BaseException {
-        InputHandler inputHandler = new InputHandler(usersPath, commandsPath, workflow);
         OutputHandler outputHandler = new OutputHandler(outputs);
+        InputHandler inputHandler = new InputHandler(usersPath, commandsPath, workflow, outputHandler);
         CommandInvoker invoker = new CommandInvoker();
 
         inputHandler.getInput();
@@ -42,6 +43,7 @@ public class CommandRunner {
         for (Command command : workflow.getCommands()) {
             CommandInput commandInput = command.getCommandInput();
             outputHandler.setCommandInput(commandInput);
+            workflow.updatePhase(commandInput.getTimestamp());
 
             try {
                 User user = workflow.findUser(commandInput.getUsername());

@@ -9,12 +9,13 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface TicketBuilder {
-    void setId(int id);
+    void setId(Integer id);
     void setType(String type);
     void setTitle(String title);
     void setBusinessPriority(Priority businessPriority);
     void setStatus(Status status);
     void setCreatedAt(LocalDate createdAt);
+    void setAssignedAt(LocalDate assignedAt);
     void setSolvedAt(LocalDate solvedAt);
     void setAssignedTo(String assignedTo);
     void setReportedBy(String reportedBy);

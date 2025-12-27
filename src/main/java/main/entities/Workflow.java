@@ -1,6 +1,5 @@
 package main.entities;
 
-import fileio.UserInput;
 import lombok.Getter;
 import lombok.Setter;
 import main.entities.tickets.Ticket;
@@ -79,5 +78,12 @@ public class Workflow {
             }
         }
         throw new InexistentUserException(username);
+    }
+
+    public void updatePhase(LocalDate timestamp) {
+        if (this.phase == Phase.TESTING && timestamp.isAfter(phaseEnd)) {
+            this.phase = Phase.DEVELOPMENT;
+            this.phaseStart = timestamp;
+        }
     }
 }

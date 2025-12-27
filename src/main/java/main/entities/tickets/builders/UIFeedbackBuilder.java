@@ -17,7 +17,7 @@ public class UIFeedbackBuilder implements TicketBuilder {
     private final UIFeedback feedback = new UIFeedback();
 
     @Override
-    public void setId(int id) {
+    public void setId(Integer id) {
         feedback.setId(id);
     }
 
@@ -44,6 +44,11 @@ public class UIFeedbackBuilder implements TicketBuilder {
     @Override
     public void setCreatedAt(LocalDate createdAt) {
         feedback.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setAssignedAt(LocalDate assignedAt) {
+        feedback.setAssignedAt(assignedAt);
     }
 
     @Override
@@ -84,7 +89,7 @@ public class UIFeedbackBuilder implements TicketBuilder {
         feedback.setBusinessValue(businessValue);
     }
 
-    public void setUsabilityScore(int usabilityScore) {
+    public void setUsabilityScore(Integer usabilityScore) {
         feedback.setUsabilityScore(usabilityScore);
     }
 
