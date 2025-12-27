@@ -1,9 +1,7 @@
 package main.entities.users.factories;
 
-import fileio.CommandInput;
 import fileio.UserInput;
 import main.entities.Workflow;
-import main.entities.users.User;
 import main.entities.users.UserFactory;
 import main.entities.users.types.Reporter;
 

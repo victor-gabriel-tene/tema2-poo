@@ -6,7 +6,6 @@ import main.entities.tickets.Ticket;
 import main.entities.users.User;
 import main.enums.Role;
 import main.processing.commands.Command;
-import main.processing.exceptions.BaseException;
 import main.processing.io.OutputHandler;
 
 import java.util.ArrayList;

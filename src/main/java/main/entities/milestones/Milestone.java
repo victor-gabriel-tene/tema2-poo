@@ -1,11 +1,23 @@
 package main.entities.milestones;
 
-import java.util.Date;
+import main.enums.MilestoneStatus;
+
+import java.time.LocalDate;
+import java.util.List;
 
 public class Milestone {
     private String name;
-    private String[] blockingFor;
-    private Date dueDate;
-    private int[] tickets;
-    private String[] assignedDevs;
+    private List<String> blockingFor;
+    private LocalDate dueDate;
+    private List<Integer> tickets;
+    private List<String> assignedDevs;
+    private String createdBy;
+    private MilestoneStatus status;
+    private Boolean isBlocked;
+    private Integer daysUntilDue;
+    private Integer overdueBy;
+    private List<Integer> openTickets;
+    private List<Integer> closedTickets;
+    private Double completionPercentage;
+    private Repartition repartition;
 }

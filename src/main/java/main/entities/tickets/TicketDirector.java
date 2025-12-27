@@ -7,9 +7,7 @@ import main.entities.tickets.builders.BugBuilder;
 import main.entities.tickets.builders.FeatureRequestBuilder;
 import main.entities.tickets.builders.UIFeedbackBuilder;
 import main.enums.Priority;
-import main.enums.Status;
-
-import java.time.LocalDate;
+import main.enums.TicketStatus;
 
 public class TicketDirector {
     private final CommandInput commandInput;
@@ -29,7 +27,7 @@ public class TicketDirector {
         builder.setBusinessPriority(params.getReportedBy().isEmpty() ?
                 Priority.LOW :
                 params.getBusinessPriority());
-        builder.setStatus(Status.OPEN);
+        builder.setStatus(TicketStatus.OPEN);
         builder.setCreatedAt(commandInput.getTimestamp());
         builder.setAssignedAt(null);
         builder.setSolvedAt(null);

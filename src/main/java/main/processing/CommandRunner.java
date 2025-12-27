@@ -12,7 +12,6 @@ import main.processing.io.InputHandler;
 import main.processing.io.OutputHandler;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
 
 
@@ -41,6 +40,10 @@ public class CommandRunner {
         workflow.setPhaseEnd(workflow.getPhaseStart().plusDays(Workflow.TESTING_PHASE_DURATION));
 
         for (Command command : workflow.getCommands()) {
+            if (workflow.isStopped()) {
+                break;
+            }
+
             CommandInput commandInput = command.getCommandInput();
             outputHandler.setCommandInput(commandInput);
             workflow.updatePhase(commandInput.getTimestamp());

@@ -1,8 +1,6 @@
 package main.processing.commands.concrete;
 
 import fileio.CommandInput;
-import main.entities.tickets.Ticket;
-import main.entities.tickets.TicketFactory;
 import main.entities.tickets.factories.BugFactory;
 import main.entities.tickets.factories.FeatureRequestFactory;
 import main.entities.tickets.factories.UIFeedbackFactory;
@@ -16,8 +14,6 @@ import main.processing.commands.Command;
 import main.processing.exceptions.AnonymousReportException;
 import main.processing.exceptions.BaseException;
 import main.processing.exceptions.IncorrectReportPeriodException;
-
-import java.time.LocalDate;
 
 import java.util.List;
 

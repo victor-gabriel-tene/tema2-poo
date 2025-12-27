@@ -6,7 +6,7 @@ import main.entities.tickets.TicketBuilder;
 import main.enums.Expertise;
 import main.enums.Impact;
 import main.enums.Priority;
-import main.enums.Status;
+import main.enums.TicketStatus;
 import main.entities.tickets.types.UIFeedback;
 
 import java.time.LocalDate;
@@ -37,7 +37,7 @@ public class UIFeedbackBuilder implements TicketBuilder {
     }
 
     @Override
-    public void setStatus(Status status) {
+    public void setStatus(TicketStatus status) {
         feedback.setStatus(status);
     }
 

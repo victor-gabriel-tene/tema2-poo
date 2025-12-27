@@ -5,8 +5,6 @@ import fileio.InputLoader;
 import fileio.UserInput;
 import lombok.Getter;
 import main.entities.Workflow;
-import main.entities.users.User;
-import main.entities.users.UserFactory;
 import main.entities.users.factories.DeveloperFactory;
 import main.entities.users.factories.ManagerFactory;
 import main.entities.users.factories.ReporterFactory;
@@ -15,9 +13,10 @@ import main.entities.users.types.Manager;
 import main.entities.users.types.Reporter;
 import main.enums.Role;
 import main.processing.commands.Command;
+import main.processing.commands.concrete.CreateMilestoneCommand;
+import main.processing.commands.concrete.LostInvestorsCommand;
 import main.processing.commands.concrete.ReportTicketCommand;
 import main.processing.commands.concrete.ViewTicketsCommand;
-import main.processing.exceptions.BaseException;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -66,6 +65,8 @@ public class InputHandler {
             Command command = switch (commandInput.getCommand()) {
                 case "reportTicket" -> new ReportTicketCommand(commandInput, workflow);
                 case "viewTickets" -> new ViewTicketsCommand(commandInput, workflow, outputHandler);
+                case "lostInvestors" -> new LostInvestorsCommand(commandInput, workflow);
+                case "createMilestone" -> new CreateMilestoneCommand(commandInput, workflow);
                 default -> null;
             };
 

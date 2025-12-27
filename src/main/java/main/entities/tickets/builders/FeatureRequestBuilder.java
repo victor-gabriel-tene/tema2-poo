@@ -34,7 +34,7 @@ public class FeatureRequestBuilder implements TicketBuilder {
     }
 
     @Override
-    public void setStatus(Status status) {
+    public void setStatus(TicketStatus status) {
         featureRequest.setStatus(status);
     }
 

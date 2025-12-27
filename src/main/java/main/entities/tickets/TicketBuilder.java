@@ -3,7 +3,7 @@ package main.entities.tickets;
 import main.entities.comments.Comment;
 import main.enums.Expertise;
 import main.enums.Priority;
-import main.enums.Status;
+import main.enums.TicketStatus;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,7 +13,7 @@ public interface TicketBuilder {
     void setType(String type);
     void setTitle(String title);
     void setBusinessPriority(Priority businessPriority);
-    void setStatus(Status status);
+    void setStatus(TicketStatus status);
     void setCreatedAt(LocalDate createdAt);
     void setAssignedAt(LocalDate assignedAt);
     void setSolvedAt(LocalDate solvedAt);

@@ -9,8 +9,6 @@ import lombok.Setter;
 import main.entities.comments.Comment;
 import main.entities.tickets.Ticket;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 

@@ -5,7 +5,7 @@ import lombok.Setter;
 import main.entities.comments.Comment;
 import main.enums.Expertise;
 import main.enums.Priority;
-import main.enums.Status;
+import main.enums.TicketStatus;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,7 +17,7 @@ public class Ticket {
     private String type;
     private String title;
     private Priority businessPriority;
-    private Status status;
+    private TicketStatus status;
     private LocalDate createdAt;
     private LocalDate assignedAt;
     private LocalDate solvedAt;

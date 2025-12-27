@@ -37,6 +37,8 @@ public class Workflow {
 
     public static int TESTING_PHASE_DURATION = 12;
 
+    private boolean stopped = false;
+
     private Phase phase;
     private LocalDate phaseStart;
     private LocalDate phaseEnd;

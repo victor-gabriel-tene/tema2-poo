@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -14,4 +15,9 @@ public class CommandInput {
     private String username;
     private LocalDate timestamp;
     private ParamInput params;
+    private String name;
+    private LocalDate dueDate;
+    private List<String> blockingFor;
+    private List<Integer> tickets;
+    private List<String> assignedDevs;
 }
