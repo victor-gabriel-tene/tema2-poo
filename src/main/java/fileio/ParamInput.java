@@ -3,6 +3,7 @@ package fileio;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import main.enums.*;
 
 @Data
 @NoArgsConstructor
@@ -10,18 +11,18 @@ import lombok.NoArgsConstructor;
 public class ParamInput {
     private String type;
     private String title;
-    private String businessPriority;
+    private Priority businessPriority;
     private String reportedBy;
-    private String expertiseArea;
+    private Expertise expertiseArea;
     private String description;
     private String expectedBehavior;
     private String actualBehavior;
-    private String frequency;
-    private String severity;
+    private Frequency frequency;
+    private Severity severity;
     private String environment;
     private Integer errorCode;
-    private String businessValue;
-    private String customerDemand;
+    private Impact businessValue;
+    private Demand customerDemand;
     private String uiElementId;
     private Integer usabilityScore;
     private String screenshotUrl;

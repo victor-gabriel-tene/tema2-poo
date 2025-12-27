@@ -6,6 +6,7 @@ import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Setter
@@ -23,7 +24,7 @@ public class OutputHandler {
         ObjectNode node = MAPPER.createObjectNode();
         node.put("command", commandInput.getCommand());
         node.put("username", commandInput.getUsername());
-        node.put("timestamp", commandInput.getTimestamp());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
         node.put("error", errorMessage);
         outputs.add(node);
     }

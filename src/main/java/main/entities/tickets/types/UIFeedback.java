@@ -8,7 +8,7 @@ import main.enums.Impact;
 public class UIFeedback extends Ticket {
     private String uiElementId;
     private Impact businessValue;
-    private int usabilityScore;
+    private Integer usabilityScore;
     private String screenshotUrl;
     private String suggestedFix;
 }

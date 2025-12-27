@@ -1,12 +1,16 @@
 package main.entities.tickets.builders;
 
 import lombok.Getter;
+import main.entities.comments.Comment;
 import main.entities.tickets.TicketBuilder;
 import main.enums.Expertise;
 import main.enums.Impact;
 import main.enums.Priority;
 import main.enums.Status;
 import main.entities.tickets.types.UIFeedback;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 public class UIFeedbackBuilder implements TicketBuilder {
@@ -23,6 +27,11 @@ public class UIFeedbackBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setTitle(String title) {
+        feedback.setTitle(title);
+    }
+
+    @Override
     public void setBusinessPriority(Priority businessPriority) {
         feedback.setBusinessPriority(businessPriority);
     }
@@ -33,6 +42,31 @@ public class UIFeedbackBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setCreatedAt(LocalDate createdAt) {
+        feedback.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setSolvedAt(LocalDate solvedAt) {
+        feedback.setSolvedAt(solvedAt);
+    }
+
+    @Override
+    public void setAssignedTo(String assignedTo) {
+        feedback.setAssignedTo(assignedTo);
+    }
+
+    @Override
+    public void setReportedBy(String reportedBy) {
+        feedback.setReportedBy(reportedBy);
+    }
+
+    @Override
+    public void setComments(List<Comment> comments) {
+        feedback.setComments(comments);
+    }
+
+    @Override
     public void setExpertiseArea(Expertise expertiseArea) {
         feedback.setExpertiseArea(expertiseArea);
     }
@@ -40,11 +74,6 @@ public class UIFeedbackBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         feedback.setDescription(description);
-    }
-
-    @Override
-    public void setReportedBy(String reportedBy) {
-        feedback.setReportedBy(reportedBy);
     }
 
     public void setUiElementId(String uiElementId) {

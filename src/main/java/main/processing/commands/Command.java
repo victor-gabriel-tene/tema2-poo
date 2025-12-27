@@ -3,6 +3,7 @@ package main.processing.commands;
 import lombok.Getter;
 import lombok.Setter;
 import main.enums.Role;
+import main.processing.exceptions.BaseException;
 
 import java.util.List;
 
@@ -10,5 +11,5 @@ import java.util.List;
 @Getter
 public abstract class Command {
     private List<Role> allowedRoles;
-    public abstract void execute();
+    public abstract void execute() throws BaseException;
 }

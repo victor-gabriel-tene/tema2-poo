@@ -1,9 +1,13 @@
 package main.entities.tickets.builders;
 
 import lombok.Getter;
+import main.entities.comments.Comment;
 import main.enums.*;
 import main.entities.tickets.TicketBuilder;
 import main.entities.tickets.types.FeatureRequest;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 public class FeatureRequestBuilder implements TicketBuilder {
@@ -20,6 +24,11 @@ public class FeatureRequestBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setTitle(String title) {
+        featureRequest.setTitle(title);
+    }
+
+    @Override
     public void setBusinessPriority(Priority businessPriority) {
         featureRequest.setBusinessPriority(businessPriority);
     }
@@ -30,6 +39,31 @@ public class FeatureRequestBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setCreatedAt(LocalDate createdAt) {
+        featureRequest.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setSolvedAt(LocalDate solvedAt) {
+        featureRequest.setSolvedAt(solvedAt);
+    }
+
+    @Override
+    public void setAssignedTo(String assignedTo) {
+        featureRequest.setAssignedTo(assignedTo);
+    }
+
+    @Override
+    public void setReportedBy(String reportedBy) {
+        featureRequest.setReportedBy(reportedBy);
+    }
+
+    @Override
+    public void setComments(List<Comment> comments) {
+        featureRequest.setComments(comments);
+    }
+
+    @Override
     public void setExpertiseArea(Expertise expertiseArea) {
         featureRequest.setExpertiseArea(expertiseArea);
     }
@@ -37,11 +71,6 @@ public class FeatureRequestBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         featureRequest.setDescription(description);
-    }
-
-    @Override
-    public void setReportedBy(String reportedBy) {
-        featureRequest.setReportedBy(reportedBy);
     }
 
     public void setBusinessValue(Impact businessValue) {

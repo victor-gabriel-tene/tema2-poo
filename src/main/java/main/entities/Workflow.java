@@ -1,14 +1,42 @@
-package main.processing.commands;
+package main.entities;
 
 import fileio.UserInput;
+import lombok.Getter;
+import lombok.Setter;
+import main.entities.tickets.Ticket;
+import main.enums.Phase;
 import main.enums.Role;
+import main.processing.commands.Command;
 import main.processing.exceptions.DeniedPermissionsException;
 import main.processing.exceptions.InexistentUserException;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class CommandUtils {
+@Setter
+@Getter
+public class Workflow {
+    private static Workflow INSTANCE = null;
+
+    private Workflow() {}
+
+    public static Workflow getInstance() {
+        if (INSTANCE == null) {
+            INSTANCE = new Workflow();
+        }
+        return INSTANCE;
+    }
+
+    public static int TESTING_PHASE_DURATION = 12;
+
+    private Phase phase;
+    private LocalDate phaseStart;
+    private LocalDate phaseEnd;
+
+    private final ArrayList<Ticket> tickets = new ArrayList<>();
+
     public static void checkPermissions(Command command, String role) throws DeniedPermissionsException {
         if (command == null) {
             throw new DeniedPermissionsException("The command does not exist.");

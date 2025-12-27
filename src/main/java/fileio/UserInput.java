@@ -3,7 +3,10 @@ package fileio;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import main.enums.Expertise;
+import main.enums.Seniority;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Data
@@ -13,8 +16,8 @@ public class UserInput {
     private String username;
     private String role;
     private String email;
-    private String hireDate;
-    private String seniority;
-    private String expertiseArea;
+    private LocalDate hireDate;
+    private Seniority seniority;
+    private Expertise expertiseArea;
     private List<String> subordinates;
 }

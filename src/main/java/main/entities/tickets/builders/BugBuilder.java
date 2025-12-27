@@ -1,9 +1,13 @@
 package main.entities.tickets.builders;
 
 import lombok.Getter;
+import main.entities.comments.Comment;
 import main.enums.*;
 import main.entities.tickets.TicketBuilder;
 import main.entities.tickets.types.Bug;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 public class BugBuilder implements TicketBuilder {
@@ -20,6 +24,11 @@ public class BugBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setTitle(String title) {
+        bug.setTitle(title);
+    }
+
+    @Override
     public void setBusinessPriority(Priority businessPriority) {
         bug.setBusinessPriority(businessPriority);
     }
@@ -30,6 +39,31 @@ public class BugBuilder implements TicketBuilder {
     }
 
     @Override
+    public void setCreatedAt(LocalDate createdAt) {
+        bug.setCreatedAt(createdAt);
+    }
+
+    @Override
+    public void setSolvedAt(LocalDate solvedAt) {
+        bug.setSolvedAt(solvedAt);
+    }
+
+    @Override
+    public void setAssignedTo(String assignedTo) {
+        bug.setAssignedTo(assignedTo);
+    }
+
+    @Override
+    public void setReportedBy(String reportedBy) {
+        bug.setReportedBy(reportedBy);
+    }
+
+    @Override
+    public void setComments(List<Comment> comments) {
+        bug.setComments(comments);
+    }
+
+    @Override
     public void setExpertiseArea(Expertise expertiseArea) {
         bug.setExpertiseArea(expertiseArea);
     }
@@ -37,11 +71,6 @@ public class BugBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         bug.setDescription(description);
-    }
-
-    @Override
-    public void setReportedBy(String reportedBy) {
-        bug.setReportedBy(reportedBy);
     }
 
     public void setExpectedBehavior(String expectedBehavior) {

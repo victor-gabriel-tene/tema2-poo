@@ -1,11 +1,9 @@
 package fileio;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.Data;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 import java.io.File;
 import java.io.IOException;
@@ -19,6 +17,7 @@ public final class InputLoader {
 
     public InputLoader(final String usersPath, final String commandsPath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
 
         List<UserInput> users = mapper.readValue(new File(usersPath),
                 new TypeReference<List<UserInput>>() {});

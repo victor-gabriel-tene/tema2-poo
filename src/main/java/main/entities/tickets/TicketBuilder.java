@@ -1,15 +1,24 @@
 package main.entities.tickets;
 
+import main.entities.comments.Comment;
 import main.enums.Expertise;
 import main.enums.Priority;
 import main.enums.Status;
 
+import java.time.LocalDate;
+import java.util.List;
+
 public interface TicketBuilder {
     void setId(int id);
     void setType(String type);
+    void setTitle(String title);
     void setBusinessPriority(Priority businessPriority);
     void setStatus(Status status);
+    void setCreatedAt(LocalDate createdAt);
+    void setSolvedAt(LocalDate solvedAt);
+    void setAssignedTo(String assignedTo);
+    void setReportedBy(String reportedBy);
+    void setComments(List<Comment> comments);
     void setExpertiseArea(Expertise expertiseArea);
     void setDescription(String description);
-    void setReportedBy(String reportedBy);
 }

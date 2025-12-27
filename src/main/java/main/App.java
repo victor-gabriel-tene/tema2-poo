@@ -3,6 +3,7 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import main.processing.exceptions.BaseException;
 import main.processing.runner.CommandRunner;
 
 import java.io.File;
@@ -30,7 +31,7 @@ public class App {
      * @param inputPath path to the input file containing commands
      * @param outputPath path to the file where results should be written
      */
-    public static void run(final String inputPath, final String outputPath) throws IOException, RuntimeException {
+    public static void run(final String inputPath, final String outputPath) throws IOException, BaseException {
         // feel free to change this if needed
         // however keep 'outputs' variable name to be used for writing
         List<ObjectNode> outputs = new ArrayList<>();
