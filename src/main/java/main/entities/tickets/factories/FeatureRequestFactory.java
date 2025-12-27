@@ -9,8 +9,7 @@ import main.entities.tickets.types.FeatureRequest;
 
 public class FeatureRequestFactory extends TicketFactory<FeatureRequest> {
     public FeatureRequestFactory(CommandInput commandInput, Workflow workflow) {
-        super.setCommandInput(commandInput);
-        super.setWorkflow(workflow);
+        super(commandInput, workflow);
     }
 
     @Override

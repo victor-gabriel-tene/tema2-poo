@@ -4,6 +4,13 @@ import fileio.UserInput;
 import lombok.Getter;
 import lombok.Setter;
 import main.entities.tickets.Ticket;
+import main.entities.tickets.types.Bug;
+import main.entities.tickets.types.FeatureRequest;
+import main.entities.tickets.types.UIFeedback;
+import main.entities.users.User;
+import main.entities.users.types.Developer;
+import main.entities.users.types.Manager;
+import main.entities.users.types.Reporter;
 import main.enums.Phase;
 import main.enums.Role;
 import main.processing.commands.Command;
@@ -36,16 +43,22 @@ public class Workflow {
     private LocalDate phaseEnd;
 
     private final ArrayList<Ticket> tickets = new ArrayList<>();
+    private final ArrayList<Bug> bugs = new ArrayList<>();
+    private final ArrayList<FeatureRequest> featureRequests = new ArrayList<>();
+    private final ArrayList<UIFeedback> uiFeedbacks = new ArrayList<>();
 
-    public static void checkPermissions(Command command, String role) throws DeniedPermissionsException {
-        if (command == null) {
-            throw new DeniedPermissionsException("The command does not exist.");
-        }
+    private final ArrayList<User> users = new ArrayList<>();
+    private final ArrayList<Reporter> reporters = new ArrayList<>();
+    private final ArrayList<Developer> developers = new ArrayList<>();
+    private final ArrayList<Manager> managers = new ArrayList<>();
 
+    private final ArrayList<Command> commands = new ArrayList<>();
+
+    public void checkPermissions(Command command, User user) throws DeniedPermissionsException {
         List<Role> allowedRoles = command.getAllowedRoles();
-        Role currentRole = Role.valueOf(role);
+        Role userRole = user.getRole();
 
-        if (!allowedRoles.contains(currentRole)) {
+        if (!allowedRoles.contains(userRole)) {
             String allowedRolesString = allowedRoles.stream()
                     .map(Role::name)
                     .collect(Collectors.joining(", "));
@@ -53,18 +66,14 @@ public class Workflow {
             String message = "The user does not have permission to execute this command: required role "
                     + allowedRolesString
                     + "; user role "
-                    + role
+                    + String.valueOf(userRole)
                     + ".";
             throw new DeniedPermissionsException(message);
         }
     }
 
-    public static UserInput findUser(List<UserInput> users, String username) throws InexistentUserException {
-        if (users == null) {
-            throw new InexistentUserException(username);
-        }
-
-        for (UserInput user : users) {
+    public User findUser(String username) throws InexistentUserException {
+        for (User user : users) {
             if (user.getUsername().equals(username)) {
                 return user;
             }

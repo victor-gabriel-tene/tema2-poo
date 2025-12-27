@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import main.enums.Expertise;
+import main.enums.Role;
 import main.enums.Seniority;
 
 import java.time.LocalDate;
@@ -14,7 +15,7 @@ import java.util.List;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class UserInput {
     private String username;
-    private String role;
+    private Role role;
     private String email;
     private LocalDate hireDate;
     private Seniority seniority;

@@ -22,20 +22,16 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class ReportTicketCommand extends Command {
-    private final CommandInput commandInput;
-    private final Workflow workflow;
-
     public ReportTicketCommand(CommandInput commandInput,  Workflow workflow) {
-        this.commandInput = commandInput;
-        this.workflow = workflow;
-
         List<Role> roles = List.of(Role.REPORTER);
-        super.setAllowedRoles(roles);
+        super(commandInput, workflow, roles);
     }
 
     @Override
     public void execute() throws BaseException {
-        LocalDate now = commandInput.getTimestamp();
+        CommandInput commandInput = getCommandInput();
+        Workflow workflow = getWorkflow();
+
         if (workflow.getPhase() != Phase.TESTING) {
             throw new IncorrectReportPeriodException("Tickets can only be reported during testing phases.");
         }
@@ -45,26 +41,24 @@ public class ReportTicketCommand extends Command {
             throw new AnonymousReportException("Anonymous reports are only allowed for tickets of type BUG.");
         }
 
-
-        Ticket newTicket = null;
         String type = commandInput.getParams().getType();
-
         switch (type) {
             case "BUG" -> {
-                TicketFactory<Bug> bugFactory = new BugFactory(commandInput, workflow);
-                newTicket = bugFactory.createTicket();
+                Bug newBug = new BugFactory(commandInput, workflow).createTicket();
+                workflow.getTickets().add(newBug);
+                workflow.getBugs().add(newBug);
             }
             case "FEATURE_REQUEST" -> {
-                TicketFactory<FeatureRequest> featureRequestFactory = new FeatureRequestFactory(commandInput, workflow);
-                newTicket = featureRequestFactory.createTicket();
+                FeatureRequest featureRequest = new FeatureRequestFactory(commandInput, workflow).createTicket();
+                workflow.getTickets().add(featureRequest);
+                workflow.getFeatureRequests().add(featureRequest);
             }
             case "UI_FEEDBACK" -> {
-                TicketFactory<UIFeedback> uiFeedbackFactory = new UIFeedbackFactory(commandInput, workflow);
-                newTicket = uiFeedbackFactory.createTicket();
+                UIFeedback uiFeedback = new UIFeedbackFactory(commandInput, workflow).createTicket();
+                workflow.getTickets().add(uiFeedback);
+                workflow.getUiFeedbacks().add(uiFeedback);
             }
             default -> {}
         }
-
-        workflow.getTickets().add(newTicket);
     }
 }

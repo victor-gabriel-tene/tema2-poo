@@ -1,0 +1,76 @@
+package main.processing.io;
+
+import fileio.CommandInput;
+import fileio.InputLoader;
+import fileio.UserInput;
+import lombok.Getter;
+import main.entities.Workflow;
+import main.entities.users.User;
+import main.entities.users.UserFactory;
+import main.entities.users.factories.DeveloperFactory;
+import main.entities.users.factories.ManagerFactory;
+import main.entities.users.factories.ReporterFactory;
+import main.entities.users.types.Developer;
+import main.entities.users.types.Manager;
+import main.entities.users.types.Reporter;
+import main.enums.Role;
+import main.processing.commands.Command;
+import main.processing.commands.concrete.ReportTicketCommand;
+import main.processing.commands.concrete.ViewTicketsCommand;
+import main.processing.exceptions.BaseException;
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+@Getter
+public class InputHandler {
+    private final String usersPath;
+    private final String commandsPath;
+    private final Workflow workflow;
+
+    public InputHandler(String usersPath, String commandsPath, Workflow workflow) {
+        this.usersPath = usersPath;
+        this.commandsPath = commandsPath;
+        this.workflow = workflow;
+    }
+
+    public void getInput() throws IOException {
+        InputLoader inputLoader = new InputLoader(usersPath, commandsPath);
+        ArrayList<UserInput> userInputs = inputLoader.getUsers();
+        ArrayList<CommandInput> commandInputs = inputLoader.getCommands();
+
+        for (UserInput userInput : userInputs) {
+            switch (userInput.getRole()) {
+                case Role.REPORTER -> {
+                    Reporter reporter = new ReporterFactory(userInput, workflow).createUser();
+                    workflow.getUsers().add(reporter);
+                    workflow.getReporters().add(reporter);
+                }
+                case Role.DEVELOPER -> {
+                    Developer developer = new DeveloperFactory(userInput, workflow).createUser();
+                    workflow.getUsers().add(developer);
+                    workflow.getDevelopers().add(developer);
+                }
+                case Role.MANAGER -> {
+                    Manager manager = new ManagerFactory(userInput, workflow).createUser();
+                    workflow.getUsers().add(manager);
+                    workflow.getManagers().add(manager);
+                }
+            };
+        }
+
+        for (CommandInput commandInput : commandInputs) {
+            Command command = switch (commandInput.getCommand()) {
+                case "reportTicket" -> new ReportTicketCommand(commandInput, workflow);
+                case "viewTickets" -> new ViewTicketsCommand(commandInput, workflow);
+                default -> null;
+            };
+
+            if (command == null) {
+                continue;
+            }
+
+            workflow.getCommands().add(command);
+        }
+    }
+}

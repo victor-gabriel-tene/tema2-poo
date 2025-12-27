@@ -9,8 +9,7 @@ import main.entities.tickets.types.UIFeedback;
 
 public class UIFeedbackFactory extends TicketFactory<UIFeedback> {
     public UIFeedbackFactory(CommandInput commandInput, Workflow workflow) {
-        super.setCommandInput(commandInput);
-        super.setWorkflow(workflow);
+        super(commandInput, workflow);
     }
 
     @Override

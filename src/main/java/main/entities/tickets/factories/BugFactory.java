@@ -9,8 +9,7 @@ import main.entities.tickets.types.Bug;
 
 public class BugFactory extends TicketFactory<Bug> {
     public BugFactory(CommandInput commandInput, Workflow workflow) {
-        super.setCommandInput(commandInput);
-        super.setWorkflow(workflow);
+        super(commandInput, workflow);
     }
 
     @Override

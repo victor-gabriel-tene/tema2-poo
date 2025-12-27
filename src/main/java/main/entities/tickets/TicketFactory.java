@@ -11,5 +11,10 @@ public abstract class TicketFactory<T extends Ticket> {
     private CommandInput commandInput;
     private Workflow workflow;
 
+    public TicketFactory(CommandInput commandInput, Workflow workflow) {
+        this.commandInput = commandInput;
+        this.workflow = workflow;
+    }
+
     public abstract T createTicket();
 }
