@@ -10,6 +10,7 @@ public interface MilestoneBuilderTemplate {
     void setName(String name);
     void setBlockingFor(List<String> blockingFor);
     void setDueDate(LocalDate dueDate);
+    void setCreatedAt(LocalDate createdAt);
     void setTickets(List<Integer> tickets);
     void setAssignedDevs(List<String> assignedDevs);
     void setCreatedBy(String createdBy);

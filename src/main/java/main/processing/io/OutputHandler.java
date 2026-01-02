@@ -7,8 +7,10 @@ import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
 import main.entities.comments.Comment;
+import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -53,22 +55,45 @@ public class OutputHandler {
             ticketNode.put("solvedAt", Objects.toString(ticket.getSolvedAt(), ""));
             ticketNode.put("assignedTo", Objects.toString(ticket.getAssignedTo(), ""));
             ticketNode.put("reportedBy", Objects.toString(ticket.getReportedBy(), ""));
-
-            ArrayNode commentNodes = MAPPER.createArrayNode();
-            if (ticket.getComments() != null) {
-                for (Comment comment : ticket.getComments()) {
-                    ObjectNode commentNode = MAPPER.createObjectNode();
-
-                    commentNode.put("author", comment.getAuthor());
-                    commentNode.put("content", comment.getContent());
-                    commentNode.put("createdAt", Objects.toString(comment.getCreatedAt()));
-                }
-            }
-            ticketNode.set("comments", commentNodes);
+            ticketNode.putPOJO("comments", ticket.getComments() != null ? ticket.getComments() : Collections.emptyList());
 
             ticketNodes.add(ticketNode);
         }
         node.set("tickets", ticketNodes);
+
+        outputs.add(node);
+    }
+
+    public void viewMilestonesOutput(List<Milestone> milestones) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ArrayNode milestoneNodes = MAPPER.createArrayNode();
+        for (Milestone milestone : milestones) {
+            ObjectNode milestoneNode = MAPPER.createObjectNode();
+
+            milestoneNode.put("name", milestone.getName());
+            milestoneNode.putPOJO("blockingFor", milestone.getBlockingFor());
+            milestoneNode.put("dueDate", Objects.toString(milestone.getDueDate()));
+            milestoneNode.put("createdAt", Objects.toString(milestone.getCreatedAt()));
+            milestoneNode.putPOJO("tickets", milestone.getTickets());
+            milestoneNode.putPOJO("assignedDevs", milestone.getAssignedDevs());
+            milestoneNode.put("createdBy", milestone.getCreatedBy());
+            milestoneNode.put("status", Objects.toString(milestone.getStatus()));
+            milestoneNode.put("isBlocked", milestone.getIsBlocked());
+            milestoneNode.put("daysUntilDue", milestone.getDaysUntilDue());
+            milestoneNode.put("overdueBy", milestone.getOverdueBy());
+            milestoneNode.putPOJO("openTickets", milestone.getOpenTickets());
+            milestoneNode.putPOJO("closedTickets", milestone.getClosedTickets());
+            milestoneNode.put("completionPercentage", milestone.getCompletionPercentage());
+            milestoneNode.putPOJO("repartition", milestone.getRepartition());
+
+            milestoneNodes.add(milestoneNode);
+        }
+        node.set("milestones", milestoneNodes);
 
         outputs.add(node);
     }

@@ -13,6 +13,7 @@ public class Milestone {
     private String name;
     private List<String> blockingFor;
     private LocalDate dueDate;
+    private LocalDate createdAt;
     private List<Integer> tickets;
     private List<String> assignedDevs;
     private String createdBy;

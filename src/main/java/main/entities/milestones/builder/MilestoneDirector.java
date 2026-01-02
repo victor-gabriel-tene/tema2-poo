@@ -39,6 +39,7 @@ public class MilestoneDirector {
         }
         builder.setBlockingFor(commandInput.getBlockingFor());
         builder.setDueDate(commandInput.getDueDate());
+        builder.setCreatedAt(commandInput.getTimestamp());
         builder.setTickets(commandInput.getTickets());
         builder.setAssignedDevs(commandInput.getAssignedDevs());
         builder.setCreatedBy(commandInput.getUsername());
@@ -46,15 +47,15 @@ public class MilestoneDirector {
         builder.setIsBlocked(false);
         if (commandInput.getDueDate().isBefore(commandInput.getTimestamp())) {
             builder.setDaysUntilDue(0);
-            builder.setOverdueBy((int) ChronoUnit.DAYS.between(
-                    commandInput.getDueDate(),
-                    commandInput.getTimestamp()
-            ) + 1);
+            builder.setOverdueBy(
+                    (int) ChronoUnit.DAYS
+                            .between(commandInput.getDueDate(), commandInput.getTimestamp()) + 1
+            );
         } else {
-            builder.setDaysUntilDue((int) ChronoUnit.DAYS.between(
-                    commandInput.getTimestamp(),
-                    commandInput.getDueDate()
-            ) + 1);
+            builder.setDaysUntilDue(
+                    (int) ChronoUnit.DAYS
+                            .between(commandInput.getTimestamp(), commandInput.getDueDate()) + 1
+            );
             builder.setOverdueBy(0);
         }
         builder.setOpenTickets(commandInput.getTickets().stream()
@@ -67,13 +68,13 @@ public class MilestoneDirector {
         );
         builder.setCompletionPercentage(Workflow.round(
                 (double) builder.getMilestone().getClosedTickets().size() /
-                        builder.getMilestone().getOpenTickets().size())
+                        builder.getMilestone().getTickets().size())
         );
 
         final List<Repartition> repartitions = new ArrayList<>();
         for (String developer : commandInput.getAssignedDevs()) {
             Repartition repartition = new Repartition(developer, commandInput.getTickets().stream()
-                    .filter(id -> workflow.getTickets().get(id).getAssignedTo().equals(developer))
+                    .filter(id -> developer.equals(workflow.getTickets().get(id).getAssignedTo()))
                     .toList()
             );
             repartitions.add(repartition);

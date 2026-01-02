@@ -28,6 +28,11 @@ public class MilestoneBuilder implements MilestoneBuilderTemplate {
     }
 
     @Override
+    public void setCreatedAt(LocalDate createdAt) {
+        milestone.setCreatedAt(createdAt);
+    }
+
+    @Override
     public void setTickets(List<Integer> tickets) {
         milestone.setTickets(tickets);
     }
