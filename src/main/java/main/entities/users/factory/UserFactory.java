@@ -1,8 +1,9 @@
-package main.entities.users;
+package main.entities.users.factory;
 
 import fileio.UserInput;
 import lombok.Getter;
 import main.entities.Workflow;
+import main.entities.users.User;
 
 @Getter
 public abstract class UserFactory<T extends User> {

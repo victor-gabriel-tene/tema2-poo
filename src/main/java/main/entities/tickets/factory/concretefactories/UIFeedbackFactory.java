@@ -1,10 +1,10 @@
-package main.entities.tickets.factories;
+package main.entities.tickets.factory.concretefactories;
 
 import fileio.CommandInput;
 import main.entities.Workflow;
-import main.entities.tickets.TicketDirector;
-import main.entities.tickets.TicketFactory;
-import main.entities.tickets.builders.UIFeedbackBuilder;
+import main.entities.tickets.builder.TicketDirector;
+import main.entities.tickets.builder.concretebuilders.UIFeedbackBuilder;
+import main.entities.tickets.factory.TicketFactory;
 import main.entities.tickets.types.UIFeedback;
 
 public class UIFeedbackFactory extends TicketFactory<UIFeedback> {

@@ -1,10 +1,10 @@
-package main.entities.tickets.factories;
+package main.entities.tickets.factory.concretefactories;
 
 import fileio.CommandInput;
 import main.entities.Workflow;
-import main.entities.tickets.TicketDirector;
-import main.entities.tickets.TicketFactory;
-import main.entities.tickets.builders.BugBuilder;
+import main.entities.tickets.builder.TicketDirector;
+import main.entities.tickets.builder.concretebuilders.BugBuilder;
+import main.entities.tickets.factory.TicketFactory;
 import main.entities.tickets.types.Bug;
 
 public class BugFactory extends TicketFactory<Bug> {

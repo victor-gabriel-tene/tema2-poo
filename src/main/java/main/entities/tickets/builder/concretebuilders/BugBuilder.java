@@ -1,9 +1,9 @@
-package main.entities.tickets.builders;
+package main.entities.tickets.builder.concretebuilders;
 
 import lombok.Getter;
 import main.entities.comments.Comment;
+import main.entities.tickets.builder.TicketBuilder;
 import main.enums.*;
-import main.entities.tickets.TicketBuilder;
 import main.entities.tickets.types.Bug;
 
 import java.time.LocalDate;

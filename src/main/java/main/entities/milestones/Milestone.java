@@ -1,10 +1,14 @@
 package main.entities.milestones;
 
+import lombok.Getter;
+import lombok.Setter;
 import main.enums.MilestoneStatus;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Getter
+@Setter
 public class Milestone {
     private String name;
     private List<String> blockingFor;
@@ -19,5 +23,5 @@ public class Milestone {
     private List<Integer> openTickets;
     private List<Integer> closedTickets;
     private Double completionPercentage;
-    private Repartition repartition;
+    private List<Repartition> repartition;
 }

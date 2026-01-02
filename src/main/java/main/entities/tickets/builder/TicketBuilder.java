@@ -1,4 +1,4 @@
-package main.entities.tickets;
+package main.entities.tickets.builder;
 
 import main.entities.comments.Comment;
 import main.enums.Expertise;

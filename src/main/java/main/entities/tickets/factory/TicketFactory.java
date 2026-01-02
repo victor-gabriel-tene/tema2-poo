@@ -1,9 +1,10 @@
-package main.entities.tickets;
+package main.entities.tickets.factory;
 
 import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
 import main.entities.Workflow;
+import main.entities.tickets.Ticket;
 
 @Setter
 @Getter

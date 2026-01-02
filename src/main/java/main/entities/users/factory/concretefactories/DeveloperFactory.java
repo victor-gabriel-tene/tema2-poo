@@ -1,8 +1,8 @@
-package main.entities.users.factories;
+package main.entities.users.factory.concretefactories;
 
 import fileio.UserInput;
 import main.entities.Workflow;
-import main.entities.users.UserFactory;
+import main.entities.users.factory.UserFactory;
 import main.entities.users.types.Developer;
 
 public class DeveloperFactory extends UserFactory<Developer> {

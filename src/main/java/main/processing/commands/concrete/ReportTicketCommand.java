@@ -1,9 +1,9 @@
 package main.processing.commands.concrete;
 
 import fileio.CommandInput;
-import main.entities.tickets.factories.BugFactory;
-import main.entities.tickets.factories.FeatureRequestFactory;
-import main.entities.tickets.factories.UIFeedbackFactory;
+import main.entities.tickets.factory.concretefactories.BugFactory;
+import main.entities.tickets.factory.concretefactories.FeatureRequestFactory;
+import main.entities.tickets.factory.concretefactories.UIFeedbackFactory;
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;

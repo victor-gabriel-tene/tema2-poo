@@ -1,0 +1,87 @@
+package main.entities.milestones.builder;
+
+import fileio.CommandInput;
+import main.entities.Workflow;
+import main.entities.milestones.Milestone;
+import main.entities.milestones.Repartition;
+import main.entities.tickets.Ticket;
+import main.enums.MilestoneStatus;
+import main.enums.TicketStatus;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class MilestoneDirector {
+    private final MilestoneBuilder builder;
+    private final Workflow workflow;
+    private final CommandInput commandInput;
+
+    public MilestoneDirector(MilestoneBuilder builder, Workflow workflow,
+                             CommandInput commandInput) {
+        this.builder = builder;
+        this.workflow = workflow;
+        this.commandInput = commandInput;
+    }
+
+    public void makeMilestone() {
+        builder.setName(commandInput.getName());
+        for (String milestoneName : commandInput.getBlockingFor()) {
+            Milestone milestone = workflow.getMilestones().stream()
+                    .filter(m -> m.getName().equals(milestoneName))
+                    .findFirst().orElse(null);
+            if (milestone == null) {
+                continue;
+            }
+            milestone.setIsBlocked(true);
+        }
+        builder.setBlockingFor(commandInput.getBlockingFor());
+        builder.setDueDate(commandInput.getDueDate());
+        builder.setTickets(commandInput.getTickets());
+        builder.setAssignedDevs(commandInput.getAssignedDevs());
+        builder.setCreatedBy(commandInput.getUsername());
+        builder.setStatus(MilestoneStatus.ACTIVE);
+        builder.setIsBlocked(false);
+        if (commandInput.getDueDate().isBefore(commandInput.getTimestamp())) {
+            builder.setDaysUntilDue(0);
+            builder.setOverdueBy((int) ChronoUnit.DAYS.between(
+                    commandInput.getDueDate(),
+                    commandInput.getTimestamp()
+            ) + 1);
+        } else {
+            builder.setDaysUntilDue((int) ChronoUnit.DAYS.between(
+                    commandInput.getTimestamp(),
+                    commandInput.getDueDate()
+            ) + 1);
+            builder.setOverdueBy(0);
+        }
+        builder.setOpenTickets(commandInput.getTickets().stream()
+                .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.OPEN))
+                .toList()
+        );
+        builder.setClosedTickets(commandInput.getTickets().stream()
+                .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.CLOSED))
+                .toList()
+        );
+        builder.setCompletionPercentage(Workflow.round(
+                (double) builder.getMilestone().getClosedTickets().size() /
+                        builder.getMilestone().getOpenTickets().size())
+        );
+
+        final List<Repartition> repartitions = new ArrayList<>();
+        for (String developer : commandInput.getAssignedDevs()) {
+            Repartition repartition = new Repartition(developer, commandInput.getTickets().stream()
+                    .filter(id -> workflow.getTickets().get(id).getAssignedTo().equals(developer))
+                    .toList()
+            );
+            repartitions.add(repartition);
+        }
+        repartitions.sort(Comparator
+                .comparingInt((Repartition repartition) -> repartition.getAssignedTickets().size())
+                .thenComparing(Repartition::getDeveloper)
+        );
+        builder.setRepartition(repartitions);
+    }
+}

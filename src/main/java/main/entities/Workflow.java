@@ -2,6 +2,7 @@ package main.entities;
 
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
@@ -55,6 +56,8 @@ public class Workflow {
 
     private final ArrayList<Command> commands = new ArrayList<>();
 
+    private final ArrayList<Milestone> milestones = new ArrayList<>();
+
     public void checkPermissions(Command command, User user) throws DeniedPermissionsException {
         List<Role> allowedRoles = command.getAllowedRoles();
         Role userRole = user.getRole();
@@ -87,5 +90,9 @@ public class Workflow {
             this.phase = Phase.DEVELOPMENT;
             this.phaseStart = timestamp;
         }
+    }
+
+    public static Double round(Double n) {
+        return Math.round(n * 100.0) / 100.0;
     }
 }
