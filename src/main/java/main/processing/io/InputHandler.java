@@ -66,6 +66,7 @@ public class InputHandler {
                 case "createMilestone" -> new CreateMilestoneCommand(commandInput, workflow);
                 case "viewMilestones" -> new ViewMilestonesCommand(commandInput, workflow, outputHandler);
                 case "assignTicket" -> new AssignTicketCommand(commandInput, workflow);
+                case "undoAssignTicket" -> new UndoAssignTicketCommand(commandInput, workflow);
                 default -> null;
             };
 
