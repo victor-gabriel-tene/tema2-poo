@@ -13,6 +13,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class MilestoneDirector {
     private final MilestoneBuilder builder;
@@ -63,12 +64,12 @@ public class MilestoneDirector {
 
         builder.setOpenTickets(commandInput.getTickets().stream()
                 .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.OPEN))
-                .toList()
+                .collect(Collectors.toCollection(ArrayList::new))
         );
 
         builder.setClosedTickets(commandInput.getTickets().stream()
                 .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.CLOSED))
-                .toList()
+                .collect(Collectors.toCollection(ArrayList::new))
         );
 
         builder.setCompletionPercentage(Workflow.round(
@@ -80,7 +81,7 @@ public class MilestoneDirector {
         for (String developer : commandInput.getAssignedDevs()) {
             Repartition repartition = new Repartition(developer, commandInput.getTickets().stream()
                     .filter(id -> developer.equals(workflow.getTickets().get(id).getAssignedTo()))
-                    .toList()
+                    .collect(Collectors.toCollection(ArrayList::new))
             );
             repartitions.add(repartition);
         }

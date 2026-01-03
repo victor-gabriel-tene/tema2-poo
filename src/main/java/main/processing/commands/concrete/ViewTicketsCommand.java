@@ -2,6 +2,7 @@ package main.processing.commands.concrete;
 
 import fileio.CommandInput;
 import main.entities.Workflow;
+import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 import main.entities.users.User;
 import main.enums.Role;
@@ -11,6 +12,7 @@ import main.processing.io.OutputHandler;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ViewTicketsCommand extends Command {
     private final OutputHandler outputHandler;
@@ -28,22 +30,30 @@ public class ViewTicketsCommand extends Command {
 
         User user = workflow.findUser(commandInput.getUsername());
 
-        ArrayList<Ticket> ticketsToView = new ArrayList<>(workflow.getTickets());
-        ticketsToView.sort(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId));
+        List<Ticket> ticketsToView = new ArrayList<>(workflow.getTickets());
 
         switch (user.getRole()) {
-            case MANAGER -> {
-                outputHandler.viewTicketsOutput(ticketsToView);
-            }
             case REPORTER -> {
-                outputHandler.viewTicketsOutput(ticketsToView.stream()
-                        .filter((ticket) -> user.getUsername().equals(ticket.getReportedBy()))
-                        .toList()
-                );
+                ticketsToView = ticketsToView.stream()
+                        .filter(ticket -> user.getUsername().equals(ticket.getReportedBy()))
+                        .collect(Collectors.toCollection(ArrayList::new));
             }
             case DEVELOPER -> {
+                List<Milestone> milestones = workflow.getMilestones().stream()
+                        .filter(m -> m.getAssignedDevs().contains(user.getUsername()))
+                        .collect(Collectors.toCollection(ArrayList::new));
 
+                ticketsToView = new ArrayList<>();
+                for (Milestone milestone : milestones) {
+                    ticketsToView.addAll(milestone.getOpenTickets().stream()
+                            .map(ticketId -> workflow.getTickets().get(ticketId))
+                            .collect(Collectors.toCollection(ArrayList::new))
+                    );
+                }
             }
         }
+
+        ticketsToView.sort(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId));
+        outputHandler.viewTicketsOutput(ticketsToView);
     }
 }

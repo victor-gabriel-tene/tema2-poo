@@ -97,4 +97,40 @@ public class OutputHandler {
 
         outputs.add(node);
     }
+
+    public void viewAssignedTicketsOutput(List<Ticket> assignedTickets) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ArrayNode assignedTicketNodes = MAPPER.createArrayNode();
+        for (Ticket assignedTicket : assignedTickets) {
+            ObjectNode  assignedTicketNode = MAPPER.createObjectNode();
+
+            assignedTicketNode.put("id", assignedTicket.getId());
+            assignedTicketNode.put("type",
+                    Objects.toString(assignedTicket.getType()));
+            assignedTicketNode.put("title",  assignedTicket.getTitle());
+            assignedTicketNode.put("businessPriority",
+                    Objects.toString(assignedTicket.getBusinessPriority()));
+            assignedTicketNode.put("status",
+                    Objects.toString(assignedTicket.getStatus()));
+            assignedTicketNode.put("createdAt",
+                    Objects.toString(assignedTicket.getCreatedAt(), ""));
+            assignedTicketNode.put("assignedAt",
+                    Objects.toString(assignedTicket.getAssignedAt(), ""));
+            assignedTicketNode.put("reportedBy",
+                    Objects.toString(assignedTicket.getReportedBy(), ""));
+            assignedTicketNode.putPOJO("comments",
+                    assignedTicket.getComments() != null ?
+                            assignedTicket.getComments() : Collections.emptyList());
+
+            assignedTicketNodes.add(assignedTicketNode);
+        }
+        node.set("assignedTickets", assignedTicketNodes);
+
+        outputs.add(node);
+    }
 }
