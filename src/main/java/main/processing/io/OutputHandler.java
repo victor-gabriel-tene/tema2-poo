@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
-import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 
@@ -46,7 +45,7 @@ public class OutputHandler {
             ObjectNode ticketNode = MAPPER.createObjectNode();
 
             ticketNode.put("id", ticket.getId());
-            ticketNode.put("type", ticket.getType());
+            ticketNode.put("type", String.valueOf(ticket.getType()));
             ticketNode.put("title", ticket.getTitle());
             ticketNode.put("businessPriority", Objects.toString(ticket.getBusinessPriority()));
             ticketNode.put("status", Objects.toString(ticket.getStatus()));

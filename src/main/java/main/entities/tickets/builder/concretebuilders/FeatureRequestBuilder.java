@@ -19,7 +19,7 @@ public class FeatureRequestBuilder implements TicketBuilder {
     }
 
     @Override
-    public void setType(String type) {
+    public void setType(TicketType type) {
         featureRequest.setType(type);
     }
 

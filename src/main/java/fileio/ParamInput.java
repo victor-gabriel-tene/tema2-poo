@@ -9,7 +9,7 @@ import main.enums.*;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class ParamInput {
-    private String type;
+    private TicketType type;
     private String title;
     private Priority businessPriority;
     private String reportedBy;

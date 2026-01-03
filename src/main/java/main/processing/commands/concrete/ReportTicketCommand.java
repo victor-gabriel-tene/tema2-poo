@@ -10,6 +10,7 @@ import main.entities.tickets.types.UIFeedback;
 import main.enums.Phase;
 import main.enums.Role;
 import main.entities.Workflow;
+import main.enums.TicketType;
 import main.processing.commands.Command;
 import main.processing.exceptions.AnonymousReportException;
 import main.processing.exceptions.BaseException;
@@ -33,28 +34,27 @@ public class ReportTicketCommand extends Command {
         }
 
         if (commandInput.getParams().getReportedBy().isEmpty()
-                && !commandInput.getParams().getType().equals("BUG")) {
+                && !commandInput.getParams().getType().equals(TicketType.BUG)) {
             throw new AnonymousReportException("Anonymous reports are only allowed for tickets of type BUG.");
         }
 
-        String type = commandInput.getParams().getType();
+        TicketType type = commandInput.getParams().getType();
         switch (type) {
-            case "BUG" -> {
+            case BUG -> {
                 Bug newBug = new BugFactory(commandInput, workflow).createTicket();
                 workflow.getTickets().add(newBug);
                 workflow.getBugs().add(newBug);
             }
-            case "FEATURE_REQUEST" -> {
+            case FEATURE_REQUEST -> {
                 FeatureRequest featureRequest = new FeatureRequestFactory(commandInput, workflow).createTicket();
                 workflow.getTickets().add(featureRequest);
                 workflow.getFeatureRequests().add(featureRequest);
             }
-            case "UI_FEEDBACK" -> {
+            case UI_FEEDBACK -> {
                 UIFeedback uiFeedback = new UIFeedbackFactory(commandInput, workflow).createTicket();
                 workflow.getTickets().add(uiFeedback);
                 workflow.getUiFeedbacks().add(uiFeedback);
             }
-            default -> {}
         }
     }
 }

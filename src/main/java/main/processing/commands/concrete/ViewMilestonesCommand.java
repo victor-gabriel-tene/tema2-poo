@@ -12,6 +12,7 @@ import main.processing.io.OutputHandler;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ViewMilestonesCommand extends Command {
     private final OutputHandler outputHandler;
@@ -29,22 +30,23 @@ public class ViewMilestonesCommand extends Command {
 
         User user = workflow.findUser(commandInput.getUsername());
 
-        final ArrayList<Milestone> milestonesToView = new ArrayList<>(workflow.getMilestones());
+        List<Milestone> milestonesToView = new ArrayList<>(workflow.getMilestones());
         milestonesToView.sort(Comparator.comparing(Milestone::getDueDate).thenComparing(Milestone::getName));
+
 
         switch (user.getRole()) {
             case MANAGER -> {
-                outputHandler.viewMilestonesOutput(milestonesToView.stream()
+                milestonesToView = milestonesToView.stream()
                         .filter(milestone -> milestone.getCreatedBy().equals(user.getUsername()))
-                        .toList()
-                );
+                        .toList();
             }
             case DEVELOPER -> {
-                outputHandler.viewMilestonesOutput(milestonesToView.stream()
+                milestonesToView = milestonesToView.stream()
                         .filter(milestone -> milestone.getAssignedDevs().contains(user.getUsername()))
-                        .toList()
-                );
+                        .toList();
             }
         }
+
+        outputHandler.viewMilestonesOutput(milestonesToView);
     }
 }

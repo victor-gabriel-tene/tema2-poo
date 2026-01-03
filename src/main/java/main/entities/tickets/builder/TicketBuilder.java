@@ -4,13 +4,14 @@ import main.entities.comments.Comment;
 import main.enums.Expertise;
 import main.enums.Priority;
 import main.enums.TicketStatus;
+import main.enums.TicketType;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public interface TicketBuilder {
     void setId(Integer id);
-    void setType(String type);
+    void setType(TicketType type);
     void setTitle(String title);
     void setBusinessPriority(Priority businessPriority);
     void setStatus(TicketStatus status);

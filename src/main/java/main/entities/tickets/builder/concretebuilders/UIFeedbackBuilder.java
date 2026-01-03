@@ -3,10 +3,7 @@ package main.entities.tickets.builder.concretebuilders;
 import lombok.Getter;
 import main.entities.comments.Comment;
 import main.entities.tickets.builder.TicketBuilder;
-import main.enums.Expertise;
-import main.enums.Impact;
-import main.enums.Priority;
-import main.enums.TicketStatus;
+import main.enums.*;
 import main.entities.tickets.types.UIFeedback;
 
 import java.time.LocalDate;
@@ -22,7 +19,7 @@ public class UIFeedbackBuilder implements TicketBuilder {
     }
 
     @Override
-    public void setType(String type) {
+    public void setType(TicketType type) {
         feedback.setType(type);
     }
 

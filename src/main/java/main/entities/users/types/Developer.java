@@ -1,10 +1,8 @@
 package main.entities.users.types;
 
 import lombok.Getter;
-import main.enums.Expertise;
-import main.enums.Priority;
-import main.enums.Role;
-import main.enums.Seniority;
+import main.entities.tickets.types.UIFeedback;
+import main.enums.*;
 import main.entities.users.User;
 
 import java.time.LocalDate;
@@ -20,7 +18,23 @@ public class Developer extends User {
     public static final Map<Seniority, List<Priority>> priorityAccess = Map.of(
             Seniority.JUNIOR, List.of(Priority.LOW, Priority.MEDIUM),
             Seniority.MID, List.of(Priority.LOW, Priority.MEDIUM, Priority.HIGH),
-            Seniority.SENIOR, List.of(Priority.LOW, Priority.MEDIUM, Priority.HIGH, Priority.CRITICAL)
+            Seniority.SENIOR, List.of(Priority.values())
+    );
+
+    public static final Map<Seniority, List<TicketType>> ticketTypeAccess = Map.of(
+            Seniority.JUNIOR, List.of(TicketType.BUG, TicketType.UI_FEEDBACK),
+            Seniority.MID, List.of(TicketType.values()),
+            Seniority.SENIOR, List.of(TicketType.values())
+    );
+
+    public static final Map<Expertise, List<Expertise>> expertiseAccess = Map.of(
+            Expertise.FRONTEND, List.of(Expertise.FRONTEND, Expertise.DESIGN),
+            Expertise.BACKEND, List.of(Expertise.BACKEND, Expertise.DB),
+            Expertise.FULLSTACK, List.of(Expertise.FRONTEND, Expertise.BACKEND, Expertise.DEVOPS,
+                    Expertise.DESIGN, Expertise.DB),
+            Expertise.DEVOPS, List.of(Expertise.DEVOPS),
+            Expertise.DESIGN, List.of(Expertise.DESIGN, Expertise.FRONTEND),
+            Expertise.DB, List.of(Expertise.DB)
     );
 
     public Developer(String username, String email, Role role,

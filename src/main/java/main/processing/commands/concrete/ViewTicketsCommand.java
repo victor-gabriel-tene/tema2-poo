@@ -6,6 +6,7 @@ import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 import main.entities.users.User;
 import main.enums.Role;
+import main.enums.TicketStatus;
 import main.processing.commands.Command;
 import main.processing.io.OutputHandler;
 
@@ -45,7 +46,9 @@ public class ViewTicketsCommand extends Command {
 
                 ticketsToView = new ArrayList<>();
                 for (Milestone milestone : milestones) {
-                    ticketsToView.addAll(milestone.getOpenTickets().stream()
+                    ticketsToView.addAll(milestone.getTickets().stream()
+                            .filter(ticketId -> workflow.getTickets().get(ticketId)
+                                    .getStatus().equals(TicketStatus.OPEN))
                             .map(ticketId -> workflow.getTickets().get(ticketId))
                             .collect(Collectors.toCollection(ArrayList::new))
                     );

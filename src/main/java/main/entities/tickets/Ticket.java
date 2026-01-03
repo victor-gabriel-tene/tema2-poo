@@ -6,6 +6,7 @@ import main.entities.comments.Comment;
 import main.enums.Expertise;
 import main.enums.Priority;
 import main.enums.TicketStatus;
+import main.enums.TicketType;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.List;
 @Getter
 public class Ticket {
     private Integer id;
-    private String type;
+    private TicketType type;
     private String title;
     private Priority businessPriority;
     private TicketStatus status;

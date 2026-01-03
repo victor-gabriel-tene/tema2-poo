@@ -19,7 +19,7 @@ public class BugBuilder implements TicketBuilder {
     }
 
     @Override
-    public void setType(String type) {
+    public void setType(TicketType type) {
         bug.setType(type);
     }
 

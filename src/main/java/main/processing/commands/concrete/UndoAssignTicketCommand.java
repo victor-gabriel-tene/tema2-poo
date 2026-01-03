@@ -9,7 +9,9 @@ import main.enums.Role;
 import main.enums.TicketStatus;
 import main.processing.commands.Command;
 import main.processing.exceptions.BaseException;
+import main.processing.exceptions.InProgressTicketAssignationException;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class UndoAssignTicketCommand extends Command {
@@ -23,14 +25,16 @@ public class UndoAssignTicketCommand extends Command {
         CommandInput commandInput = getCommandInput();
         Workflow workflow = getWorkflow();
 
-        // TODO: Error handling
-
         Ticket ticket = workflow.getTickets().stream()
                 .filter(t -> t.getId().equals(commandInput.getTicketID()))
                 .findFirst().orElse(null);
 
-        if (ticket == null) {
-            return;
+        if (ticket == null) { return; }
+
+        if (!ticket.getStatus().equals(TicketStatus.IN_PROGRESS)) {
+            throw new InProgressTicketAssignationException(
+                    "Only IN_PROGRESS tickets can be unassigned."
+            );
         }
 
         ticket.setStatus(TicketStatus.OPEN);
@@ -41,20 +45,18 @@ public class UndoAssignTicketCommand extends Command {
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
                 .findFirst().orElse(null);
 
-        if (milestone == null) {
-            return;
-        }
-
-        milestone.getOpenTickets().add(commandInput.getTicketID());
+        if (milestone == null) { return; }
 
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
 
-        if (currentRepartition == null) {
-            return;
-        }
+        if (currentRepartition == null) { return; }
 
         currentRepartition.getAssignedTickets().remove(commandInput.getTicketID());
+        milestone.getRepartition().sort(Comparator
+                .comparingInt((Repartition repartition) -> repartition.getAssignedTickets().size())
+                .thenComparing(Repartition::getDeveloper)
+        );
     }
 }
