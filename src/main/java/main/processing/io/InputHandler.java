@@ -65,6 +65,7 @@ public class InputHandler {
                 case "lostInvestors" -> new LostInvestorsCommand(commandInput, workflow);
                 case "createMilestone" -> new CreateMilestoneCommand(commandInput, workflow);
                 case "viewMilestones" -> new ViewMilestonesCommand(commandInput, workflow, outputHandler);
+                case "assignTicket" -> new AssignTicketCommand(commandInput, workflow);
                 default -> null;
             };
 

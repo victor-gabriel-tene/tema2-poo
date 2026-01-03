@@ -111,6 +111,7 @@ public class Workflow {
         if (this.phase == Phase.TESTING && timestamp.isAfter(phaseEnd)) {
             this.phase = Phase.DEVELOPMENT;
             this.phaseStart = timestamp;
+            this.phaseEnd = null;
         }
     }
 

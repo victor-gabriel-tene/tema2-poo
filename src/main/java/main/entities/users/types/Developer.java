@@ -8,15 +8,14 @@ import main.enums.Seniority;
 import main.entities.users.User;
 
 import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @Getter
 public class Developer extends User {
-    private LocalDate hireDate;
-    private Expertise expertiseArea;
-    private Seniority seniority;
+    private final LocalDate hireDate;
+    private final Expertise expertiseArea;
+    private final Seniority seniority;
 
     public static final Map<Seniority, List<Priority>> priorityAccess = Map.of(
             Seniority.JUNIOR, List.of(Priority.LOW, Priority.MEDIUM),

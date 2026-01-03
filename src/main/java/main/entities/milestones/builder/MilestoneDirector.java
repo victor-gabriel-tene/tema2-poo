@@ -27,7 +27,6 @@ public class MilestoneDirector {
     }
 
     public void makeMilestone() {
-        builder.setName(commandInput.getName());
         for (String milestoneName : commandInput.getBlockingFor()) {
             Milestone milestone = workflow.getMilestones().stream()
                     .filter(m -> m.getName().equals(milestoneName))
@@ -37,6 +36,8 @@ public class MilestoneDirector {
             }
             milestone.setIsBlocked(true);
         }
+
+        builder.setName(commandInput.getName());
         builder.setBlockingFor(commandInput.getBlockingFor());
         builder.setDueDate(commandInput.getDueDate());
         builder.setCreatedAt(commandInput.getTimestamp());
@@ -45,6 +46,7 @@ public class MilestoneDirector {
         builder.setCreatedBy(commandInput.getUsername());
         builder.setStatus(MilestoneStatus.ACTIVE);
         builder.setIsBlocked(false);
+
         if (commandInput.getDueDate().isBefore(commandInput.getTimestamp())) {
             builder.setDaysUntilDue(0);
             builder.setOverdueBy(
@@ -58,14 +60,17 @@ public class MilestoneDirector {
             );
             builder.setOverdueBy(0);
         }
+
         builder.setOpenTickets(commandInput.getTickets().stream()
                 .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.OPEN))
                 .toList()
         );
+
         builder.setClosedTickets(commandInput.getTickets().stream()
                 .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.CLOSED))
                 .toList()
         );
+
         builder.setCompletionPercentage(Workflow.round(
                 (double) builder.getMilestone().getClosedTickets().size() /
                         builder.getMilestone().getTickets().size())
@@ -83,6 +88,7 @@ public class MilestoneDirector {
                 .comparingInt((Repartition repartition) -> repartition.getAssignedTickets().size())
                 .thenComparing(Repartition::getDeveloper)
         );
+
         builder.setRepartition(repartitions);
     }
 }

@@ -20,4 +20,5 @@ public class CommandInput {
     private List<String> blockingFor;
     private List<Integer> tickets;
     private List<String> assignedDevs;
+    private Integer ticketID;
 }
