@@ -21,4 +21,5 @@ public class CommandInput {
     private List<Integer> tickets;
     private List<String> assignedDevs;
     private Integer ticketID;
+    private String comment;
 }

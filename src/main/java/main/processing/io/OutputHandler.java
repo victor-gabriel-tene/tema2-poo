@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 
@@ -54,7 +55,20 @@ public class OutputHandler {
             ticketNode.put("solvedAt", Objects.toString(ticket.getSolvedAt(), ""));
             ticketNode.put("assignedTo", Objects.toString(ticket.getAssignedTo(), ""));
             ticketNode.put("reportedBy", Objects.toString(ticket.getReportedBy(), ""));
-            ticketNode.putPOJO("comments", ticket.getComments() != null ? ticket.getComments() : Collections.emptyList());
+
+            ArrayNode commentNodes = MAPPER.createArrayNode();
+            if (ticket.getComments() != null) {
+                for (Comment comment : ticket.getComments()) {
+                    ObjectNode commentNode = MAPPER.createObjectNode();
+
+                    commentNode.put("author", comment.getAuthor());
+                    commentNode.put("content", comment.getContent());
+                    commentNode.put("createdAt", Objects.toString(comment.getCreatedAt()));
+
+                    commentNodes.add(commentNode);
+                }
+            }
+            ticketNode.set("comments", commentNodes);
 
             ticketNodes.add(ticketNode);
         }
@@ -122,9 +136,20 @@ public class OutputHandler {
                     Objects.toString(assignedTicket.getAssignedAt(), ""));
             assignedTicketNode.put("reportedBy",
                     Objects.toString(assignedTicket.getReportedBy(), ""));
-            assignedTicketNode.putPOJO("comments",
-                    assignedTicket.getComments() != null ?
-                            assignedTicket.getComments() : Collections.emptyList());
+
+            ArrayNode commentNodes = MAPPER.createArrayNode();
+            if (assignedTicket.getComments() != null) {
+                for (Comment comment : assignedTicket.getComments()) {
+                    ObjectNode commentNode = MAPPER.createObjectNode();
+
+                    commentNode.put("author", comment.getAuthor());
+                    commentNode.put("content", comment.getContent());
+                    commentNode.put("createdAt", String.valueOf(comment.getCreatedAt()));
+
+                    commentNodes.add(commentNode);
+                }
+            }
+            assignedTicketNode.set("comments", commentNodes);
 
             assignedTicketNodes.add(assignedTicketNode);
         }
