@@ -35,16 +35,12 @@ public class ViewMilestonesCommand extends Command {
 
 
         switch (user.getRole()) {
-            case MANAGER -> {
-                milestonesToView = milestonesToView.stream()
-                        .filter(milestone -> milestone.getCreatedBy().equals(user.getUsername()))
-                        .toList();
-            }
-            case DEVELOPER -> {
-                milestonesToView = milestonesToView.stream()
-                        .filter(milestone -> milestone.getAssignedDevs().contains(user.getUsername()))
-                        .toList();
-            }
+            case MANAGER -> milestonesToView = milestonesToView.stream()
+                    .filter(milestone -> milestone.getCreatedBy().equals(user.getUsername()))
+                    .toList();
+            case DEVELOPER -> milestonesToView = milestonesToView.stream()
+                    .filter(milestone -> milestone.getAssignedDevs().contains(user.getUsername()))
+                    .toList();
         }
 
         outputHandler.viewMilestonesOutput(milestonesToView);

@@ -33,13 +33,11 @@ public class AssignTicketCommand extends Command {
         Developer developer = workflow.getDevelopers().stream()
                 .filter(dev -> dev.getUsername().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-
         if (developer == null) { return; }
 
         Ticket ticket = workflow.getTickets().stream()
                 .filter(t -> t.getId().equals(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-
         if (ticket == null) { return; }
 
         if (!Developer.expertiseAccess.get(developer.getExpertiseArea()).contains(ticket.getExpertiseArea())) {
@@ -106,7 +104,6 @@ public class AssignTicketCommand extends Command {
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-
         if (milestone == null) { return; }
 
         if (!milestone.getAssignedDevs().contains(developer.getUsername())) {
@@ -134,7 +131,6 @@ public class AssignTicketCommand extends Command {
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-
         if (currentRepartition == null) { return; }
 
         currentRepartition.getAssignedTickets().add(commandInput.getTicketID());

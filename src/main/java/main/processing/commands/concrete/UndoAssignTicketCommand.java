@@ -28,7 +28,6 @@ public class UndoAssignTicketCommand extends Command {
         Ticket ticket = workflow.getTickets().stream()
                 .filter(t -> t.getId().equals(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-
         if (ticket == null) { return; }
 
         if (!ticket.getStatus().equals(TicketStatus.IN_PROGRESS)) {
@@ -44,13 +43,11 @@ public class UndoAssignTicketCommand extends Command {
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-
         if (milestone == null) { return; }
 
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-
         if (currentRepartition == null) { return; }
 
         currentRepartition.getAssignedTickets().remove(commandInput.getTicketID());

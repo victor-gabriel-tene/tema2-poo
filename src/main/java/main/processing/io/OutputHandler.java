@@ -10,7 +10,6 @@ import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Ticket;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
