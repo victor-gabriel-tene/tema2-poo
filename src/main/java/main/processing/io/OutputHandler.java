@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
+import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 
 import java.util.List;
@@ -56,16 +57,14 @@ public class OutputHandler {
             ticketNode.put("reportedBy", Objects.toString(ticket.getReportedBy(), ""));
 
             ArrayNode commentNodes = MAPPER.createArrayNode();
-            if (ticket.getComments() != null) {
-                for (Comment comment : ticket.getComments()) {
-                    ObjectNode commentNode = MAPPER.createObjectNode();
+            for (Comment comment : ticket.getComments()) {
+                ObjectNode commentNode = MAPPER.createObjectNode();
 
-                    commentNode.put("author", comment.getAuthor());
-                    commentNode.put("content", comment.getContent());
-                    commentNode.put("createdAt", Objects.toString(comment.getCreatedAt()));
+                commentNode.put("author", comment.getAuthor());
+                commentNode.put("content", comment.getContent());
+                commentNode.put("createdAt", Objects.toString(comment.getCreatedAt()));
 
-                    commentNodes.add(commentNode);
-                }
+                commentNodes.add(commentNode);
             }
             ticketNode.set("comments", commentNodes);
 
@@ -137,22 +136,77 @@ public class OutputHandler {
                     Objects.toString(assignedTicket.getReportedBy(), ""));
 
             ArrayNode commentNodes = MAPPER.createArrayNode();
-            if (assignedTicket.getComments() != null) {
-                for (Comment comment : assignedTicket.getComments()) {
-                    ObjectNode commentNode = MAPPER.createObjectNode();
+            for (Comment comment : assignedTicket.getComments()) {
+                ObjectNode commentNode = MAPPER.createObjectNode();
 
-                    commentNode.put("author", comment.getAuthor());
-                    commentNode.put("content", comment.getContent());
-                    commentNode.put("createdAt", String.valueOf(comment.getCreatedAt()));
+                commentNode.put("author", comment.getAuthor());
+                commentNode.put("content", comment.getContent());
+                commentNode.put("createdAt", String.valueOf(comment.getCreatedAt()));
 
-                    commentNodes.add(commentNode);
-                }
+                commentNodes.add(commentNode);
             }
             assignedTicketNode.set("comments", commentNodes);
 
             assignedTicketNodes.add(assignedTicketNode);
         }
         node.set("assignedTickets", assignedTicketNodes);
+
+        outputs.add(node);
+    }
+
+    public void viewTicketHistoryOutput(List<Ticket> tickets) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ArrayNode ticketsNode = MAPPER.createArrayNode();
+        for (Ticket ticket : tickets) {
+            ObjectNode ticketNode = MAPPER.createObjectNode();
+
+            ticketNode.put("id", ticket.getId());
+            ticketNode.put("title",  ticket.getTitle());
+            ticketNode.put("status", String.valueOf(ticket.getStatus()));
+
+            ArrayNode actionsNode = MAPPER.createArrayNode();
+            for (Action action : ticket.getActions()) {
+                ObjectNode actionNode = MAPPER.createObjectNode();
+
+                switch (action.getAction()) {
+                    case "STATUS_CHANGED" -> {
+                        actionNode.put("from", String.valueOf(action.getFromStatus()));
+                        actionNode.put("to", String.valueOf(action.getToStatus()));
+                    }
+                    case "ADDED_TO_MILESTONE" ->
+                            actionNode.put("milestone", action.getMilestone());
+                    case "REMOVED_FROM_DEV" ->
+                            actionNode.put("from", action.getFromDeveloper());
+                }
+
+                actionNode.put("by", action.getBy());
+                actionNode.put("timestamp", String.valueOf(action.getTimestamp()));
+                actionNode.put("action", action.getAction());
+
+                actionsNode.add(actionNode);
+            }
+            ticketNode.set("actions", actionsNode);
+
+            ArrayNode commentNodes = MAPPER.createArrayNode();
+            for (Comment comment : ticket.getComments()) {
+                ObjectNode commentNode = MAPPER.createObjectNode();
+
+                commentNode.put("author", comment.getAuthor());
+                commentNode.put("content", comment.getContent());
+                commentNode.put("createdAt", String.valueOf(comment.getCreatedAt()));
+
+                commentNodes.add(commentNode);
+            }
+            ticketNode.set("comments", commentNodes);
+
+            ticketsNode.add(ticketNode);
+        }
+        node.set("ticketHistory", ticketsNode);
 
         outputs.add(node);
     }

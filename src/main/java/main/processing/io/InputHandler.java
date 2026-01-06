@@ -72,6 +72,7 @@ public class InputHandler {
                 case "undoAddComment" -> new UndoAddCommentCommand(commandInput, workflow);
                 case "changeStatus" -> new ChangeStatusCommand(commandInput, workflow);
                 case "undoChangeStatus" -> new UndoChangeStatusCommand(commandInput, workflow);
+                case "viewTicketHistory" -> new ViewTicketHistoryCommand(commandInput, workflow, outputHandler);
                 default -> null;
             };
 

@@ -126,6 +126,33 @@ public class Workflow {
                     continue;
                 }
 
+                if (milestone.getClosedTickets().size() == milestone.getTickets().size()) {
+                    milestone.setStatus(MilestoneStatus.COMPLETED);
+
+                    for (String milestoneName : milestone.getBlockingFor()) {
+                        Milestone currentMilestone = milestones.stream()
+                                .filter(m -> m.getName().equals(milestoneName))
+                                .findFirst().orElse(null);
+                        if (currentMilestone == null) {
+                            continue;
+                        }
+
+                        if (currentMilestone.getIsBlocked() &&
+                                timestamp.isAfter(currentMilestone.getDueDate())) {
+                            for (Integer ticketId : milestone.getTickets()) {
+                                Ticket ticket = this.tickets.get(ticketId);
+                                ticket.setBusinessPriority(Priority.CRITICAL);
+                            }
+
+                            // TODO: devs receive a special notification
+                        }
+                        currentMilestone.setIsBlocked(false);
+                    }
+
+                    continue;
+                }
+                milestone.setStatus(MilestoneStatus.ACTIVE);
+
                 if (milestone.getDueDate().isBefore(timestamp)) {
                     milestone.setDaysUntilDue(0);
                     milestone.setOverdueBy(
@@ -163,32 +190,6 @@ public class Workflow {
 
                         // TODO: devs receive notification
                     }
-                }
-
-                if (milestone.getClosedTickets().size() == milestone.getTickets().size()) {
-                    milestone.setStatus(MilestoneStatus.COMPLETED);
-
-                    for (String milestoneName : milestone.getBlockingFor()) {
-                        Milestone currentMilestone = milestones.stream()
-                                .filter(m -> m.getName().equals(milestoneName))
-                                .findFirst().orElse(null);
-                        if (currentMilestone == null) {
-                            continue;
-                        }
-
-                        if (currentMilestone.getIsBlocked() &&
-                                timestamp.isAfter(currentMilestone.getDueDate())) {
-                            for (Integer ticketId : milestone.getTickets()) {
-                                Ticket ticket = this.tickets.get(ticketId);
-                                ticket.setBusinessPriority(Priority.CRITICAL);
-                            }
-
-                            // TODO: devs receive a special notification
-                        }
-                        currentMilestone.setIsBlocked(false);
-                    }
-                } else {
-                    milestone.setStatus(MilestoneStatus.ACTIVE);
                 }
 
                 for (Integer ticketId : milestone.getTickets()) {

@@ -47,15 +47,6 @@ public class UndoAssignTicketCommand extends Command {
                         .timestamp(commandInput.getTimestamp())
                         .build()
         );
-        ticket.getActions().add(
-                Action.builder()
-                        .action("STATUS_CHANGED")
-                        .fromStatus(TicketStatus.IN_PROGRESS)
-                        .toStatus(TicketStatus.OPEN)
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
 
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
