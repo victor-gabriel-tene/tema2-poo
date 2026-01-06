@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
+import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
@@ -171,7 +172,6 @@ public class Workflow {
                         Milestone currentMilestone = milestones.stream()
                                 .filter(m -> m.getName().equals(milestoneName))
                                 .findFirst().orElse(null);
-
                         if (currentMilestone == null) {
                             continue;
                         }
@@ -187,6 +187,8 @@ public class Workflow {
                         }
                         currentMilestone.setIsBlocked(false);
                     }
+                } else {
+                    milestone.setStatus(MilestoneStatus.ACTIVE);
                 }
 
                 for (Integer ticketId : milestone.getTickets()) {
@@ -200,9 +202,27 @@ public class Workflow {
                     }
 
                     if (!Developer.priorityAccess.get(developer.getSeniority()).contains(ticket.getBusinessPriority())) {
+                        TicketStatus oldStatus = ticket.getStatus();
                         ticket.setStatus(TicketStatus.OPEN);
                         ticket.setAssignedAt(null);
                         ticket.setAssignedTo(null);
+                        ticket.getActions().add(
+                                Action.builder()
+                                        .action("STATUS_CHANGED")
+                                        .fromStatus(oldStatus)
+                                        .toStatus(ticket.getStatus())
+                                        .by(developer.getUsername())
+                                        .timestamp(timestamp)
+                                        .build()
+                        );
+                        ticket.getActions().add(
+                                Action.builder()
+                                        .action("REMOVED_FROM_DEV")
+                                        .by("system")
+                                        .fromDeveloper(developer.getUsername())
+                                        .timestamp(timestamp)
+                                        .build()
+                        );
 
                         milestone.getOpenTickets().add(ticketId);
                         Repartition currentRepartition = milestone.getRepartition().stream()

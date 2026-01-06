@@ -24,8 +24,6 @@ public class AddCommentCommand extends Command {
         CommandInput commandInput = getCommandInput();
         Workflow workflow = getWorkflow();
 
-        // TODO: Error Handling
-
         Ticket ticket = workflow.getTickets().stream()
                 .filter(t -> t.getId().equals(commandInput.getTicketID()))
                 .findFirst().orElse(null);
@@ -58,7 +56,7 @@ public class AddCommentCommand extends Command {
 
         if (user.getRole().equals(Role.DEVELOPER) &&
                 !user.getUsername().equals(ticket.getAssignedTo())) {
-            throw new UnassignedTicketCommentException(
+            throw new UnassignedTicketException(
                     "Ticket " + ticket.getId() +
                             " is not assigned to the developer " + user.getUsername() + "."
             );
@@ -72,9 +70,6 @@ public class AddCommentCommand extends Command {
             );
         }
 
-        if (ticket.getComments() == null) {
-            ticket.setComments(new ArrayList<>());
-        }
         ticket.getComments().add(comment);
     }
 }

@@ -9,6 +9,8 @@ import main.entities.tickets.builder.concretebuilders.UIFeedbackBuilder;
 import main.enums.Priority;
 import main.enums.TicketStatus;
 
+import java.util.ArrayList;
+
 public class TicketDirector {
     private final CommandInput commandInput;
     private final Workflow workflow;
@@ -33,9 +35,10 @@ public class TicketDirector {
         builder.setSolvedAt(null);
         builder.setAssignedTo(null);
         builder.setReportedBy(params.getReportedBy());
-        builder.setComments(null);
+        builder.setComments(new ArrayList<>());
         builder.setExpertiseArea(params.getExpertiseArea());
         builder.setDescription(params.getDescription());
+        builder.setActions(new ArrayList<>());
     }
 
     public void makeBug(BugBuilder builder) {

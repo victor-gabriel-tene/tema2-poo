@@ -1,6 +1,7 @@
 package main.entities.tickets.builder;
 
 import main.entities.comments.Comment;
+import main.entities.tickets.Action;
 import main.enums.Expertise;
 import main.enums.Priority;
 import main.enums.TicketStatus;
@@ -23,4 +24,5 @@ public interface TicketBuilder {
     void setComments(List<Comment> comments);
     void setExpertiseArea(Expertise expertiseArea);
     void setDescription(String description);
+    void setActions(List<Action> actions);
 }

@@ -2,6 +2,7 @@ package main.entities.tickets.builder.concretebuilders;
 
 import lombok.Getter;
 import main.entities.comments.Comment;
+import main.entities.tickets.Action;
 import main.entities.tickets.builder.TicketBuilder;
 import main.enums.*;
 import main.entities.tickets.types.Bug;
@@ -76,6 +77,11 @@ public class BugBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         bug.setDescription(description);
+    }
+
+    @Override
+    public void setActions(List<Action> actions) {
+        bug.setActions(actions);
     }
 
     public void setExpectedBehavior(String expectedBehavior) {

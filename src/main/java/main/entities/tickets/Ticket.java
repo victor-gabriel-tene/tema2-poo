@@ -27,4 +27,5 @@ public class Ticket {
     private List<Comment> comments;
     private Expertise expertiseArea;
     private String description;
+    private List<Action> actions;
 }

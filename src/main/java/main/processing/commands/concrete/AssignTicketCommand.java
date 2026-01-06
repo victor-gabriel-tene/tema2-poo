@@ -4,6 +4,7 @@ import fileio.CommandInput;
 import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
+import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 import main.enums.Expertise;
@@ -127,6 +128,22 @@ public class AssignTicketCommand extends Command {
         ticket.setStatus(TicketStatus.IN_PROGRESS);
         ticket.setAssignedAt(commandInput.getTimestamp());
         ticket.setAssignedTo(commandInput.getUsername());
+        ticket.getActions().add(
+                Action.builder()
+                        .action("ASSIGNED")
+                        .by(commandInput.getUsername())
+                        .timestamp(commandInput.getTimestamp())
+                        .build()
+        );
+        ticket.getActions().add(
+                Action.builder()
+                        .action("STATUS_CHANGED")
+                        .fromStatus(TicketStatus.OPEN)
+                        .toStatus(TicketStatus.IN_PROGRESS)
+                        .by(commandInput.getUsername())
+                        .timestamp(commandInput.getTimestamp())
+                        .build()
+        );
 
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))

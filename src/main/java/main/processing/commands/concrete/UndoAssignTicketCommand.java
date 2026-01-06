@@ -4,6 +4,7 @@ import fileio.CommandInput;
 import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
+import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.enums.Role;
 import main.enums.TicketStatus;
@@ -39,6 +40,22 @@ public class UndoAssignTicketCommand extends Command {
         ticket.setStatus(TicketStatus.OPEN);
         ticket.setAssignedAt(null);
         ticket.setAssignedTo(null);
+        ticket.getActions().add(
+                Action.builder()
+                        .action("DE-ASSIGNED")
+                        .by(commandInput.getUsername())
+                        .timestamp(commandInput.getTimestamp())
+                        .build()
+        );
+        ticket.getActions().add(
+                Action.builder()
+                        .action("STATUS_CHANGED")
+                        .fromStatus(TicketStatus.IN_PROGRESS)
+                        .toStatus(TicketStatus.OPEN)
+                        .by(commandInput.getUsername())
+                        .timestamp(commandInput.getTimestamp())
+                        .build()
+        );
 
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))

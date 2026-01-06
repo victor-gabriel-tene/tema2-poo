@@ -70,6 +70,8 @@ public class InputHandler {
                 case "viewAssignedTickets" -> new ViewAssignedTicketsCommand(commandInput, workflow, outputHandler);
                 case "addComment" -> new AddCommentCommand(commandInput, workflow);
                 case "undoAddComment" -> new UndoAddCommentCommand(commandInput, workflow);
+                case "changeStatus" -> new ChangeStatusCommand(commandInput, workflow);
+                case "undoChangeStatus" -> new UndoChangeStatusCommand(commandInput, workflow);
                 default -> null;
             };
 

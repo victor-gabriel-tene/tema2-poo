@@ -30,7 +30,7 @@ public class UndoAddCommentCommand extends Command {
 
         if (ticket.getReportedBy().isEmpty()) {
             throw new AnonymousTicketCommentException(
-                "Comments are not allowed on anonymous tickets."
+                    "Comments are not allowed on anonymous tickets."
             );
         }
 

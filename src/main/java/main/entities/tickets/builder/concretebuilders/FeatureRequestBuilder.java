@@ -2,6 +2,7 @@ package main.entities.tickets.builder.concretebuilders;
 
 import lombok.Getter;
 import main.entities.comments.Comment;
+import main.entities.tickets.Action;
 import main.entities.tickets.builder.TicketBuilder;
 import main.enums.*;
 import main.entities.tickets.types.FeatureRequest;
@@ -76,6 +77,11 @@ public class FeatureRequestBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         featureRequest.setDescription(description);
+    }
+
+    @Override
+    public void setActions(List<Action> actions) {
+        featureRequest.setActions(actions);
     }
 
     public void setBusinessValue(Impact businessValue) {

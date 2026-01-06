@@ -2,6 +2,7 @@ package main.entities.tickets.builder.concretebuilders;
 
 import lombok.Getter;
 import main.entities.comments.Comment;
+import main.entities.tickets.Action;
 import main.entities.tickets.builder.TicketBuilder;
 import main.enums.*;
 import main.entities.tickets.types.UIFeedback;
@@ -76,6 +77,11 @@ public class UIFeedbackBuilder implements TicketBuilder {
     @Override
     public void setDescription(String description) {
         feedback.setDescription(description);
+    }
+
+    @Override
+    public void setActions(List<Action> actions) {
+        feedback.setActions(actions);
     }
 
     public void setUiElementId(String uiElementId) {
