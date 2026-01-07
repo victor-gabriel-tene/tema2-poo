@@ -22,4 +22,5 @@ public class CommandInput {
     private List<String> assignedDevs;
     private Integer ticketID;
     private String comment;
+    private FilterInput filters;
 }

@@ -1,12 +1,13 @@
 package main.entities.users.types;
 
+import lombok.Getter;
 import main.entities.users.User;
 import main.enums.Role;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class Manager extends User {
     private LocalDate hireDate;
     private List<String> subordinates;

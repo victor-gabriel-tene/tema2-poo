@@ -1,7 +1,6 @@
 package main.entities.users.types;
 
 import lombok.Getter;
-import main.entities.tickets.types.UIFeedback;
 import main.enums.*;
 import main.entities.users.User;
 
@@ -14,6 +13,7 @@ public class Developer extends User {
     private final LocalDate hireDate;
     private final Expertise expertiseArea;
     private final Seniority seniority;
+    private final Double performanceScore;
 
     public static final Map<Seniority, List<Priority>> priorityAccess = Map.of(
             Seniority.JUNIOR, List.of(Priority.LOW, Priority.MEDIUM),
@@ -44,5 +44,6 @@ public class Developer extends User {
         this.hireDate = hireDate;
         this.expertiseArea = expertiseArea;
         this.seniority = seniority;
+        this.performanceScore = 0.0;
     }
 }

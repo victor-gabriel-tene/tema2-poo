@@ -10,7 +10,9 @@ import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
+import main.entities.users.types.Developer;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -48,9 +50,9 @@ public class OutputHandler {
             ticketNode.put("id", ticket.getId());
             ticketNode.put("type", String.valueOf(ticket.getType()));
             ticketNode.put("title", ticket.getTitle());
-            ticketNode.put("businessPriority", Objects.toString(ticket.getBusinessPriority()));
-            ticketNode.put("status", Objects.toString(ticket.getStatus()));
-            ticketNode.put("createdAt", Objects.toString(ticket.getCreatedAt()));
+            ticketNode.put("businessPriority", String.valueOf(ticket.getBusinessPriority()));
+            ticketNode.put("status", String.valueOf(ticket.getStatus()));
+            ticketNode.put("createdAt", String.valueOf(ticket.getCreatedAt()));
             ticketNode.put("assignedAt", Objects.toString(ticket.getAssignedAt(), ""));
             ticketNode.put("solvedAt", Objects.toString(ticket.getSolvedAt(), ""));
             ticketNode.put("assignedTo", Objects.toString(ticket.getAssignedTo(), ""));
@@ -62,7 +64,7 @@ public class OutputHandler {
 
                 commentNode.put("author", comment.getAuthor());
                 commentNode.put("content", comment.getContent());
-                commentNode.put("createdAt", Objects.toString(comment.getCreatedAt()));
+                commentNode.put("createdAt", String.valueOf(comment.getCreatedAt()));
 
                 commentNodes.add(commentNode);
             }
@@ -88,12 +90,12 @@ public class OutputHandler {
 
             milestoneNode.put("name", milestone.getName());
             milestoneNode.putPOJO("blockingFor", milestone.getBlockingFor());
-            milestoneNode.put("dueDate", Objects.toString(milestone.getDueDate()));
-            milestoneNode.put("createdAt", Objects.toString(milestone.getCreatedAt()));
+            milestoneNode.put("dueDate", String.valueOf(milestone.getDueDate()));
+            milestoneNode.put("createdAt", String.valueOf(milestone.getCreatedAt()));
             milestoneNode.putPOJO("tickets", milestone.getTickets());
             milestoneNode.putPOJO("assignedDevs", milestone.getAssignedDevs());
             milestoneNode.put("createdBy", milestone.getCreatedBy());
-            milestoneNode.put("status", Objects.toString(milestone.getStatus()));
+            milestoneNode.put("status", String.valueOf(milestone.getStatus()));
             milestoneNode.put("isBlocked", milestone.getIsBlocked());
             milestoneNode.put("daysUntilDue", milestone.getDaysUntilDue());
             milestoneNode.put("overdueBy", milestone.getOverdueBy());
@@ -122,12 +124,12 @@ public class OutputHandler {
 
             assignedTicketNode.put("id", assignedTicket.getId());
             assignedTicketNode.put("type",
-                    Objects.toString(assignedTicket.getType()));
+                    String.valueOf(assignedTicket.getType()));
             assignedTicketNode.put("title",  assignedTicket.getTitle());
             assignedTicketNode.put("businessPriority",
-                    Objects.toString(assignedTicket.getBusinessPriority()));
+                    String.valueOf(assignedTicket.getBusinessPriority()));
             assignedTicketNode.put("status",
-                    Objects.toString(assignedTicket.getStatus()));
+                    String.valueOf(assignedTicket.getStatus()));
             assignedTicketNode.put("createdAt",
                     Objects.toString(assignedTicket.getCreatedAt(), ""));
             assignedTicketNode.put("assignedAt",
@@ -207,6 +209,63 @@ public class OutputHandler {
             ticketsNode.add(ticketNode);
         }
         node.set("ticketHistory", ticketsNode);
+
+        outputs.add(node);
+    }
+
+    public void ticketSearchOutput(List<Ticket> tickets, HashMap<Ticket, List<String>> matchingKeywords) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+        node.put("searchType", String.valueOf(commandInput.getFilters().getSearchType()));
+
+        ArrayNode resultNodes = MAPPER.createArrayNode();
+        for (Ticket ticket : tickets) {
+            ObjectNode ticketNode = MAPPER.createObjectNode();
+
+            ticketNode.put("id", ticket.getId());
+            ticketNode.put("type", String.valueOf(ticket.getType()));
+            ticketNode.put("title", ticket.getTitle());
+            ticketNode.put("businessPriority", String.valueOf(ticket.getBusinessPriority()));
+            ticketNode.put("status", String.valueOf(ticket.getStatus()));
+            ticketNode.put("createdAt", String.valueOf(ticket.getCreatedAt()));
+            ticketNode.put("solvedAt", Objects.toString(ticket.getSolvedAt(), ""));
+            ticketNode.put("reportedBy", Objects.toString(ticket.getReportedBy(), ""));
+
+            if (matchingKeywords.containsKey(ticket)) {
+                ticketNode.putPOJO("matchingWords", matchingKeywords.get(ticket));
+            }
+
+            resultNodes.add(ticketNode);
+        }
+        node.set("results", resultNodes);
+
+        outputs.add(node);
+    }
+
+    public void developerSearchOutput(List<Developer> developers) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+        node.put("searchType", String.valueOf(commandInput.getFilters().getSearchType()));
+
+        ArrayNode resultNodes = MAPPER.createArrayNode();
+        for (Developer developer : developers) {
+            ObjectNode developerNode = MAPPER.createObjectNode();
+
+            developerNode.put("username", developer.getUsername());
+            developerNode.put("expertiseArea", String.valueOf(developer.getExpertiseArea()));
+            developerNode.put("seniority", String.valueOf(developer.getSeniority()));
+            developerNode.put("performanceScore", developer.getPerformanceScore());
+            developerNode.put("hireDate", String.valueOf(developer.getHireDate()));
+
+            resultNodes.add(developerNode);
+        }
+        node.set("results", resultNodes);
 
         outputs.add(node);
     }
