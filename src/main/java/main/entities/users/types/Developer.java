@@ -3,17 +3,20 @@ package main.entities.users.types;
 import lombok.Getter;
 import main.enums.*;
 import main.entities.users.User;
+import main.processing.notifications.Subscriber;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 @Getter
-public class Developer extends User {
+public class Developer extends User implements Subscriber {
     private final LocalDate hireDate;
     private final Expertise expertiseArea;
     private final Seniority seniority;
     private final Double performanceScore;
+    private final List<String> notifications;
 
     public static final Map<Seniority, List<Priority>> priorityAccess = Map.of(
             Seniority.JUNIOR, List.of(Priority.LOW, Priority.MEDIUM),
@@ -45,5 +48,11 @@ public class Developer extends User {
         this.expertiseArea = expertiseArea;
         this.seniority = seniority;
         this.performanceScore = 0.0;
+        this.notifications = new ArrayList<>();
+    }
+
+    @Override
+    public void update(String notification) {
+        this.notifications.add(notification);
     }
 }

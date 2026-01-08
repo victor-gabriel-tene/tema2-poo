@@ -5,8 +5,10 @@ import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
 import main.entities.tickets.Ticket;
+import main.entities.users.types.Developer;
 import main.enums.MilestoneStatus;
 import main.enums.TicketStatus;
+import main.processing.notifications.Subscriber;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -91,5 +93,17 @@ public class MilestoneDirector {
         );
 
         builder.setRepartition(repartitions);
+
+        final List<Subscriber> subscribers = new ArrayList<>();
+        for (String developerName : commandInput.getAssignedDevs()) {
+            Developer developer = workflow.getDevelopers().stream()
+                    .filter(dev -> dev.getUsername().equals(developerName))
+                    .findFirst().orElse(null);
+            if (developer == null) { return; }
+
+            subscribers.add(developer);
+        }
+
+        builder.setSubscribers(subscribers);
     }
 }

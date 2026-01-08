@@ -7,6 +7,7 @@ import main.entities.milestones.builder.MilestoneBuilder;
 import main.entities.milestones.builder.MilestoneDirector;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
+import main.entities.users.types.Developer;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.exceptions.MilestoneCreationException;
@@ -54,5 +55,11 @@ public class CreateMilestoneCommand extends Command {
                             .build()
             );
         }
+
+        newMilestone.notifySubscribers(
+                "New milestone " + newMilestone.getName() +
+                        "has been created with due date " +
+                        newMilestone.getDueDate().toString() + "."
+        );
     }
 }

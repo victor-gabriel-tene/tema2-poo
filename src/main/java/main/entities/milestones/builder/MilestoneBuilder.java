@@ -4,6 +4,7 @@ import lombok.Getter;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
 import main.enums.MilestoneStatus;
+import main.processing.notifications.Subscriber;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -85,5 +86,12 @@ public class MilestoneBuilder implements MilestoneBuilderTemplate {
     @Override
     public void setRepartition(List<Repartition> repartition) {
         milestone.setRepartition(repartition);
+    }
+
+    @Override
+    public void setSubscribers(List<Subscriber> subscribers) {
+        for (Subscriber subscriber : subscribers) {
+            milestone.subscribe(subscriber);
+        }
     }
 }

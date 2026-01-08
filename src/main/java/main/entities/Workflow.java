@@ -137,16 +137,28 @@ public class Workflow {
                             continue;
                         }
 
-                        if (currentMilestone.getIsBlocked() &&
-                                timestamp.isAfter(currentMilestone.getDueDate())) {
-                            for (Integer ticketId : milestone.getTickets()) {
-                                Ticket ticket = this.tickets.get(ticketId);
-                                ticket.setBusinessPriority(Priority.CRITICAL);
-                            }
+                        if (currentMilestone.getIsBlocked()) {
+                            if (timestamp.isAfter(currentMilestone.getDueDate())) {
+                                for (Integer ticketId : milestone.getTickets()) {
+                                    Ticket ticket = this.tickets.get(ticketId);
+                                    ticket.setBusinessPriority(Priority.CRITICAL);
+                                }
 
-                            // TODO: devs receive a special notification
+                                // TODO: devs receive a special notification
+                                currentMilestone.notifySubscribers(
+                                        "Milestone " + milestoneName +
+                                                "was unblocked after due date. " +
+                                                "All active tickets are now CRITICAL."
+                                );
+                            }
+                            currentMilestone.setIsBlocked(false);
+
+                            currentMilestone.notifySubscribers(
+                                    "Milestone " + milestoneName +
+                                    " is now unblocked as ticket " + milestone.getClosedTickets().getLast() +
+                                    " has been CLOSED."
+                            );
                         }
-                        currentMilestone.setIsBlocked(false);
                     }
 
                     continue;
@@ -189,6 +201,10 @@ public class Workflow {
                         ticket.setBusinessPriority(Priority.CRITICAL);
 
                         // TODO: devs receive notification
+                        milestone.notifySubscribers(
+                                "Milestone " + milestone.getName() +
+                                        "is due tomorrow. All unresolved tickets are now CRITICAL."
+                        );
                     }
                 }
 
