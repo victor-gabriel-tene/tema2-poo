@@ -5,6 +5,7 @@ import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
+import main.enums.MilestoneStatus;
 import main.enums.Role;
 import main.enums.TicketStatus;
 import main.processing.commands.Command;
@@ -64,6 +65,9 @@ public class UndoChangeStatusCommand extends Command {
             milestone.setCompletionPercentage(
                     (double) milestone.getClosedTickets().size() /  milestone.getTickets().size()
             );
+            if (milestone.getClosedTickets().size() != milestone.getTickets().size()) {
+                milestone.setStatus(MilestoneStatus.ACTIVE);
+            }
         }
     }
 }

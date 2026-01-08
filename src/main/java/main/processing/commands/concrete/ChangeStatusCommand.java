@@ -5,6 +5,8 @@ import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
+import main.enums.MilestoneStatus;
+import main.enums.Priority;
 import main.enums.Role;
 import main.enums.TicketStatus;
 import main.processing.commands.Command;
@@ -63,6 +65,44 @@ public class ChangeStatusCommand extends Command {
             milestone.setCompletionPercentage(Workflow.round(
                     (double) milestone.getClosedTickets().size() / milestone.getTickets().size()
             ));
+
+            if (milestone.getClosedTickets().size() == milestone.getTickets().size()) {
+                milestone.setStatus(MilestoneStatus.COMPLETED);
+
+                for (String milestoneName : milestone.getBlockingFor()) {
+                    Milestone currentMilestone = workflow.getMilestones().stream()
+                            .filter(m -> m.getName().equals(milestoneName))
+                            .findFirst().orElse(null);
+                    if (currentMilestone == null) {
+                        continue;
+                    }
+
+                    if (currentMilestone.getIsBlocked()) {
+                        currentMilestone.setIsBlocked(false);
+
+                        if (commandInput.getTimestamp().isAfter(currentMilestone.getDueDate())) {
+                            for (Integer ticketId : milestone.getTickets()) {
+                                Ticket currentTicket = workflow.getTickets().get(ticketId);
+                                currentTicket.setBusinessPriority(Priority.CRITICAL);
+                            }
+
+                            workflow.updateTickets(milestone, commandInput.getTimestamp());
+
+                            currentMilestone.notifySubscribers(
+                                    "Milestone " + milestoneName +
+                                            " was unblocked after due date. " +
+                                            "All active tickets are now CRITICAL."
+                            );
+                        } else {
+                            currentMilestone.notifySubscribers(
+                                    "Milestone " + milestoneName +
+                                            " is now unblocked as ticket " + milestone.getClosedTickets().getLast() +
+                                            " has been CLOSED."
+                            );
+                        }
+                    }
+                }
+            }
         }
     }
 }

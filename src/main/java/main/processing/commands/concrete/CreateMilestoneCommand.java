@@ -58,7 +58,7 @@ public class CreateMilestoneCommand extends Command {
 
         newMilestone.notifySubscribers(
                 "New milestone " + newMilestone.getName() +
-                        "has been created with due date " +
+                        " has been created with due date " +
                         newMilestone.getDueDate().toString() + "."
         );
     }

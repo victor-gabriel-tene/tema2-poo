@@ -12,6 +12,7 @@ import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
@@ -266,6 +267,17 @@ public class OutputHandler {
             resultNodes.add(developerNode);
         }
         node.set("results", resultNodes);
+
+        outputs.add(node);
+    }
+
+    public void viewNotificationsOutput(List<String> notifications) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+        node.putPOJO("notifications", new ArrayList<>(notifications));
 
         outputs.add(node);
     }
