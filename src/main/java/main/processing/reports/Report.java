@@ -7,6 +7,7 @@ import main.entities.tickets.Ticket;
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;
+import main.enums.AppStability;
 import main.enums.Priority;
 import main.enums.ReportType;
 import main.enums.TicketStatus;
@@ -39,6 +40,9 @@ public class Report {
     private String bugText;
     private String featureRequestText;
     private String uiFeedbackText;
+
+    // app-stability report specific field
+    private AppStability appStability;
 
     public Report(Workflow workflow, Visitor visitor, ReportType type) {
         this.type = type;

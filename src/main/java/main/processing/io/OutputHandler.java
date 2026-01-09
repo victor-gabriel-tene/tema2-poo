@@ -11,10 +11,7 @@ import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
-import main.enums.Impact;
-import main.enums.Priority;
-import main.enums.ReportType;
-import main.enums.TicketType;
+import main.enums.*;
 import main.processing.reports.Report;
 
 import java.util.*;
@@ -325,6 +322,49 @@ public class OutputHandler {
             case RESOLUTION_EFFICIENCY -> reportNode.set("efficiencyByType", reportResultNode);
             case TICKET_RISK -> reportNode.set("riskByType", reportResultNode);
         }
+
+        node.set("report", reportNode);
+
+        outputs.add(node);
+    }
+
+    public void appStabilityReportOutput(Report ticketRiskReport, Report customerImpactReport,
+                                         AppStability stability) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ObjectNode reportNode = MAPPER.createObjectNode();
+        reportNode.put("totalOpenTickets", ticketRiskReport.getTotalTickets());
+
+        ObjectNode ticketsByTypeNode = MAPPER.createObjectNode();
+        ticketsByTypeNode.put("BUG", ticketRiskReport.getBugs());
+        ticketsByTypeNode.put("FEATURE_REQUEST", ticketRiskReport.getFeatureRequests());
+        ticketsByTypeNode.put("UI_FEEDBACK", ticketRiskReport.getUiFeedbacks());
+        reportNode.set("openTicketsByType", ticketsByTypeNode);
+
+        ObjectNode ticketsByPriorityNode = MAPPER.createObjectNode();
+        ticketsByPriorityNode.put("LOW", ticketRiskReport.getLowTickets());
+        ticketsByPriorityNode.put("MEDIUM", ticketRiskReport.getMediumTickets());
+        ticketsByPriorityNode.put("HIGH", ticketRiskReport.getHighTickets());
+        ticketsByPriorityNode.put("CRITICAL", ticketRiskReport.getCriticalTickets());
+        reportNode.set("openTicketsByPriority", ticketsByPriorityNode);
+
+        ObjectNode riskByTypeNode = MAPPER.createObjectNode();
+        riskByTypeNode.put("BUG", ticketRiskReport.getBugText());
+        riskByTypeNode.put("FEATURE_REQUEST", ticketRiskReport.getFeatureRequestText());
+        riskByTypeNode.put("UI_FEEDBACK", ticketRiskReport.getUiFeedbackText());
+        reportNode.set("riskByType", riskByTypeNode);
+
+        ObjectNode impactByTypeNode = MAPPER.createObjectNode();
+        impactByTypeNode.put("BUG", customerImpactReport.getBugScore());
+        impactByTypeNode.put("FEATURE_REQUEST", customerImpactReport.getFeatureRequestScore());
+        impactByTypeNode.put("UI_FEEDBACK", customerImpactReport.getUiFeedbackScore());
+        reportNode.set("impactByType", impactByTypeNode);
+
+        reportNode.put("appStability", String.valueOf(stability));
 
         node.set("report", reportNode);
 

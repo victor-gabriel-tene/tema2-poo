@@ -89,6 +89,8 @@ public class InputHandler {
                 case "generateResolutionEfficiencyReport" ->
                         new GenerateResolutionEfficiencyReportCommand(commandInput, workflow,
                                 outputHandler);
+                case "appStabilityReport" -> new AppStabilityReportCommand(commandInput, workflow,
+                        outputHandler);
                 default -> null;
             };
 
