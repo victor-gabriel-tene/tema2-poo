@@ -86,6 +86,9 @@ public class InputHandler {
                                 outputHandler);
                 case "generateTicketRiskReport" ->
                         new GenerateTicketRiskReportCommand(commandInput, workflow, outputHandler);
+                case "generateResolutionEfficiencyReport" ->
+                        new GenerateResolutionEfficiencyReportCommand(commandInput, workflow,
+                                outputHandler);
                 default -> null;
             };
 

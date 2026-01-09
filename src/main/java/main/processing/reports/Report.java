@@ -91,7 +91,7 @@ public class Report {
             case RESOLUTION_EFFICIENCY -> workflow.getUiFeedbacks().stream()
                     .filter(uiFeedback ->
                             uiFeedback.getStatus().equals(TicketStatus.RESOLVED) ||
-                            uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
+                            uiFeedback.getStatus().equals(TicketStatus.CLOSED))
                     .toList();
         };
 

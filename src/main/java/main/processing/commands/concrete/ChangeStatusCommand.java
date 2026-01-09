@@ -56,6 +56,8 @@ public class ChangeStatusCommand extends Command {
             ticket.setSolvedAt(commandInput.getTimestamp());
         }
         if (ticket.getStatus() == TicketStatus.CLOSED) {
+            ticket.setSolvedAt(commandInput.getTimestamp());
+
             Milestone milestone = workflow.getMilestones().stream()
                     .filter(m -> m.getTickets().contains(ticket.getId()))
                     .findFirst().orElse(null);

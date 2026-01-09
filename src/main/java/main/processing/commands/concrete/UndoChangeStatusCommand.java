@@ -55,6 +55,8 @@ public class UndoChangeStatusCommand extends Command {
         }
 
         if (ticket.getStatus() == TicketStatus.RESOLVED) {
+            ticket.setSolvedAt(commandInput.getTimestamp());
+
             Milestone milestone = workflow.getMilestones().stream()
                     .filter(m -> m.getTickets().contains(ticket.getId()))
                     .findFirst().orElse(null);
