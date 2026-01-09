@@ -3,8 +3,7 @@ package main.processing.reports.visitors.concrete;
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;
-import main.processing.MathUtils;
-import main.processing.reports.Report;
+import main.processing.Utils;
 import main.processing.reports.visitors.Visitor;
 
 public class CustomerImpactVisitor implements Visitor {
@@ -16,9 +15,9 @@ public class CustomerImpactVisitor implements Visitor {
 
         final double maxScore = 48.0;
         double impact = frequency * businessPriority * severityFactor;
-        double finalImpact = MathUtils.calculateFinalImpact(impact, maxScore);
+        double finalImpact = Utils.calculateFinalImpact(impact, maxScore);
 
-        return MathUtils.round(finalImpact);
+        return Utils.round(finalImpact);
     }
 
     @Override
@@ -28,9 +27,9 @@ public class CustomerImpactVisitor implements Visitor {
 
         final double maxScore = 100.0;
         double impact = businessValue * customerDemand;
-        double finalImpact = MathUtils.calculateFinalImpact(impact, maxScore);
+        double finalImpact = Utils.calculateFinalImpact(impact, maxScore);
 
-        return MathUtils.round(finalImpact);
+        return Utils.round(finalImpact);
     }
 
     @Override
@@ -40,8 +39,8 @@ public class CustomerImpactVisitor implements Visitor {
 
         final double maxScore = 100.0;
         double impact = businessValue * usabilityScore;
-        double finalImpact = MathUtils.calculateFinalImpact(impact, maxScore);
+        double finalImpact = Utils.calculateFinalImpact(impact, maxScore);
 
-        return MathUtils.round(finalImpact);
+        return Utils.round(finalImpact);
     }
 }

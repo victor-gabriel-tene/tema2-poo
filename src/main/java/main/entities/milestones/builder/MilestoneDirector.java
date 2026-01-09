@@ -4,14 +4,12 @@ import fileio.CommandInput;
 import main.entities.Workflow;
 import main.entities.milestones.Milestone;
 import main.entities.milestones.Repartition;
-import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 import main.enums.MilestoneStatus;
 import main.enums.TicketStatus;
-import main.processing.MathUtils;
+import main.processing.Utils;
 import main.processing.notifications.Subscriber;
 
-import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -75,7 +73,7 @@ public class MilestoneDirector {
                 .collect(Collectors.toCollection(ArrayList::new))
         );
 
-        builder.setCompletionPercentage(MathUtils.round(
+        builder.setCompletionPercentage(Utils.round(
                 (double) builder.getMilestone().getClosedTickets().size() /
                         builder.getMilestone().getTickets().size())
         );

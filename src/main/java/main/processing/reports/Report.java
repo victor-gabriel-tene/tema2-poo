@@ -8,8 +8,9 @@ import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;
 import main.enums.Priority;
+import main.enums.ReportType;
 import main.enums.TicketStatus;
-import main.processing.MathUtils;
+import main.processing.Utils;
 import main.processing.reports.visitors.Visitor;
 
 import java.util.ArrayList;
@@ -18,6 +19,10 @@ import java.util.List;
 @Getter
 @Setter
 public class Report {
+    // the report type
+    private ReportType type;
+
+    // common fields
     private int totalTickets;
     private int bugs;
     private int featureRequests;
@@ -30,26 +35,65 @@ public class Report {
     private double featureRequestScore;
     private double uiFeedbackScore;
 
-    public Report(Workflow workflow, Visitor visitor) {
-        List<Ticket> tickets = workflow.getTickets().stream()
-                .filter(ticket -> ticket.getStatus().equals(TicketStatus.OPEN) ||
-                        ticket.getStatus().equals(TicketStatus.IN_PROGRESS))
-                .toList();
+    // ticket-risk report specific fields
+    private String bugText;
+    private String featureRequestText;
+    private String uiFeedbackText;
 
-        List<Bug> bugs = workflow.getBugs().stream()
-                .filter(bug -> bug.getStatus().equals(TicketStatus.OPEN) ||
-                        bug.getStatus().equals(TicketStatus.IN_PROGRESS))
-                .toList();
+    public Report(Workflow workflow, Visitor visitor, ReportType type) {
+        this.type = type;
 
-        List<FeatureRequest> featureRequests = workflow.getFeatureRequests().stream()
-                .filter(featureRequest -> featureRequest.getStatus().equals(TicketStatus.OPEN) ||
-                        featureRequest.getStatus().equals(TicketStatus.IN_PROGRESS))
-                .toList();
+        List<Ticket> tickets = switch (this.type) {
+            case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getTickets().stream()
+                    .filter(ticket ->
+                            ticket.getStatus().equals(TicketStatus.OPEN) ||
+                            ticket.getStatus().equals(TicketStatus.IN_PROGRESS))
+                    .toList();
+            case RESOLUTION_EFFICIENCY -> workflow.getTickets().stream()
+                    .filter(ticket ->
+                            ticket.getStatus().equals(TicketStatus.RESOLVED) ||
+                            ticket.getStatus().equals(TicketStatus.CLOSED))
+                    .toList();
+        };
 
-        List<UIFeedback> uiFeedbacks = workflow.getUiFeedbacks().stream()
-                .filter(uiFeedback -> uiFeedback.getStatus().equals(TicketStatus.OPEN) ||
-                        uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
-                .toList();
+        List<Bug> bugs = switch (this.type) {
+            case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getBugs().stream()
+                    .filter(bug ->
+                            bug.getStatus().equals(TicketStatus.OPEN) ||
+                            bug.getStatus().equals(TicketStatus.IN_PROGRESS))
+                    .toList();
+            case RESOLUTION_EFFICIENCY -> workflow.getBugs().stream()
+                    .filter(bug ->
+                            bug.getStatus().equals(TicketStatus.RESOLVED) ||
+                            bug.getStatus().equals(TicketStatus.CLOSED))
+                    .toList();
+        };
+
+        List<FeatureRequest> featureRequests = switch (this.type) {
+            case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getFeatureRequests().stream()
+                    .filter(featureRequest ->
+                            featureRequest.getStatus().equals(TicketStatus.OPEN) ||
+                            featureRequest.getStatus().equals(TicketStatus.IN_PROGRESS))
+                    .toList();
+            case RESOLUTION_EFFICIENCY -> workflow.getFeatureRequests().stream()
+                    .filter(featureRequest ->
+                            featureRequest.getStatus().equals(TicketStatus.RESOLVED) ||
+                            featureRequest.getStatus().equals(TicketStatus.CLOSED))
+                    .toList();
+        };
+
+        List<UIFeedback> uiFeedbacks = switch (this.type) {
+            case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getUiFeedbacks().stream()
+                    .filter(uiFeedback ->
+                            uiFeedback.getStatus().equals(TicketStatus.OPEN) ||
+                            uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
+                    .toList();
+            case RESOLUTION_EFFICIENCY -> workflow.getUiFeedbacks().stream()
+                    .filter(uiFeedback ->
+                            uiFeedback.getStatus().equals(TicketStatus.RESOLVED) ||
+                            uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
+                    .toList();
+        };
 
         List<Double> bugScores = new ArrayList<>();
         for (Bug bug : bugs) {
@@ -84,8 +128,14 @@ public class Report {
                 .filter(t -> t.getBusinessPriority().equals(Priority.CRITICAL))
                 .count();
 
-        this.bugScore = MathUtils.calculateAverageImpact(bugScores);
-        this.featureRequestScore = MathUtils.calculateAverageImpact(featureRequestScores);
-        this.uiFeedbackScore = MathUtils.calculateAverageImpact(uiFeedbackScores);
+        this.bugScore = Utils.calculateAverageImpact(bugScores);
+        this.featureRequestScore = Utils.calculateAverageImpact(featureRequestScores);
+        this.uiFeedbackScore = Utils.calculateAverageImpact(uiFeedbackScores);
+
+        if (this.type == ReportType.TICKET_RISK) {
+            this.bugText = Utils.convertScoreToText(this.bugScore);
+            this.featureRequestText = Utils.convertScoreToText(this.featureRequestScore);
+            this.uiFeedbackText = Utils.convertScoreToText(this.uiFeedbackScore);
+        }
     }
 }

@@ -84,6 +84,8 @@ public class InputHandler {
                 case "generateCustomerImpactReport" ->
                         new GenerateCustomerImpactReportCommand(commandInput, workflow,
                                 outputHandler);
+                case "generateTicketRiskReport" ->
+                        new GenerateTicketRiskReportCommand(commandInput, workflow, outputHandler);
                 default -> null;
             };
 

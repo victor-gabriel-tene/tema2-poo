@@ -26,8 +26,8 @@ public class GenerateCustomerImpactReportCommand extends Command {
         Workflow workflow = getWorkflow();
 
         CustomerImpactVisitor visitor = new CustomerImpactVisitor();
-        Report customerReport = new Report(workflow, visitor);
+        Report customerReport = new Report(workflow, visitor, ReportType.CUSTOMER_IMPACT);
 
-        outputHandler.reportOutput(customerReport, ReportType.CUSTOMER_IMPACT);
+        outputHandler.reportOutput(customerReport);
     }
 }

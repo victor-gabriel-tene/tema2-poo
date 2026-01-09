@@ -284,7 +284,7 @@ public class OutputHandler {
         outputs.add(node);
     }
 
-    public void reportOutput(Report report, ReportType type) {
+    public void reportOutput(Report report) {
         ObjectNode node = MAPPER.createObjectNode();
 
         node.put("command", commandInput.getCommand());
@@ -308,13 +308,22 @@ public class OutputHandler {
         reportNode.set("ticketsByPriority", ticketsByPriorityNode);
 
         ObjectNode reportResultNode = MAPPER.createObjectNode();
-        switch (type) {
-            case CUSTOMER_IMPACT -> {
+        switch (report.getType()) {
+            case CUSTOMER_IMPACT, RESOLUTION_EFFICIENCY -> {
                 reportResultNode.put("BUG", report.getBugScore());
                 reportResultNode.put("FEATURE_REQUEST", report.getFeatureRequestScore());
                 reportResultNode.put("UI_FEEDBACK", report.getUiFeedbackScore());
-                reportNode.set("customerImpactByType", reportResultNode);
             }
+            case TICKET_RISK -> {
+                reportResultNode.put("BUG", report.getBugText());
+                reportResultNode.put("FEATURE_REQUEST", report.getFeatureRequestText());
+                reportResultNode.put("UI_FEEDBACK", report.getUiFeedbackText());
+            }
+        }
+        switch (report.getType()) {
+            case CUSTOMER_IMPACT -> reportNode.set("customerImpactByType", reportResultNode);
+            case RESOLUTION_EFFICIENCY -> reportNode.set("efficiencyByType", reportResultNode);
+            case TICKET_RISK -> reportNode.set("riskByType", reportResultNode);
         }
 
         node.set("report", reportNode);
