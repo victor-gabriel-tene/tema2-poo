@@ -9,6 +9,7 @@ import main.enums.MilestoneStatus;
 import main.enums.Priority;
 import main.enums.Role;
 import main.enums.TicketStatus;
+import main.processing.MathUtils;
 import main.processing.commands.Command;
 import main.processing.exceptions.BaseException;
 import main.processing.exceptions.UnassignedTicketException;
@@ -62,7 +63,7 @@ public class ChangeStatusCommand extends Command {
 
             milestone.getOpenTickets().remove(ticket.getId());
             milestone.getClosedTickets().add(ticket.getId());
-            milestone.setCompletionPercentage(Workflow.round(
+            milestone.setCompletionPercentage(MathUtils.round(
                     (double) milestone.getClosedTickets().size() / milestone.getTickets().size()
             ));
 

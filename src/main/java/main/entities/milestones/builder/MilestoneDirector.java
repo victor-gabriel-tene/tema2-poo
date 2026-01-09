@@ -8,6 +8,7 @@ import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 import main.enums.MilestoneStatus;
 import main.enums.TicketStatus;
+import main.processing.MathUtils;
 import main.processing.notifications.Subscriber;
 
 import java.time.LocalDate;
@@ -74,7 +75,7 @@ public class MilestoneDirector {
                 .collect(Collectors.toCollection(ArrayList::new))
         );
 
-        builder.setCompletionPercentage(Workflow.round(
+        builder.setCompletionPercentage(MathUtils.round(
                 (double) builder.getMilestone().getClosedTickets().size() /
                         builder.getMilestone().getTickets().size())
         );

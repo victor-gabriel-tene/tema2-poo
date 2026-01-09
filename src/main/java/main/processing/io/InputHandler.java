@@ -61,20 +61,29 @@ public class InputHandler {
         for (CommandInput commandInput : commandInputs) {
             Command command = switch (commandInput.getCommand()) {
                 case "reportTicket" -> new ReportTicketCommand(commandInput, workflow);
-                case "viewTickets" -> new ViewTicketsCommand(commandInput, workflow, outputHandler);
+                case "viewTickets" ->
+                        new ViewTicketsCommand(commandInput, workflow, outputHandler);
                 case "lostInvestors" -> new LostInvestorsCommand(commandInput, workflow);
                 case "createMilestone" -> new CreateMilestoneCommand(commandInput, workflow);
-                case "viewMilestones" -> new ViewMilestonesCommand(commandInput, workflow, outputHandler);
+                case "viewMilestones" ->
+                        new ViewMilestonesCommand(commandInput, workflow, outputHandler);
                 case "assignTicket" -> new AssignTicketCommand(commandInput, workflow);
                 case "undoAssignTicket" -> new UndoAssignTicketCommand(commandInput, workflow);
-                case "viewAssignedTickets" -> new ViewAssignedTicketsCommand(commandInput, workflow, outputHandler);
+                case "viewAssignedTickets" ->
+                        new ViewAssignedTicketsCommand(commandInput, workflow, outputHandler);
                 case "addComment" -> new AddCommentCommand(commandInput, workflow);
                 case "undoAddComment" -> new UndoAddCommentCommand(commandInput, workflow);
                 case "changeStatus" -> new ChangeStatusCommand(commandInput, workflow);
                 case "undoChangeStatus" -> new UndoChangeStatusCommand(commandInput, workflow);
-                case "viewTicketHistory" -> new ViewTicketHistoryCommand(commandInput, workflow, outputHandler);
-                case "search" -> new SearchCommand(commandInput, workflow, outputHandler);
-                case "viewNotifications" -> new ViewNotificationsCommand(commandInput, workflow, outputHandler);
+                case "viewTicketHistory" ->
+                        new ViewTicketHistoryCommand(commandInput, workflow, outputHandler);
+                case "search" ->
+                        new SearchCommand(commandInput, workflow, outputHandler);
+                case "viewNotifications" ->
+                        new ViewNotificationsCommand(commandInput, workflow, outputHandler);
+                case "generateCustomerImpactReport" ->
+                        new GenerateCustomerImpactReportCommand(commandInput, workflow,
+                                outputHandler);
                 default -> null;
             };
 

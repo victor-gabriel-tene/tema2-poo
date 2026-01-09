@@ -1,8 +1,17 @@
 package main.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum Priority {
-    LOW,
-    MEDIUM,
-    HIGH,
-    CRITICAL
+    LOW(1),
+    MEDIUM(2),
+    HIGH(3),
+    CRITICAL(4);
+
+    private final int value;
+
+    Priority(int value) {
+        this.value = value;
+    }
 }

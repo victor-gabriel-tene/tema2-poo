@@ -11,11 +11,13 @@ import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
+import main.enums.Impact;
+import main.enums.Priority;
+import main.enums.ReportType;
+import main.enums.TicketType;
+import main.processing.reports.Report;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Setter
 @Getter
@@ -278,6 +280,44 @@ public class OutputHandler {
         node.put("username", commandInput.getUsername());
         node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
         node.putPOJO("notifications", new ArrayList<>(notifications));
+
+        outputs.add(node);
+    }
+
+    public void reportOutput(Report report, ReportType type) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ObjectNode reportNode = MAPPER.createObjectNode();
+        reportNode.put("totalTickets", report.getTotalTickets());
+
+        ObjectNode ticketsByTypeNode = MAPPER.createObjectNode();
+        ticketsByTypeNode.put("BUG", report.getBugs());
+        ticketsByTypeNode.put("FEATURE_REQUEST", report.getFeatureRequests());
+        ticketsByTypeNode.put("UI_FEEDBACK", report.getUiFeedbacks());
+        reportNode.set("ticketsByType", ticketsByTypeNode);
+
+        ObjectNode ticketsByPriorityNode = MAPPER.createObjectNode();
+        ticketsByPriorityNode.put("LOW", report.getLowTickets());
+        ticketsByPriorityNode.put("MEDIUM", report.getMediumTickets());
+        ticketsByPriorityNode.put("HIGH", report.getHighTickets());
+        ticketsByPriorityNode.put("CRITICAL", report.getCriticalTickets());
+        reportNode.set("ticketsByPriority", ticketsByPriorityNode);
+
+        ObjectNode reportResultNode = MAPPER.createObjectNode();
+        switch (type) {
+            case CUSTOMER_IMPACT -> {
+                reportResultNode.put("BUG", report.getBugScore());
+                reportResultNode.put("FEATURE_REQUEST", report.getFeatureRequestScore());
+                reportResultNode.put("UI_FEEDBACK", report.getUiFeedbackScore());
+                reportNode.set("customerImpactByType", reportResultNode);
+            }
+        }
+
+        node.set("report", reportNode);
 
         outputs.add(node);
     }

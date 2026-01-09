@@ -62,10 +62,6 @@ public class Workflow {
 
     private final ArrayList<Milestone> milestones = new ArrayList<>();
 
-    public static Double round(Double n) {
-        return Math.round(n * 100.0) / 100.0;
-    }
-
     public void reset() {
         stopped = false;
         phase = null;

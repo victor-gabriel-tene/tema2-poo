@@ -1,8 +1,17 @@
 package main.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum Demand {
-    LOW,
-    MEDIUM,
-    HIGH,
-    VERY_HIGH
+    LOW(1),
+    MEDIUM(3),
+    HIGH(6),
+    VERY_HIGH(10);
+
+    private final int value;
+
+    Demand(int value) {
+        this.value = value;
+    }
 }
