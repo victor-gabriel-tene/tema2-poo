@@ -1,9 +1,14 @@
 package main.entities.users.types;
 
 import lombok.Getter;
+import lombok.Setter;
+import main.entities.Workflow;
+import main.entities.tickets.Ticket;
 import main.enums.*;
 import main.entities.users.User;
 import main.processing.notifications.Subscriber;
+import main.processing.reports.visitors.developervisitors.DeveloperElement;
+import main.processing.reports.visitors.developervisitors.DeveloperVisitor;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -11,11 +16,12 @@ import java.util.List;
 import java.util.Map;
 
 @Getter
-public class Developer extends User implements Subscriber {
+@Setter
+public class Developer extends User implements Subscriber, DeveloperElement {
     private final LocalDate hireDate;
     private final Expertise expertiseArea;
     private final Seniority seniority;
-    private final Double performanceScore;
+    private Double performanceScore;
     private final List<String> notifications;
 
     public static final Map<Seniority, List<Priority>> priorityAccess = Map.of(
@@ -54,5 +60,14 @@ public class Developer extends User implements Subscriber {
     @Override
     public void update(String notification) {
         this.notifications.add(notification);
+    }
+
+    @Override
+    public double accept(DeveloperVisitor visitor, List<Ticket> closedTickets) {
+        return switch (seniority) {
+            case JUNIOR -> visitor.visitJunior(this, closedTickets);
+            case MID -> visitor.visitMid(this, closedTickets);
+            case SENIOR -> visitor.visitSenior(this, closedTickets);
+        };
     }
 }

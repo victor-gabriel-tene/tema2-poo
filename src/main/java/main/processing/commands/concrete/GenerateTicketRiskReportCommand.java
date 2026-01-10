@@ -6,8 +6,8 @@ import main.enums.ReportType;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.io.OutputHandler;
-import main.processing.reports.Report;
-import main.processing.reports.visitors.concrete.TicketRiskVisitor;
+import main.processing.reports.TicketsReport;
+import main.processing.reports.visitors.ticketvisitors.concrete.TicketRiskVisitor;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class GenerateTicketRiskReportCommand extends Command {
         Workflow workflow = getWorkflow();
 
         TicketRiskVisitor visitor = new TicketRiskVisitor();
-        Report ticketRiskReport = new Report(workflow, visitor, ReportType.TICKET_RISK);
+        TicketsReport ticketRiskReport = new TicketsReport(workflow, visitor, ReportType.TICKET_RISK);
 
         outputHandler.reportOutput(ticketRiskReport);
     }

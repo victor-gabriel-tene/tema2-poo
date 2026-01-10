@@ -12,7 +12,8 @@ import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 import main.enums.*;
-import main.processing.reports.Report;
+import main.processing.reports.DeveloperReport;
+import main.processing.reports.TicketsReport;
 
 import java.util.*;
 
@@ -281,7 +282,7 @@ public class OutputHandler {
         outputs.add(node);
     }
 
-    public void reportOutput(Report report) {
+    public void reportOutput(TicketsReport report) {
         ObjectNode node = MAPPER.createObjectNode();
 
         node.put("command", commandInput.getCommand());
@@ -328,7 +329,7 @@ public class OutputHandler {
         outputs.add(node);
     }
 
-    public void appStabilityReportOutput(Report ticketRiskReport, Report customerImpactReport,
+    public void appStabilityReportOutput(TicketsReport ticketRiskReport, TicketsReport customerImpactReport,
                                          AppStability stability) {
         ObjectNode node = MAPPER.createObjectNode();
 
@@ -367,6 +368,31 @@ public class OutputHandler {
         reportNode.put("appStability", String.valueOf(stability));
 
         node.set("report", reportNode);
+
+        outputs.add(node);
+    }
+
+    public void performanceReportOutput(List<DeveloperReport> reports) {
+        ObjectNode node = MAPPER.createObjectNode();
+
+        node.put("command", commandInput.getCommand());
+        node.put("username", commandInput.getUsername());
+        node.put("timestamp", String.valueOf(commandInput.getTimestamp()));
+
+        ArrayNode reportsNode = MAPPER.createArrayNode();
+        for (DeveloperReport report : reports) {
+            ObjectNode reportNode = MAPPER.createObjectNode();
+
+            reportNode.put("username", report.getUsername());
+            reportNode.put("closedTickets", report.getClosedTickets());
+            reportNode.put("averageResolutionTime", report.getAverageResolutionTime());
+            reportNode.put("performanceScore", report.getPerformanceScore());
+            reportNode.put("seniority", String.valueOf(report.getSeniority()));
+
+            reportsNode.add(reportNode);
+        }
+
+        node.set("report", reportsNode);
 
         outputs.add(node);
     }

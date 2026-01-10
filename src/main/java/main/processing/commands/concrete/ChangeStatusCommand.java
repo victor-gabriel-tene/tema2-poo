@@ -56,8 +56,6 @@ public class ChangeStatusCommand extends Command {
             ticket.setSolvedAt(commandInput.getTimestamp());
         }
         if (ticket.getStatus() == TicketStatus.CLOSED) {
-            ticket.setSolvedAt(commandInput.getTimestamp());
-
             Milestone milestone = workflow.getMilestones().stream()
                     .filter(m -> m.getTickets().contains(ticket.getId()))
                     .findFirst().orElse(null);
@@ -86,6 +84,8 @@ public class ChangeStatusCommand extends Command {
                         if (commandInput.getTimestamp().isAfter(currentMilestone.getDueDate())) {
                             for (Integer ticketId : milestone.getTickets()) {
                                 Ticket currentTicket = workflow.getTickets().get(ticketId);
+                                if (currentTicket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
+
                                 currentTicket.setBusinessPriority(Priority.CRITICAL);
                             }
 

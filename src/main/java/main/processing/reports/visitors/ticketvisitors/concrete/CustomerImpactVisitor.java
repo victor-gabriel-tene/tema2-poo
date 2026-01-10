@@ -1,12 +1,12 @@
-package main.processing.reports.visitors.concrete;
+package main.processing.reports.visitors.ticketvisitors.concrete;
 
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;
 import main.processing.Utils;
-import main.processing.reports.visitors.Visitor;
+import main.processing.reports.visitors.ticketvisitors.TicketVisitor;
 
-public class CustomerImpactVisitor implements Visitor {
+public class CustomerImpactVisitor implements TicketVisitor {
     @Override
     public double visitBug(Bug bug) {
         int frequency           = bug.getFrequency().getValue();

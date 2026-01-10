@@ -141,6 +141,7 @@ public class Workflow {
                 if (ChronoUnit.DAYS.between(milestone.getCreatedAt(), timestamp) % 3 == 0) {
                     for (Integer ticketId : milestone.getTickets()) {
                         Ticket ticket = this.tickets.get(ticketId);
+                        if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
 
                         Priority[] values = Priority.values();
                         int nextIndex = ticket.getBusinessPriority().ordinal() + 1;
@@ -155,8 +156,9 @@ public class Workflow {
                 if (ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) == 1) {
                     for (Integer ticketId : milestone.getTickets()) {
                         Ticket ticket = this.tickets.get(ticketId);
-                        ticket.setBusinessPriority(Priority.CRITICAL);
+                        if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
 
+                        ticket.setBusinessPriority(Priority.CRITICAL);
                         milestone.notifySubscribers(
                                 "Milestone " + milestone.getName() +
                                         " is due tomorrow. All unresolved tickets are now CRITICAL."
@@ -172,6 +174,8 @@ public class Workflow {
     public void updateTickets(Milestone milestone, LocalDate timestamp) {
         for (Integer ticketId : milestone.getTickets()) {
             Ticket ticket = this.tickets.get(ticketId);
+            if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
+
             Developer developer = developers.stream()
                     .filter(dev -> dev.getUsername().equals(ticket.getAssignedTo()))
                     .findFirst().orElse(null);

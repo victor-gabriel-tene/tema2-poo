@@ -6,8 +6,8 @@ import main.enums.ReportType;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.io.OutputHandler;
-import main.processing.reports.Report;
-import main.processing.reports.visitors.concrete.ResolutionEfficiencyVisitor;
+import main.processing.reports.TicketsReport;
+import main.processing.reports.visitors.ticketvisitors.concrete.ResolutionEfficiencyVisitor;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class GenerateResolutionEfficiencyReportCommand extends Command {
         Workflow workflow = getWorkflow();
 
         ResolutionEfficiencyVisitor visitor = new ResolutionEfficiencyVisitor();
-        Report resolutionEfficiencyReport = new Report(workflow, visitor,
+        TicketsReport resolutionEfficiencyReport = new TicketsReport(workflow, visitor,
                 ReportType.RESOLUTION_EFFICIENCY);
 
         outputHandler.reportOutput(resolutionEfficiencyReport);

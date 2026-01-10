@@ -1,19 +1,21 @@
-package main.processing.reports.visitors.concrete;
+package main.processing.reports.visitors.ticketvisitors.concrete;
 
 import main.entities.tickets.types.Bug;
 import main.entities.tickets.types.FeatureRequest;
 import main.entities.tickets.types.UIFeedback;
 import main.processing.Utils;
-import main.processing.reports.visitors.Visitor;
+import main.processing.reports.visitors.ticketvisitors.TicketVisitor;
 
 import java.time.temporal.ChronoUnit;
 
-public class ResolutionEfficiencyVisitor implements Visitor {
+public class ResolutionEfficiencyVisitor implements TicketVisitor {
     @Override
     public double visitBug(Bug bug) {
         int frequency = bug.getFrequency().getValue();
         int severityFactor = bug.getSeverity().getValue();
         int daysToResolve = (int) ChronoUnit.DAYS.between(bug.getAssignedAt(), bug.getSolvedAt()) + 1;
+
+        // TODO: Atenție! daysToResolve = numărul de zile dintre assignedAt și data la care tichetul a fost marcat ultima dată ca RESOLVED sau CLOSED.
 
         final double maxScore = 70.0;
         double impact = 1.0 * (frequency + severityFactor) * 10 / daysToResolve;

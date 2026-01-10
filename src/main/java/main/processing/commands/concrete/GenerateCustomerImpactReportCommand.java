@@ -6,8 +6,8 @@ import main.enums.ReportType;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.io.OutputHandler;
-import main.processing.reports.Report;
-import main.processing.reports.visitors.concrete.CustomerImpactVisitor;
+import main.processing.reports.TicketsReport;
+import main.processing.reports.visitors.ticketvisitors.concrete.CustomerImpactVisitor;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class GenerateCustomerImpactReportCommand extends Command {
         Workflow workflow = getWorkflow();
 
         CustomerImpactVisitor visitor = new CustomerImpactVisitor();
-        Report customerReport = new Report(workflow, visitor, ReportType.CUSTOMER_IMPACT);
+        TicketsReport customerReport = new TicketsReport(workflow, visitor, ReportType.CUSTOMER_IMPACT);
 
         outputHandler.reportOutput(customerReport);
     }

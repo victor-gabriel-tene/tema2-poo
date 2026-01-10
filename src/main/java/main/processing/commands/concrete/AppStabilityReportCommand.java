@@ -7,9 +7,9 @@ import main.enums.ReportType;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.io.OutputHandler;
-import main.processing.reports.Report;
-import main.processing.reports.visitors.concrete.CustomerImpactVisitor;
-import main.processing.reports.visitors.concrete.TicketRiskVisitor;
+import main.processing.reports.TicketsReport;
+import main.processing.reports.visitors.ticketvisitors.concrete.CustomerImpactVisitor;
+import main.processing.reports.visitors.ticketvisitors.concrete.TicketRiskVisitor;
 
 import java.util.List;
 
@@ -30,8 +30,8 @@ public class AppStabilityReportCommand extends Command {
         TicketRiskVisitor ticketRiskVisitor = new TicketRiskVisitor();
         CustomerImpactVisitor customerImpactVisitor = new CustomerImpactVisitor();
 
-        Report ticketRiskReport = new Report(workflow, ticketRiskVisitor, ReportType.TICKET_RISK);
-        Report customerImpactReport = new Report(workflow, customerImpactVisitor,
+        TicketsReport ticketRiskReport = new TicketsReport(workflow, ticketRiskVisitor, ReportType.TICKET_RISK);
+        TicketsReport customerImpactReport = new TicketsReport(workflow, customerImpactVisitor,
                 ReportType.CUSTOMER_IMPACT);
 
         AppStability stability = computeStability(ticketRiskReport, customerImpactReport);
@@ -42,7 +42,7 @@ public class AppStabilityReportCommand extends Command {
         }
     }
 
-    private AppStability computeStability(Report ticketRiskReport, Report customerImpactReport) {
+    private AppStability computeStability(TicketsReport ticketRiskReport, TicketsReport customerImpactReport) {
         if (ticketRiskReport.getTotalTickets() == 0) {
             return AppStability.STABLE;
         }

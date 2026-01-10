@@ -91,6 +91,9 @@ public class InputHandler {
                                 outputHandler);
                 case "appStabilityReport" -> new AppStabilityReportCommand(commandInput, workflow,
                         outputHandler);
+                case "generatePerformanceReport" ->
+                        new GeneratePerformanceReportCommand(commandInput, workflow,
+                                outputHandler);
                 default -> null;
             };
 

@@ -6,6 +6,8 @@ import main.enums.MilestoneStatus;
 import main.processing.notifications.NotificationsPublisher;
 
 import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -26,4 +28,24 @@ public class Milestone extends NotificationsPublisher {
     private List<Integer> closedTickets;
     private Double completionPercentage;
     private List<Repartition> repartition;
+
+    public Milestone() {}
+
+    public Milestone(Milestone copy) {
+        this.name = copy.getName();
+        this.blockingFor = new ArrayList<>(copy.getBlockingFor());
+        this.dueDate = copy.getDueDate();
+        this.createdAt = copy.getCreatedAt();
+        this.tickets = new ArrayList<>(copy.getTickets());
+        this.assignedDevs = new ArrayList<>(copy.getAssignedDevs());
+        this.createdBy = copy.getCreatedBy();
+        this.status = copy.getStatus();
+        this.isBlocked = copy.getIsBlocked();
+        this.daysUntilDue = copy.getDaysUntilDue();
+        this.overdueBy = copy.getOverdueBy();
+        this.openTickets = new ArrayList<>(copy.getOpenTickets());
+        this.closedTickets = new ArrayList<>(copy.getClosedTickets());
+        this.completionPercentage = copy.getCompletionPercentage();
+        this.repartition = new ArrayList<>(copy.getRepartition());
+    }
 }

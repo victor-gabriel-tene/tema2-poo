@@ -29,4 +29,26 @@ public class Utils {
         }
         return "MAJOR";
     }
+
+    public static double averageResolvedTicketType(int bug, int feature, int ui) {
+        return (bug + feature + ui) / 3.0;
+    }
+
+    public static double standardDeviation(int bug, int feature, int ui) {
+        double mean = averageResolvedTicketType(bug, feature, ui);
+        double variance = (Math.pow(bug - mean, 2) + Math.pow(feature - mean, 2) + Math.pow(ui - mean, 2)) / 3.0;
+        return Math.sqrt(variance);
+    }
+
+    public static double ticketDiversityFactor(int bug, int feature, int ui) {
+        double mean = averageResolvedTicketType(bug, feature, ui);
+
+        // dacă nu există tichete, diversitatea este 0
+        if (mean == 0.0) {
+            return 0.0;
+        }
+
+        double std = standardDeviation(bug, feature, ui);
+        return std / mean;
+    }
 }

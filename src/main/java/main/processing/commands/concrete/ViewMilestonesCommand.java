@@ -30,18 +30,20 @@ public class ViewMilestonesCommand extends Command {
 
         User user = workflow.findUser(commandInput.getUsername());
 
-        List<Milestone> milestonesToView = new ArrayList<>(workflow.getMilestones());
-        milestonesToView.sort(Comparator.comparing(Milestone::getDueDate).thenComparing(Milestone::getName));
-
+        List<Milestone> milestonesToView = new ArrayList<>();
 
         switch (user.getRole()) {
-            case MANAGER -> milestonesToView = milestonesToView.stream()
+            case MANAGER -> milestonesToView = workflow.getMilestones().stream()
                     .filter(milestone -> milestone.getCreatedBy().equals(user.getUsername()))
-                    .toList();
-            case DEVELOPER -> milestonesToView = milestonesToView.stream()
+                    .map(Milestone::new)
+                    .collect(Collectors.toCollection(ArrayList::new));
+            case DEVELOPER -> milestonesToView = workflow.getMilestones().stream()
                     .filter(milestone -> milestone.getAssignedDevs().contains(user.getUsername()))
-                    .toList();
+                    .map(Milestone::new)
+                    .collect(Collectors.toCollection(ArrayList::new));
         }
+
+        milestonesToView.sort(Comparator.comparing(Milestone::getDueDate).thenComparing(Milestone::getName));
 
         outputHandler.viewMilestonesOutput(milestonesToView);
     }

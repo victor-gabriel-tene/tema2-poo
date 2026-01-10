@@ -12,14 +12,14 @@ import main.enums.Priority;
 import main.enums.ReportType;
 import main.enums.TicketStatus;
 import main.processing.Utils;
-import main.processing.reports.visitors.Visitor;
+import main.processing.reports.visitors.ticketvisitors.TicketVisitor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
-public class Report {
+public class TicketsReport {
     // the report type
     private ReportType type;
 
@@ -44,7 +44,7 @@ public class Report {
     // app-stability report specific field
     private AppStability appStability;
 
-    public Report(Workflow workflow, Visitor visitor, ReportType type) {
+    public TicketsReport(Workflow workflow, TicketVisitor visitor, ReportType type) {
         this.type = type;
 
         List<Ticket> tickets = switch (this.type) {
