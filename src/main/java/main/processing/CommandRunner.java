@@ -37,9 +37,8 @@ public class CommandRunner {
         workflow.reset();
         inputHandler.getInput();
 
-        workflow.setPhase(Phase.TESTING);
-        workflow.setPhaseStart(workflow.getCommands().getFirst().getCommandInput().getTimestamp());
-        workflow.setPhaseEnd(workflow.getPhaseStart().plusDays(Workflow.TESTING_PHASE_DURATION));
+        workflow.startTestingPhase(workflow.getCommands().getFirst().getCommandInput()
+                .getTimestamp());
 
         LocalDate lastTimestamp = workflow.getCommands().getFirst()
                 .getCommandInput().getTimestamp().minusDays(1);

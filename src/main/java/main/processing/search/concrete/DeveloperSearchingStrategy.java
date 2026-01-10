@@ -45,13 +45,13 @@ public class DeveloperSearchingStrategy implements SearchingStrategy {
         if (filterInput.getPerformanceScoreAbove() != null) {
             filterPredicates.add(developer ->
                     developer.getPerformanceScore()
-                            .compareTo(filterInput.getPerformanceScoreAbove()) > 0);
+                            .compareTo(filterInput.getPerformanceScoreAbove()) >= 0);
         }
 
         if (filterInput.getPerformanceScoreBelow() != null) {
             filterPredicates.add(developer ->
                     developer.getPerformanceScore()
-                            .compareTo(filterInput.getPerformanceScoreBelow()) < 0);
+                            .compareTo(filterInput.getPerformanceScoreBelow()) <= 0);
         }
 
         for (Predicate<Developer> predicate : filterPredicates) {

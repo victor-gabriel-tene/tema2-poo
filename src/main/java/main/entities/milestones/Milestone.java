@@ -6,7 +6,6 @@ import main.enums.MilestoneStatus;
 import main.processing.notifications.NotificationsPublisher;
 
 import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDate;
 import java.util.ArrayList;
 import java.util.List;
 

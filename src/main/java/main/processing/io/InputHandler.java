@@ -94,6 +94,7 @@ public class InputHandler {
                 case "generatePerformanceReport" ->
                         new GeneratePerformanceReportCommand(commandInput, workflow,
                                 outputHandler);
+                case "startTestingPhase" -> new StartTestingPhaseCommand(commandInput, workflow);
                 default -> null;
             };
 

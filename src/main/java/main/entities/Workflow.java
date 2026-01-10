@@ -45,8 +45,7 @@ public class Workflow {
     private boolean stopped;
 
     private Phase phase;
-    private LocalDate phaseStart;
-    private LocalDate phaseEnd;
+    private LocalDate phaseDate;
 
     private final ArrayList<Ticket> tickets = new ArrayList<>();
     private final ArrayList<Bug> bugs = new ArrayList<>();
@@ -65,8 +64,7 @@ public class Workflow {
     public void reset() {
         stopped = false;
         phase = null;
-        phaseStart = null;
-        phaseEnd = null;
+        phaseDate = null;
         tickets.clear();
         bugs.clear();
         featureRequests.clear();
@@ -104,11 +102,15 @@ public class Workflow {
                 .orElseThrow((Supplier<BaseException>) () -> new InexistentUserException(username));
     }
 
+    public void startTestingPhase(LocalDate timestamp) {
+        this.setPhase(Phase.TESTING);
+        this.setPhaseDate(timestamp.plusDays(TESTING_PHASE_DURATION));
+    }
+
     public void updatePhase(LocalDate timestamp) {
-        if (this.phase == Phase.TESTING && timestamp.isAfter(phaseEnd)) {
+        if (this.phase == Phase.TESTING && timestamp.isAfter(phaseDate)) {
             this.phase = Phase.DEVELOPMENT;
-            this.phaseStart = timestamp;
-            this.phaseEnd = null;
+            this.phaseDate = null;
         }
     }
 
