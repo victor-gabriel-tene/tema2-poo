@@ -6,10 +6,12 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
 import lombok.Getter;
 import lombok.Setter;
+import main.entities.Workflow;
 import main.entities.comments.Comment;
 import main.entities.milestones.Milestone;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
+import main.entities.users.User;
 import main.entities.users.types.Developer;
 import main.enums.*;
 import main.processing.reports.DeveloperReport;
@@ -21,11 +23,13 @@ import java.util.*;
 @Getter
 public class OutputHandler {
     private CommandInput commandInput;
+    private Workflow workflow;
     private final List<ObjectNode> outputs;
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    public OutputHandler(List<ObjectNode> outputs) {
+    public OutputHandler(List<ObjectNode> outputs, Workflow workflow) {
         this.outputs = outputs;
+        this.workflow = workflow;
     }
 
     public void errorOutput(String errorMessage) {
@@ -235,8 +239,10 @@ public class OutputHandler {
             ticketNode.put("solvedAt", Objects.toString(ticket.getSolvedAt(), ""));
             ticketNode.put("reportedBy", Objects.toString(ticket.getReportedBy(), ""));
 
-            if (matchingKeywords.containsKey(ticket)) {
-                ticketNode.putPOJO("matchingWords", matchingKeywords.get(ticket));
+            User user = workflow.findUser(commandInput.getUsername());
+            if (user.getRole().equals(Role.MANAGER)) {
+                ticketNode.putPOJO("matchingWords", matchingKeywords.get(ticket) != null ?
+                                matchingKeywords.get(ticket) : Collections.emptyList());
             }
 
             resultNodes.add(ticketNode);

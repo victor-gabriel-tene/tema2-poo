@@ -128,22 +128,25 @@ public class AssignTicketCommand extends Command {
         ticket.setStatus(TicketStatus.IN_PROGRESS);
         ticket.setAssignedAt(commandInput.getTimestamp());
         ticket.setAssignedTo(commandInput.getUsername());
-        ticket.getActions().add(
-                Action.builder()
-                        .action("ASSIGNED")
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
-        ticket.getActions().add(
-                Action.builder()
-                        .action("STATUS_CHANGED")
-                        .fromStatus(TicketStatus.OPEN)
-                        .toStatus(TicketStatus.IN_PROGRESS)
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
+        if (ticket.getActions().isEmpty() ||
+                !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+            ticket.getActions().add(
+                    Action.builder()
+                            .action("ASSIGNED")
+                            .by(commandInput.getUsername())
+                            .timestamp(commandInput.getTimestamp())
+                            .build()
+            );
+            ticket.getActions().add(
+                    Action.builder()
+                            .action("STATUS_CHANGED")
+                            .fromStatus(TicketStatus.OPEN)
+                            .toStatus(TicketStatus.IN_PROGRESS)
+                            .by(commandInput.getUsername())
+                            .timestamp(commandInput.getTimestamp())
+                            .build()
+            );
+        }
 
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))
@@ -151,6 +154,7 @@ public class AssignTicketCommand extends Command {
         if (currentRepartition == null) { return; }
 
         currentRepartition.getAssignedTickets().add(commandInput.getTicketID());
+        currentRepartition.getAssignedTickets().sort(Integer::compareTo);
         milestone.getRepartition().sort(Comparator
                 .comparingInt((Repartition repartition) -> repartition.getAssignedTickets().size())
                 .thenComparing(Repartition::getDeveloper)

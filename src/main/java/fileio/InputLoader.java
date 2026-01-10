@@ -1,6 +1,7 @@
 package fileio;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.Getter;
@@ -18,6 +19,7 @@ public final class InputLoader {
     public InputLoader(final String usersPath, final String commandsPath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
+        mapper.enable(DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL);
 
         List<UserInput> users = mapper.readValue(new File(usersPath),
                 new TypeReference<List<UserInput>>() {});

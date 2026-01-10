@@ -161,11 +161,12 @@ public class Workflow {
                         if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
 
                         ticket.setBusinessPriority(Priority.CRITICAL);
-                        milestone.notifySubscribers(
-                                "Milestone " + milestone.getName() +
-                                        " is due tomorrow. All unresolved tickets are now CRITICAL."
-                        );
                     }
+
+                    milestone.notifySubscribers(
+                            "Milestone " + milestone.getName() +
+                                    " is due tomorrow. All unresolved tickets are now CRITICAL."
+                    );
                 }
 
                 this.updateTickets(milestone, timestamp);
@@ -191,23 +192,27 @@ public class Workflow {
                 ticket.setStatus(TicketStatus.OPEN);
                 ticket.setAssignedAt(null);
                 ticket.setAssignedTo(null);
-                ticket.getActions().add(
-                        Action.builder()
-                                .action("STATUS_CHANGED")
-                                .fromStatus(oldStatus)
-                                .toStatus(ticket.getStatus())
-                                .by(developer.getUsername())
-                                .timestamp(timestamp)
-                                .build()
-                );
-                ticket.getActions().add(
-                        Action.builder()
-                                .action("REMOVED_FROM_DEV")
-                                .by("system")
-                                .fromDeveloper(developer.getUsername())
-                                .timestamp(timestamp)
-                                .build()
-                );
+
+                if (ticket.getActions().isEmpty() ||
+                        !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+                    ticket.getActions().add(
+                            Action.builder()
+                                    .action("STATUS_CHANGED")
+                                    .fromStatus(oldStatus)
+                                    .toStatus(ticket.getStatus())
+                                    .by(developer.getUsername())
+                                    .timestamp(timestamp)
+                                    .build()
+                    );
+                    ticket.getActions().add(
+                            Action.builder()
+                                    .action("REMOVED_FROM_DEV")
+                                    .by("system")
+                                    .fromDeveloper(developer.getUsername())
+                                    .timestamp(timestamp)
+                                    .build()
+                    );
+                }
 
                 milestone.getOpenTickets().add(ticketId);
                 Repartition currentRepartition = milestone.getRepartition().stream()
@@ -219,6 +224,7 @@ public class Workflow {
                 }
 
                 currentRepartition.getAssignedTickets().remove(ticketId);
+                currentRepartition.getAssignedTickets().sort(Integer::compareTo);
             }
         }
     }

@@ -40,15 +40,18 @@ public class UndoChangeStatusCommand extends Command {
 
         TicketStatus oldStatus = ticket.getStatus();
         ticket.setStatus(TicketStatus.values()[ticket.getStatus().ordinal() - 1]);
-        ticket.getActions().add(
-                Action.builder()
-                        .action("STATUS_CHANGED")
-                        .fromStatus(oldStatus)
-                        .toStatus(ticket.getStatus())
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
+        if (ticket.getActions().isEmpty() ||
+                !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+            ticket.getActions().add(
+                    Action.builder()
+                            .action("STATUS_CHANGED")
+                            .fromStatus(oldStatus)
+                            .toStatus(ticket.getStatus())
+                            .by(commandInput.getUsername())
+                            .timestamp(commandInput.getTimestamp())
+                            .build()
+            );
+        }
 
         if (ticket.getStatus() == TicketStatus.IN_PROGRESS) {
             ticket.setSolvedAt(null);
@@ -63,7 +66,11 @@ public class UndoChangeStatusCommand extends Command {
             if (milestone == null) { return; }
 
             milestone.getOpenTickets().add(ticket.getId());
+            milestone.getOpenTickets().sort(Integer::compareTo);
+
             milestone.getClosedTickets().remove(ticket.getId());
+            milestone.getClosedTickets().sort(Integer::compareTo);
+
             milestone.setCompletionPercentage(
                     (double) milestone.getClosedTickets().size() /  milestone.getTickets().size()
             );

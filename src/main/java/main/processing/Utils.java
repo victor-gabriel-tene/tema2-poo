@@ -12,9 +12,9 @@ public class Utils {
     }
 
     public static double calculateAverageImpact(List<Double> scores) {
-        return scores.stream()
+        return Utils.round(scores.stream()
                 .mapToDouble(Double::doubleValue)
-                .average().orElse(0.0);
+                .average().orElse(0.0));
     }
 
     public static String convertScoreToText(double score) {

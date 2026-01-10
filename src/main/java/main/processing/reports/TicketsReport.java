@@ -132,9 +132,9 @@ public class TicketsReport {
                 .filter(t -> t.getBusinessPriority().equals(Priority.CRITICAL))
                 .count();
 
-        this.bugScore = Utils.calculateAverageImpact(bugScores);
-        this.featureRequestScore = Utils.calculateAverageImpact(featureRequestScores);
-        this.uiFeedbackScore = Utils.calculateAverageImpact(uiFeedbackScores);
+        this.bugScore = Utils.round(Utils.calculateAverageImpact(bugScores));
+        this.featureRequestScore = Utils.round(Utils.calculateAverageImpact(featureRequestScores));
+        this.uiFeedbackScore = Utils.round(Utils.calculateAverageImpact(uiFeedbackScores));
 
         if (this.type == ReportType.TICKET_RISK) {
             this.bugText = Utils.convertScoreToText(this.bugScore);

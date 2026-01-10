@@ -45,6 +45,13 @@ public class Milestone extends NotificationsPublisher {
         this.openTickets = new ArrayList<>(copy.getOpenTickets());
         this.closedTickets = new ArrayList<>(copy.getClosedTickets());
         this.completionPercentage = copy.getCompletionPercentage();
-        this.repartition = new ArrayList<>(copy.getRepartition());
+
+        this.repartition = new ArrayList<>();
+        for (Repartition copyRepartition : copy.getRepartition()) {
+            this.repartition.add(
+                    new Repartition(copyRepartition.getDeveloper(),
+                            new ArrayList<>(copyRepartition.getAssignedTickets()))
+            );
+        }
     }
 }

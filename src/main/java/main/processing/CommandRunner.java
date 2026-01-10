@@ -3,7 +3,6 @@ package main.processing;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import fileio.CommandInput;
 import main.entities.users.User;
-import main.enums.Phase;
 import main.entities.Workflow;
 import main.processing.commands.Command;
 import main.processing.commands.CommandInvoker;
@@ -30,7 +29,7 @@ public class CommandRunner {
     }
 
     public void run() throws IOException, BaseException {
-        OutputHandler outputHandler = new OutputHandler(outputs);
+        OutputHandler outputHandler = new OutputHandler(outputs, workflow);
         InputHandler inputHandler = new InputHandler(usersPath, commandsPath, workflow, outputHandler);
         CommandInvoker invoker = new CommandInvoker();
 

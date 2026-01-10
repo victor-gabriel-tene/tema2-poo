@@ -42,15 +42,18 @@ public class ChangeStatusCommand extends Command {
 
         TicketStatus oldStatus = ticket.getStatus();
         ticket.setStatus(TicketStatus.values()[ticket.getStatus().ordinal() + 1]);
-        ticket.getActions().add(
-                Action.builder()
-                        .action("STATUS_CHANGED")
-                        .fromStatus(oldStatus)
-                        .toStatus(ticket.getStatus())
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
+        if (ticket.getActions().isEmpty() ||
+                !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+            ticket.getActions().add(
+                    Action.builder()
+                            .action("STATUS_CHANGED")
+                            .fromStatus(oldStatus)
+                            .toStatus(ticket.getStatus())
+                            .by(commandInput.getUsername())
+                            .timestamp(commandInput.getTimestamp())
+                            .build()
+            );
+        }
 
         if (ticket.getStatus() == TicketStatus.RESOLVED) {
             ticket.setSolvedAt(commandInput.getTimestamp());
@@ -62,7 +65,11 @@ public class ChangeStatusCommand extends Command {
             if (milestone == null) { return; }
 
             milestone.getOpenTickets().remove(ticket.getId());
+            milestone.getOpenTickets().sort(Integer::compareTo);
+
             milestone.getClosedTickets().add(ticket.getId());
+            milestone.getClosedTickets().sort(Integer::compareTo);
+
             milestone.setCompletionPercentage(Utils.round(
                     (double) milestone.getClosedTickets().size() / milestone.getTickets().size()
             ));
@@ -99,7 +106,7 @@ public class ChangeStatusCommand extends Command {
                         } else {
                             currentMilestone.notifySubscribers(
                                     "Milestone " + milestoneName +
-                                            " is now unblocked as ticket " + milestone.getClosedTickets().getLast() +
+                                            " is now unblocked as ticket " + ticket.getId() +
                                             " has been CLOSED."
                             );
                         }

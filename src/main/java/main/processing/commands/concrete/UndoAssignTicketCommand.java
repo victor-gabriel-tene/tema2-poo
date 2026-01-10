@@ -40,13 +40,16 @@ public class UndoAssignTicketCommand extends Command {
         ticket.setStatus(TicketStatus.OPEN);
         ticket.setAssignedAt(null);
         ticket.setAssignedTo(null);
-        ticket.getActions().add(
-                Action.builder()
-                        .action("DE-ASSIGNED")
-                        .by(commandInput.getUsername())
-                        .timestamp(commandInput.getTimestamp())
-                        .build()
-        );
+        if (ticket.getActions().isEmpty() ||
+                !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+            ticket.getActions().add(
+                    Action.builder()
+                            .action("DE-ASSIGNED")
+                            .by(commandInput.getUsername())
+                            .timestamp(commandInput.getTimestamp())
+                            .build()
+            );
+        }
 
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
@@ -59,6 +62,7 @@ public class UndoAssignTicketCommand extends Command {
         if (currentRepartition == null) { return; }
 
         currentRepartition.getAssignedTickets().remove(commandInput.getTicketID());
+        currentRepartition.getAssignedTickets().sort(Integer::compareTo);
         milestone.getRepartition().sort(Comparator
                 .comparingInt((Repartition repartition) -> repartition.getAssignedTickets().size())
                 .thenComparing(Repartition::getDeveloper)

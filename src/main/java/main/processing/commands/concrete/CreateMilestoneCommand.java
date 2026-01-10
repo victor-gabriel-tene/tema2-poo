@@ -7,7 +7,6 @@ import main.entities.milestones.builder.MilestoneBuilder;
 import main.entities.milestones.builder.MilestoneDirector;
 import main.entities.tickets.Action;
 import main.entities.tickets.Ticket;
-import main.entities.users.types.Developer;
 import main.enums.Role;
 import main.processing.commands.Command;
 import main.processing.exceptions.MilestoneCreationException;
@@ -46,14 +45,17 @@ public class CreateMilestoneCommand extends Command {
 
         for (Integer ticketId : newMilestone.getTickets()) {
             Ticket ticket = workflow.getTickets().get(ticketId);
-            ticket.getActions().add(
-                    Action.builder()
-                            .action("ADDED_TO_MILESTONE")
-                            .milestone(newMilestone.getName())
-                            .by(commandInput.getUsername())
-                            .timestamp(commandInput.getTimestamp())
-                            .build()
-            );
+            if (ticket.getActions().isEmpty() ||
+                    !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+                ticket.getActions().add(
+                        Action.builder()
+                                .action("ADDED_TO_MILESTONE")
+                                .milestone(newMilestone.getName())
+                                .by(commandInput.getUsername())
+                                .timestamp(commandInput.getTimestamp())
+                                .build()
+                );
+            }
         }
 
         newMilestone.notifySubscribers(
