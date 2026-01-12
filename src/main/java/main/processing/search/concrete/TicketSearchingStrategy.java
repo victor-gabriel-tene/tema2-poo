@@ -84,23 +84,30 @@ public class TicketSearchingStrategy implements SearchingStrategy {
 
         HashMap<Ticket, List<String>> matchingKeywords = new HashMap<>();
         if (filterInput.getKeywords() != null) {
-            for (String keyword : filterInput.getKeywords()) {
-                filterPredicates.add(ticket -> {
-                    boolean titleMatch = ticket.getTitle().toLowerCase().contains(keyword.toLowerCase());
-                    boolean descriptionMatch = false;
+            for (Ticket ticket : ticketsToView) {
+                for (String keyword : filterInput.getKeywords()) {
+                    String[] titleWords = ticket.getTitle().split(" ");
+                    for (String titleWord : titleWords) {
+                        if (titleWord.toLowerCase().contains(keyword.toLowerCase())) {
+                            matchingKeywords.putIfAbsent(ticket, new ArrayList<>());
+                            matchingKeywords.get(ticket).add(titleWord);
+                        }
+                    }
+
 
                     if (ticket.getDescription() != null) {
-                        descriptionMatch = ticket.getDescription().toLowerCase().contains(keyword.toLowerCase());
+                        String[] descriptionWords = ticket.getDescription().split(" ");
+                        for (String descriptionWord : descriptionWords) {
+                            if (descriptionWord.toLowerCase().contains(keyword.toLowerCase())) {
+                                matchingKeywords.putIfAbsent(ticket, new ArrayList<>());
+                                matchingKeywords.get(ticket).add(descriptionWord);
+                            }
+                        }
                     }
-
-                    if (titleMatch || descriptionMatch) {
-                        matchingKeywords.putIfAbsent(ticket, new ArrayList<>());
-                        matchingKeywords.get(ticket).add(keyword);
-                        return true;
-                    }
-                    return false;
-                });
+                }
             }
+
+            filterPredicates.add(matchingKeywords::containsKey);
         }
 
         for (Predicate<Ticket> predicate : filterPredicates) {

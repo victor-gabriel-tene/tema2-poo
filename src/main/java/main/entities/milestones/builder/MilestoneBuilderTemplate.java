@@ -23,5 +23,6 @@ public interface MilestoneBuilderTemplate {
     void setClosedTickets(List<Integer> closedTickets);
     void setCompletionPercentage(Double completionPercentage);
     void setRepartition(List<Repartition> repartition);
+    void setLastClosedTicketId(Integer lastClosedTicketId);
     void setSubscribers(List<Subscriber> subscribers);
 }

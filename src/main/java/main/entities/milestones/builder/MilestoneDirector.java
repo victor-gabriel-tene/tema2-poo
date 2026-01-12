@@ -103,6 +103,7 @@ public class MilestoneDirector {
             subscribers.add(developer);
         }
 
+        builder.setLastClosedTicketId(null);
         builder.setSubscribers(subscribers);
     }
 }

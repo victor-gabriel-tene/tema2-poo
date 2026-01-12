@@ -58,6 +58,8 @@ public class CommandRunner {
 
                 invoker.setCommand(command);
                 invoker.executeCommand();
+
+                workflow.updateMilestones(commandInput.getTimestamp());
             } catch (BaseException e) {
                 outputHandler.errorOutput(e.getMessage());
             }

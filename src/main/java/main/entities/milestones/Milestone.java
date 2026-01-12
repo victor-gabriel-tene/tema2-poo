@@ -27,6 +27,7 @@ public class Milestone extends NotificationsPublisher {
     private List<Integer> closedTickets;
     private Double completionPercentage;
     private List<Repartition> repartition;
+    private Integer lastClosedTicketId;
 
     public Milestone() {}
 
@@ -53,5 +54,7 @@ public class Milestone extends NotificationsPublisher {
                             new ArrayList<>(copyRepartition.getAssignedTickets()))
             );
         }
+
+        this.lastClosedTicketId = copy.getLastClosedTicketId();
     }
 }

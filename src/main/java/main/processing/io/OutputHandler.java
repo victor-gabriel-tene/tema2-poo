@@ -191,9 +191,18 @@ public class OutputHandler {
                             actionNode.put("from", action.getFromDeveloper());
                 }
 
-                actionNode.put("by", action.getBy());
-                actionNode.put("timestamp", String.valueOf(action.getTimestamp()));
-                actionNode.put("action", action.getAction());
+                switch (action.getAction()) {
+                    case "ASSIGNED", "DE-ASSIGNED", "STATUS_CHANGED", "ADDED_TO_MILESTONE" -> {
+                        actionNode.put("by", action.getBy());
+                        actionNode.put("timestamp", String.valueOf(action.getTimestamp()));
+                        actionNode.put("action", action.getAction());
+                    }
+                    case "REMOVED_FROM_DEV" -> {
+                        actionNode.put("timestamp", String.valueOf(action.getTimestamp()));
+                        actionNode.put("action", action.getAction());
+                        actionNode.put("by", action.getBy());
+                    }
+                }
 
                 actionsNode.add(actionNode);
             }

@@ -66,17 +66,11 @@ public class UndoChangeStatusCommand extends Command {
             if (milestone == null) { return; }
 
             milestone.getOpenTickets().add(ticket.getId());
-            milestone.getOpenTickets().sort(Integer::compareTo);
-
             milestone.getClosedTickets().remove(ticket.getId());
-            milestone.getClosedTickets().sort(Integer::compareTo);
 
             milestone.setCompletionPercentage(
                     (double) milestone.getClosedTickets().size() /  milestone.getTickets().size()
             );
-            if (milestone.getClosedTickets().size() != milestone.getTickets().size()) {
-                milestone.setStatus(MilestoneStatus.ACTIVE);
-            }
         }
     }
 }

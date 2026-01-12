@@ -44,6 +44,11 @@ public class ViewMilestonesCommand extends Command {
         }
 
         milestonesToView.sort(Comparator.comparing(Milestone::getDueDate).thenComparing(Milestone::getName));
+        for (Milestone milestone : milestonesToView) {
+            milestone.getTickets().sort(Integer::compareTo);
+            milestone.getOpenTickets().sort(Integer::compareTo);
+            milestone.getClosedTickets().sort(Integer::compareTo);
+        }
 
         outputHandler.viewMilestonesOutput(milestonesToView);
     }

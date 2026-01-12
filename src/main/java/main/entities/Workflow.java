@@ -124,57 +124,122 @@ public class Workflow {
                     continue;
                 }
 
-                if (milestone.getDueDate().isBefore(timestamp)) {
-                    milestone.setDaysUntilDue(0);
-                    milestone.setOverdueBy(
-                            (int) ChronoUnit.DAYS.between(milestone.getDueDate(), timestamp) + 1
-                    );
-                } else {
-                    milestone.setDaysUntilDue(
-                            (int) ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) + 1
-                    );
-                    milestone.setOverdueBy(0);
-                }
+                this.updateMilestoneDates(milestone, timestamp);
 
                 if (milestone.getIsBlocked()) {
                     continue;
                 }
 
-                if (ChronoUnit.DAYS.between(milestone.getCreatedAt(), timestamp) % 3 == 0) {
-                    for (Integer ticketId : milestone.getTickets()) {
-                        Ticket ticket = this.tickets.get(ticketId);
-                        if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
+                this.updateMilestoneTickets1(milestone, timestamp);
+                this.updateMilestoneTickets2(milestone, timestamp);
+                this.checkTickets(milestone, timestamp);
+            }
+        }
 
-                        Priority[] values = Priority.values();
-                        int nextIndex = ticket.getBusinessPriority().ordinal() + 1;
-                        if (nextIndex >= values.length) {
-                            continue;
+    }
+
+    public void updateMilestones(LocalDate currentTimestamp) {
+        for (Milestone milestone : milestones.reversed()) {
+            if (milestone.getStatus() == MilestoneStatus.COMPLETED || milestone.getIsBlocked()) {
+                continue;
+            }
+
+            if (milestone.getClosedTickets().size() == milestone.getTickets().size()) {
+                milestone.setStatus(MilestoneStatus.COMPLETED);
+
+                for (String milestoneName : milestone.getBlockingFor()) {
+                    Milestone currentMilestone = this.getMilestones().stream()
+                            .filter(m -> m.getName().equals(milestoneName))
+                            .findFirst().orElse(null);
+                    if (currentMilestone == null) {
+                        continue;
+                    }
+
+                    if (currentMilestone.getIsBlocked()) {
+                        currentMilestone.setIsBlocked(false);
+
+                        if (currentTimestamp.isAfter(currentMilestone.getDueDate())) {
+                            for (Integer ticketId : currentMilestone.getTickets()) {
+                                Ticket currentTicket = this.getTickets().get(ticketId);
+                                if (currentTicket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
+
+                                currentTicket.setBusinessPriority(Priority.CRITICAL);
+                            }
+
+                            currentMilestone.notifySubscribers(
+                                    "Milestone " + milestoneName +
+                                            " was unblocked after due date. " +
+                                            "All active tickets are now CRITICAL."
+                            );
+                        } else {
+                            currentMilestone.notifySubscribers(
+                                    "Milestone " + milestoneName +
+                                            " is now unblocked as ticket " +
+                                            milestone.getClosedTickets().getLast() +
+                                            " has been CLOSED."
+                            );
                         }
 
-                        ticket.setBusinessPriority(values[nextIndex]);
+                        this.updateMilestoneTickets2(currentMilestone, currentTimestamp);
+                        this.checkTickets(currentMilestone, currentTimestamp);
                     }
                 }
-
-                if (ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) == 1) {
-                    for (Integer ticketId : milestone.getTickets()) {
-                        Ticket ticket = this.tickets.get(ticketId);
-                        if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
-
-                        ticket.setBusinessPriority(Priority.CRITICAL);
-                    }
-
-                    milestone.notifySubscribers(
-                            "Milestone " + milestone.getName() +
-                                    " is due tomorrow. All unresolved tickets are now CRITICAL."
-                    );
-                }
-
-                this.updateTickets(milestone, timestamp);
             }
         }
     }
 
-    public void updateTickets(Milestone milestone, LocalDate timestamp) {
+    private void updateMilestoneDates(Milestone milestone, LocalDate timestamp) {
+        if (milestone.getDueDate().isBefore(timestamp)) {
+            milestone.setDaysUntilDue(0);
+            milestone.setOverdueBy(
+                    (int) ChronoUnit.DAYS.between(milestone.getDueDate(), timestamp) + 1
+            );
+        } else {
+            milestone.setDaysUntilDue(
+                    (int) ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) + 1
+            );
+            milestone.setOverdueBy(0);
+        }
+    }
+
+    private void updateMilestoneTickets1(Milestone milestone, LocalDate timestamp) {
+        if (ChronoUnit.DAYS.between(milestone.getCreatedAt(), timestamp) % 3 == 0) {
+            for (Integer ticketId : milestone.getTickets()) {
+                Ticket ticket = this.tickets.get(ticketId);
+                if (ticket.getStatus().equals(TicketStatus.CLOSED)) {
+                    continue;
+                }
+
+                Priority[] values = Priority.values();
+                int nextIndex = ticket.getBusinessPriority().ordinal() + 1;
+                if (nextIndex >= values.length) {
+                    continue;
+                }
+
+                ticket.setBusinessPriority(values[nextIndex]);
+            }
+        }
+    }
+
+    private void updateMilestoneTickets2(Milestone milestone, LocalDate timestamp) {
+        if (ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) == 1) {
+            for (Integer ticketId : milestone.getTickets()) {
+                Ticket ticket = this.tickets.get(ticketId);
+                if (ticket.getStatus().equals(TicketStatus.CLOSED)) {
+                    continue;
+                }
+
+                ticket.setBusinessPriority(Priority.CRITICAL);
+            }
+
+            milestone.notifySubscribers(
+                    "Milestone " + milestone.getName() +
+                            " is due tomorrow. All unresolved tickets are now CRITICAL."
+            );
+        }
+    }
+
+    private void checkTickets(Milestone milestone, LocalDate timestamp) {
         for (Integer ticketId : milestone.getTickets()) {
             Ticket ticket = this.tickets.get(ticketId);
             if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
@@ -197,15 +262,6 @@ public class Workflow {
                         !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
                     ticket.getActions().add(
                             Action.builder()
-                                    .action("STATUS_CHANGED")
-                                    .fromStatus(oldStatus)
-                                    .toStatus(ticket.getStatus())
-                                    .by(developer.getUsername())
-                                    .timestamp(timestamp)
-                                    .build()
-                    );
-                    ticket.getActions().add(
-                            Action.builder()
                                     .action("REMOVED_FROM_DEV")
                                     .by("system")
                                     .fromDeveloper(developer.getUsername())
@@ -214,7 +270,6 @@ public class Workflow {
                     );
                 }
 
-                milestone.getOpenTickets().add(ticketId);
                 Repartition currentRepartition = milestone.getRepartition().stream()
                         .filter(rep -> rep.getDeveloper().equals(developer.getUsername()))
                         .findFirst().orElse(null);

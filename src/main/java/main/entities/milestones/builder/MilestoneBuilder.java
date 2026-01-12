@@ -89,6 +89,11 @@ public class MilestoneBuilder implements MilestoneBuilderTemplate {
     }
 
     @Override
+    public void setLastClosedTicketId(Integer lastClosedTicketId) {
+        milestone.setLastClosedTicketId(lastClosedTicketId);
+    }
+
+    @Override
     public void setSubscribers(List<Subscriber> subscribers) {
         for (Subscriber subscriber : subscribers) {
             milestone.subscribe(subscriber);

@@ -65,54 +65,13 @@ public class ChangeStatusCommand extends Command {
             if (milestone == null) { return; }
 
             milestone.getOpenTickets().remove(ticket.getId());
-            milestone.getOpenTickets().sort(Integer::compareTo);
-
             milestone.getClosedTickets().add(ticket.getId());
-            milestone.getClosedTickets().sort(Integer::compareTo);
 
             milestone.setCompletionPercentage(Utils.round(
                     (double) milestone.getClosedTickets().size() / milestone.getTickets().size()
             ));
 
-            if (milestone.getClosedTickets().size() == milestone.getTickets().size()) {
-                milestone.setStatus(MilestoneStatus.COMPLETED);
-
-                for (String milestoneName : milestone.getBlockingFor()) {
-                    Milestone currentMilestone = workflow.getMilestones().stream()
-                            .filter(m -> m.getName().equals(milestoneName))
-                            .findFirst().orElse(null);
-                    if (currentMilestone == null) {
-                        continue;
-                    }
-
-                    if (currentMilestone.getIsBlocked()) {
-                        currentMilestone.setIsBlocked(false);
-
-                        if (commandInput.getTimestamp().isAfter(currentMilestone.getDueDate())) {
-                            for (Integer ticketId : milestone.getTickets()) {
-                                Ticket currentTicket = workflow.getTickets().get(ticketId);
-                                if (currentTicket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
-
-                                currentTicket.setBusinessPriority(Priority.CRITICAL);
-                            }
-
-                            workflow.updateTickets(milestone, commandInput.getTimestamp());
-
-                            currentMilestone.notifySubscribers(
-                                    "Milestone " + milestoneName +
-                                            " was unblocked after due date. " +
-                                            "All active tickets are now CRITICAL."
-                            );
-                        } else {
-                            currentMilestone.notifySubscribers(
-                                    "Milestone " + milestoneName +
-                                            " is now unblocked as ticket " + ticket.getId() +
-                                            " has been CLOSED."
-                            );
-                        }
-                    }
-                }
-            }
+            milestone.setLastClosedTicketId(ticket.getId());
         }
     }
 }
