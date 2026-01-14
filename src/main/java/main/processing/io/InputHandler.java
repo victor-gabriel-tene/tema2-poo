@@ -13,11 +13,35 @@ import main.entities.users.types.Manager;
 import main.entities.users.types.Reporter;
 import main.enums.Role;
 import main.processing.commands.Command;
-import main.processing.commands.concrete.*;
+import main.processing.commands.concrete.ReportTicketCommand;
+import main.processing.commands.concrete.ViewTicketsCommand;
+import main.processing.commands.concrete.LostInvestorsCommand;
+import main.processing.commands.concrete.CreateMilestoneCommand;
+import main.processing.commands.concrete.ViewMilestonesCommand;
+import main.processing.commands.concrete.AssignTicketCommand;
+import main.processing.commands.concrete.UndoAssignTicketCommand;
+import main.processing.commands.concrete.ViewAssignedTicketsCommand;
+import main.processing.commands.concrete.AddCommentCommand;
+import main.processing.commands.concrete.UndoAddCommentCommand;
+import main.processing.commands.concrete.ChangeStatusCommand;
+import main.processing.commands.concrete.UndoChangeStatusCommand;
+import main.processing.commands.concrete.ViewTicketHistoryCommand;
+import main.processing.commands.concrete.SearchCommand;
+import main.processing.commands.concrete.ViewNotificationsCommand;
+import main.processing.commands.concrete.GenerateCustomerImpactReportCommand;
+import main.processing.commands.concrete.GenerateTicketRiskReportCommand;
+import main.processing.commands.concrete.GenerateResolutionEfficiencyReportCommand;
+import main.processing.commands.concrete.AppStabilityReportCommand;
+import main.processing.commands.concrete.GeneratePerformanceReportCommand;
+import main.processing.commands.concrete.StartTestingPhaseCommand;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Handles the user and command inputs by creating the appropriate objects and adds them to the
+ * database.
+ */
 @Getter
 public class InputHandler {
     private final String usersPath;
@@ -25,14 +49,19 @@ public class InputHandler {
     private final Workflow workflow;
     private final OutputHandler outputHandler;
 
-    public InputHandler(String usersPath, String commandsPath, Workflow workflow,
-                        OutputHandler outputHandler) {
+    public InputHandler(final String usersPath, final String commandsPath, final Workflow workflow,
+                        final OutputHandler outputHandler) {
         this.usersPath = usersPath;
         this.commandsPath = commandsPath;
         this.workflow = workflow;
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Obtains the input data models from the InputLoader, creates the objects and adds them to
+     * the database.
+     * @throws IOException input-output exception thrown by the InputLoader.
+     */
     public void getInput() throws IOException {
         InputLoader inputLoader = new InputLoader(usersPath, commandsPath);
         ArrayList<UserInput> userInputs = inputLoader.getUsers();
@@ -55,7 +84,8 @@ public class InputHandler {
                     workflow.getUsers().add(manager);
                     workflow.getManagers().add(manager);
                 }
-            };
+                default -> { }
+            }
         }
 
         for (CommandInput commandInput : commandInputs) {

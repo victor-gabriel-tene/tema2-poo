@@ -13,11 +13,15 @@ import main.entities.users.User;
 import main.entities.users.types.Developer;
 import main.entities.users.types.Manager;
 import main.entities.users.types.Reporter;
-import main.enums.*;
 import main.processing.commands.Command;
 import main.processing.exceptions.BaseException;
 import main.processing.exceptions.DeniedPermissionsException;
 import main.processing.exceptions.InexistentUserException;
+import main.enums.Phase;
+import main.enums.Role;
+import main.enums.MilestoneStatus;
+import main.enums.Priority;
+import main.enums.TicketStatus;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -26,18 +30,26 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
+/**
+ * Defines the application database and its utility methods.
+ * Used to implement the SINGLETON design pattern.
+ */
 @Setter
 @Getter
-public class Workflow {
-    private static Workflow INSTANCE = null;
+public final class Workflow {
+    private static Workflow instance = null;
 
-    private Workflow() {}
+    private Workflow() { }
 
+    /**
+     * Obtains the instance of the database.
+     * @return the instance of the database.
+     */
     public static Workflow getInstance() {
-        if (INSTANCE == null) {
-            INSTANCE = new Workflow();
+        if (instance == null) {
+            instance = new Workflow();
         }
-        return INSTANCE;
+        return instance;
     }
 
     public static final int TESTING_PHASE_DURATION = 12;
@@ -61,6 +73,9 @@ public class Workflow {
 
     private final ArrayList<Milestone> milestones = new ArrayList<>();
 
+    /**
+     * Resets the database.
+     */
     public void reset() {
         stopped = false;
         phase = null;
@@ -77,7 +92,15 @@ public class Workflow {
         milestones.clear();
     }
 
-    public void checkPermissions(Command command, User user) throws DeniedPermissionsException {
+    /**
+     * Checks whether the user has the appropriate permissions to execute the command.
+     * @param command the command to be executed.
+     * @param user the user that executes the command.
+     * @throws DeniedPermissionsException exception thrown when the user doesn't have the permission
+     *                                    to execute the command.
+     */
+    public void checkPermissions(final Command command, final User user)
+            throws DeniedPermissionsException {
         List<Role> allowedRoles = command.getAllowedRoles();
         Role userRole = user.getRole();
 
@@ -86,7 +109,8 @@ public class Workflow {
                     .map(Role::name)
                     .collect(Collectors.joining(", "));
 
-            String message = "The user does not have permission to execute this command: required role "
+            String message =
+                    "The user does not have permission to execute this command: required role "
                     + allowedRolesString
                     + "; user role "
                     + userRole
@@ -95,26 +119,47 @@ public class Workflow {
         }
     }
 
-    public User findUser(String username) throws InexistentUserException {
+    /**
+     * Finds the user in the database by his username.
+     * @param username the username of the user.
+     * @return the user.
+     * @throws InexistentUserException exception thrown when the user was not found.
+     */
+    public User findUser(final String username) throws InexistentUserException {
         return users.stream()
                 .filter(user -> user.getUsername().equals(username))
                 .findFirst()
-                .orElseThrow((Supplier<BaseException>) () -> new InexistentUserException(username));
+                .orElseThrow((Supplier<BaseException>) () ->
+                        new InexistentUserException("The user " + username + " does not exist."));
     }
 
-    public void startTestingPhase(LocalDate timestamp) {
+    /**
+     * Starts the testing phase.
+     * @param timestamp the starting timestamp of the testing phase.
+     */
+    public void startTestingPhase(final LocalDate timestamp) {
         this.setPhase(Phase.TESTING);
         this.setPhaseDate(timestamp.plusDays(TESTING_PHASE_DURATION));
     }
 
-    public void updatePhase(LocalDate timestamp) {
+    /**
+     * Updates the current phase.
+     * @param timestamp the update timestamp of the current phase.
+     */
+    public void updatePhase(final LocalDate timestamp) {
         if (this.phase == Phase.TESTING && timestamp.isAfter(phaseDate)) {
             this.phase = Phase.DEVELOPMENT;
             this.phaseDate = null;
         }
     }
 
-    public void updateMilestones(LocalDate lastTimestamp, LocalDate currentTimestamp) {
+    /**
+     * Updates the milestones before executing the current command for each timestamp.
+     * @param lastTimestamp the last updated timestamp.
+     * @param currentTimestamp the current timestamp.
+     */
+    public void updateMilestones(final LocalDate lastTimestamp,
+                                 final LocalDate currentTimestamp) {
         for (LocalDate timestamp = lastTimestamp.plusDays(1);
              timestamp.isBefore(currentTimestamp) || timestamp.isEqual(currentTimestamp);
              timestamp = timestamp.plusDays(1))
@@ -138,7 +183,11 @@ public class Workflow {
 
     }
 
-    public void updateMilestones(LocalDate currentTimestamp) {
+    /**
+     * Updates the milestones after executing the current command only for the current timestamp.
+     * @param currentTimestamp the current timestamp.
+     */
+    public void updateMilestones(final LocalDate currentTimestamp) {
         for (Milestone milestone : milestones.reversed()) {
             if (milestone.getStatus() == MilestoneStatus.COMPLETED || milestone.getIsBlocked()) {
                 continue;
@@ -161,7 +210,9 @@ public class Workflow {
                         if (currentTimestamp.isAfter(currentMilestone.getDueDate())) {
                             for (Integer ticketId : currentMilestone.getTickets()) {
                                 Ticket currentTicket = this.getTickets().get(ticketId);
-                                if (currentTicket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
+                                if (currentTicket.getStatus().equals(TicketStatus.CLOSED)) {
+                                    continue;
+                                }
 
                                 currentTicket.setBusinessPriority(Priority.CRITICAL);
                             }
@@ -188,7 +239,13 @@ public class Workflow {
         }
     }
 
-    private void updateMilestoneDates(Milestone milestone, LocalDate timestamp) {
+    /**
+     * Updates the milestone dates.
+     * @param milestone the milestone to be updated.
+     * @param timestamp the timestamp when the update takes place.
+     */
+    private void updateMilestoneDates(final Milestone milestone,
+                                      final LocalDate timestamp) {
         if (milestone.getDueDate().isBefore(timestamp)) {
             milestone.setDaysUntilDue(0);
             milestone.setOverdueBy(
@@ -202,7 +259,13 @@ public class Workflow {
         }
     }
 
-    private void updateMilestoneTickets1(Milestone milestone, LocalDate timestamp) {
+    /**
+     * Updates the tickets inside the milestone every 3 days starting from the creation date.
+     * @param milestone the milestone to be updated.
+     * @param timestamp the timestamp when the update takes place.
+     */
+    private void updateMilestoneTickets1(final Milestone milestone,
+                                         final LocalDate timestamp) {
         if (ChronoUnit.DAYS.between(milestone.getCreatedAt(), timestamp) % 3 == 0) {
             for (Integer ticketId : milestone.getTickets()) {
                 Ticket ticket = this.tickets.get(ticketId);
@@ -221,7 +284,13 @@ public class Workflow {
         }
     }
 
-    private void updateMilestoneTickets2(Milestone milestone, LocalDate timestamp) {
+    /**
+     * Updates the tickets inside the milestone the day before the due date.
+     * @param milestone the milestone to be updated.
+     * @param timestamp the timestamp when the update takes place.
+     */
+    private void updateMilestoneTickets2(final Milestone milestone,
+                                         final LocalDate timestamp) {
         if (ChronoUnit.DAYS.between(timestamp, milestone.getDueDate()) == 1) {
             for (Integer ticketId : milestone.getTickets()) {
                 Ticket ticket = this.tickets.get(ticketId);
@@ -239,7 +308,13 @@ public class Workflow {
         }
     }
 
-    private void checkTickets(Milestone milestone, LocalDate timestamp) {
+    /**
+     * Checks and updates the tickets inside a milestone.
+     * @param milestone the milestone to be updated.
+     * @param timestamp the timestamp when the update takes place.
+     */
+    private void checkTickets(final Milestone milestone,
+                              final LocalDate timestamp) {
         for (Integer ticketId : milestone.getTickets()) {
             Ticket ticket = this.tickets.get(ticketId);
             if (ticket.getStatus().equals(TicketStatus.CLOSED)) { continue; }
@@ -252,7 +327,8 @@ public class Workflow {
                 continue;
             }
 
-            if (!Developer.priorityAccess.get(developer.getSeniority()).contains(ticket.getBusinessPriority())) {
+            if (!Developer.PRIORITY_ACCESS.get(developer.getSeniority())
+                    .contains(ticket.getBusinessPriority())) {
                 TicketStatus oldStatus = ticket.getStatus();
                 ticket.setStatus(TicketStatus.OPEN);
                 ticket.setAssignedAt(null);

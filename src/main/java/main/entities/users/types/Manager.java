@@ -7,13 +7,16 @@ import main.enums.Role;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Defines the manager.
+ */
 @Getter
 public class Manager extends User {
-    private LocalDate hireDate;
-    private List<String> subordinates;
+    private final LocalDate hireDate;
+    private final List<String> subordinates;
 
-    public Manager(String username, String email, Role role, LocalDate hireDate,
-                   List<String> subordinates) {
+    public Manager(final String username, final String email, final Role role,
+                   final LocalDate hireDate, final List<String> subordinates) {
         super(username, email, role);
 
         this.hireDate = hireDate;

@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class TestingPhaseException extends BaseException {
-    public TestingPhaseException(String message) {
+    public TestingPhaseException(final String message) {
         super(message);
     }
 }

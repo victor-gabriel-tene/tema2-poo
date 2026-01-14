@@ -7,12 +7,18 @@ import main.processing.commands.Command;
 
 import java.util.List;
 
+/**
+ * Designs the lostInvestors command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class LostInvestorsCommand extends Command {
-    public LostInvestorsCommand(CommandInput commandInput, Workflow workflow) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public LostInvestorsCommand(final CommandInput commandInput, final Workflow workflow) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
     }
 
+    /**
+     * Executes the lostInvestors command.
+     */
     @Override
     public void execute() {
         super.getWorkflow().setStopped(true);

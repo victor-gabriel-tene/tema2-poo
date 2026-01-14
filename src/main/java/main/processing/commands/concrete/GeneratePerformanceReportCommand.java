@@ -1,9 +1,7 @@
 package main.processing.commands.concrete;
 
-import com.fasterxml.jackson.databind.ser.Serializers;
 import fileio.CommandInput;
 import main.entities.Workflow;
-import main.entities.users.User;
 import main.entities.users.types.Developer;
 import main.entities.users.types.Manager;
 import main.enums.Role;
@@ -17,16 +15,24 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Designs the generatePerformanceReport command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class GeneratePerformanceReportCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public GeneratePerformanceReportCommand(CommandInput commandInput, Workflow workflow,
-                                            OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public GeneratePerformanceReportCommand(final CommandInput commandInput,
+                                            final Workflow workflow,
+                                            final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the generatePerformanceReport command.
+     * @throws BaseException exception thrown by the current command.
+     */
     @Override
     public void execute() throws BaseException {
         CommandInput commandInput = getCommandInput();
@@ -35,7 +41,9 @@ public class GeneratePerformanceReportCommand extends Command {
         Manager manager = workflow.getManagers().stream()
                 .filter(m -> m.getUsername().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-        if (manager == null) { return; }
+        if (manager == null) {
+            return;
+        }
 
         PerformanceVisitor visitor = new PerformanceVisitor();
         List<Developer> developers = manager.getSubordinates().stream()

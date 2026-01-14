@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class AnonymousReportException extends BaseException {
-    public AnonymousReportException(String message) {
+    public AnonymousReportException(final String message) {
         super(message);
     }
 }

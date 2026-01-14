@@ -4,107 +4,196 @@ import lombok.Getter;
 import main.entities.comments.Comment;
 import main.entities.tickets.Action;
 import main.entities.tickets.builder.TicketBuilder;
-import main.enums.*;
 import main.entities.tickets.types.Bug;
+import main.enums.TicketType;
+import main.enums.TicketStatus;
+import main.enums.Priority;
+import main.enums.Severity;
+import main.enums.Expertise;
+import main.enums.Frequency;
 
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Defines the bug builder.
+ * Used to implement the BUILDER design pattern.
+ */
 @Getter
 public class BugBuilder implements TicketBuilder {
     private final Bug bug = new Bug();
 
+    /**
+     * Sets the ticket id.
+     * @param id the ticket id.
+     */
     @Override
-    public void setId(Integer id) {
+    public void setId(final Integer id) {
         bug.setId(id);
     }
 
+    /**
+     * Sets the ticket type.
+     * @param type the ticket type.
+     */
     @Override
-    public void setType(TicketType type) {
+    public void setType(final TicketType type) {
         bug.setType(type);
     }
 
+    /**
+     * Set the ticket title.
+     * @param title the ticket title.
+     */
     @Override
-    public void setTitle(String title) {
+    public void setTitle(final String title) {
         bug.setTitle(title);
     }
 
+    /**
+     * Sets the ticket business priority.
+     * @param businessPriority the ticket business priority.
+     */
     @Override
-    public void setBusinessPriority(Priority businessPriority) {
+    public void setBusinessPriority(final Priority businessPriority) {
         bug.setBusinessPriority(businessPriority);
     }
 
+    /**
+     * Sets the ticket status.
+     * @param status the ticket status.
+     */
     @Override
-    public void setStatus(TicketStatus status) {
+    public void setStatus(final TicketStatus status) {
         bug.setStatus(status);
     }
 
+    /**
+     * Sets the ticket creation date.
+     * @param createdAt the ticket creation date.
+     */
     @Override
-    public void setCreatedAt(LocalDate createdAt) {
+    public void setCreatedAt(final LocalDate createdAt) {
         bug.setCreatedAt(createdAt);
     }
 
+    /**
+     * Sets the ticket assignation date.
+     * @param assignedAt the assignation date.s
+     */
     @Override
-    public void setAssignedAt(LocalDate assignedAt) {
+    public void setAssignedAt(final LocalDate assignedAt) {
         bug.setAssignedAt(assignedAt);
     }
 
+    /**
+     * Sets the ticket resolution date.
+     * @param solvedAt the ticket resolution date.
+     */
     @Override
-    public void setSolvedAt(LocalDate solvedAt) {
+    public void setSolvedAt(final LocalDate solvedAt) {
         bug.setSolvedAt(solvedAt);
     }
 
+    /**
+     * Sets the ticket developer.
+     * @param assignedTo the ticket developer.
+     */
     @Override
-    public void setAssignedTo(String assignedTo) {
+    public void setAssignedTo(final String assignedTo) {
         bug.setAssignedTo(assignedTo);
     }
 
+    /**
+     * Sets the ticket reporter.
+     * @param reportedBy the ticket reporter.
+     */
     @Override
-    public void setReportedBy(String reportedBy) {
+    public void setReportedBy(final String reportedBy) {
         bug.setReportedBy(reportedBy);
     }
 
+    /**
+     * Set the ticket comments.
+     * @param comments the ticket comments.
+     */
     @Override
-    public void setComments(List<Comment> comments) {
+    public void setComments(final List<Comment> comments) {
         bug.setComments(comments);
     }
 
+    /**
+     * Sets the ticket expertise area.
+     * @param expertiseArea the ticket expertise area.
+     */
     @Override
-    public void setExpertiseArea(Expertise expertiseArea) {
+    public void setExpertiseArea(final Expertise expertiseArea) {
         bug.setExpertiseArea(expertiseArea);
     }
 
+    /**
+     * Sets the ticket description.
+     * @param description the ticket description.
+     */
     @Override
-    public void setDescription(String description) {
+    public void setDescription(final String description) {
         bug.setDescription(description);
     }
 
+    /**
+     * Sets the ticket history.
+     * @param actions the ticket history.
+     */
     @Override
-    public void setActions(List<Action> actions) {
+    public void setActions(final List<Action> actions) {
         bug.setActions(actions);
     }
 
-    public void setExpectedBehavior(String expectedBehavior) {
+    /**
+     * Sets the bug expected behavior.
+     * @param expectedBehavior the bug expected behavior.
+     */
+    public void setExpectedBehavior(final String expectedBehavior) {
         bug.setExpectedBehavior(expectedBehavior);
     }
 
-    public void setActualBehavior(String actualBehavior) {
+    /**
+     * Sets the bug actual behavior.
+     * @param actualBehavior the bug actual behavior.
+     */
+    public void setActualBehavior(final String actualBehavior) {
         bug.setActualBehavior(actualBehavior);
     }
 
-    public void setFrequency(Frequency frequency) {
+    /**
+     * Sets the bug frequency.
+     * @param frequency the bug frequency.
+     */
+    public void setFrequency(final Frequency frequency) {
         bug.setFrequency(frequency);
     }
 
-    public void setSeverity(Severity severity) {
+    /**
+     * Sets the bug severity.
+     * @param severity the bug severity.
+     */
+    public void setSeverity(final Severity severity) {
         bug.setSeverity(severity);
     }
 
-    public void setEnvironment(String environment) {
+    /**
+     * Sets the bug environment.
+     * @param environment the bug environment.
+     */
+    public void setEnvironment(final String environment) {
         bug.setEnvironment(environment);
     }
 
-    public void setErrorCode(Integer errorCode) {
+    /**
+     * Sets the bug error code.
+     * @param errorCode the bug error code.
+     */
+    public void setErrorCode(final Integer errorCode) {
         bug.setErrorCode(errorCode);
     }
 }

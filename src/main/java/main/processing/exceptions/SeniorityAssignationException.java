@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class SeniorityAssignationException extends BaseException {
-    public SeniorityAssignationException(String message) {
+    public SeniorityAssignationException(final String message) {
         super(message);
     }
 }

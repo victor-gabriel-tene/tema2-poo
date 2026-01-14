@@ -11,6 +11,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Deserializes the JSON file into arrays of the UserInput and CommandInput data models.
+ */
 @Getter
 public final class InputLoader {
     private final ArrayList<UserInput> users;
@@ -21,12 +24,12 @@ public final class InputLoader {
         mapper.registerModule(new JavaTimeModule());
         mapper.enable(DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL);
 
-        List<UserInput> users = mapper.readValue(new File(usersPath),
-                new TypeReference<List<UserInput>>() {});
-        List<CommandInput> commands = mapper.readValue(new File(commandsPath),
-                new TypeReference<List<CommandInput>>() {});
+        List<UserInput> userInputs = mapper.readValue(new File(usersPath),
+                new TypeReference<List<UserInput>>() { });
+        List<CommandInput> commandInputs = mapper.readValue(new File(commandsPath),
+                new TypeReference<List<CommandInput>>() { });
 
-        this.users = new ArrayList<>(users);
-        this.commands = new ArrayList<>(commands);
+        this.users = new ArrayList<>(userInputs);
+        this.commands = new ArrayList<>(commandInputs);
     }
 }

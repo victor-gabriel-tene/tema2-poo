@@ -1,6 +1,5 @@
 package main.processing.reports.visitors.developervisitors;
 
-import main.entities.Workflow;
 import main.entities.tickets.Ticket;
 import main.entities.users.types.Developer;
 import main.enums.Priority;
@@ -12,9 +11,20 @@ import java.util.List;
 
 import static java.lang.Math.max;
 
+/**
+ * Implements the PerformanceVisitor that is able to determine the performance of a developer
+ * taking its seniority into consideration.
+ * Used to implement the VISITOR design pattern.
+ */
 public class PerformanceVisitor implements DeveloperVisitor {
+    /**
+     * Visits a junior developer.
+     * @param junior the junior developer.
+     * @param closedTickets the by the developer closed tickets list.
+     * @return the performance of the developer.
+     */
     @Override
-    public double visitJunior(Developer junior, List<Ticket> closedTickets) {
+    public double visitJunior(final Developer junior, final List<Ticket> closedTickets) {
         int closedTicketsSize = closedTickets.size();
         if (closedTicketsSize == 0) {
             return 0;
@@ -33,7 +43,8 @@ public class PerformanceVisitor implements DeveloperVisitor {
         double averageResolvedTicketType = Utils.averageResolvedTicketType(bugTickets,
                 featureTickets, uiTickets);
         double standardDeviation = Utils.standardDeviation(bugTickets, featureTickets, uiTickets);
-        double ticketDiversityFactor = standardDeviation / averageResolvedTicketType;
+        double ticketDiversityFactor = Utils.ticketDiversityFactor(bugTickets, featureTickets,
+                uiTickets);
         final int seniorityBonus = 5;
 
         double performance = max(0, 0.5 * closedTicketsSize - ticketDiversityFactor)
@@ -42,16 +53,22 @@ public class PerformanceVisitor implements DeveloperVisitor {
         return Utils.round(performance);
     }
 
+    /**
+     * Visits a mid developer.
+     * @param mid the mid developer.
+     * @param closedTickets the by the developer closed tickets list.
+     * @return the performance of the developer.
+     */
     @Override
-    public double visitMid(Developer mid, List<Ticket> closedTickets) {
+    public double visitMid(final Developer mid, final List<Ticket> closedTickets) {
         int closedTicketsSize = closedTickets.size();
         if (closedTicketsSize == 0) {
             return 0;
         }
 
         int highPriorityTickets = (int) closedTickets.stream()
-                .filter(ticket -> ticket.getBusinessPriority().equals(Priority.HIGH) ||
-                        ticket.getBusinessPriority().equals(Priority.CRITICAL))
+                .filter(ticket -> ticket.getBusinessPriority().equals(Priority.HIGH)
+                        || ticket.getBusinessPriority().equals(Priority.CRITICAL))
                 .count();
 
         double averageResolutionTime = 0.0;
@@ -69,16 +86,22 @@ public class PerformanceVisitor implements DeveloperVisitor {
         return Utils.round(performance);
     }
 
+    /**
+     * Visits a senior developer.
+     * @param senior the senior developer.
+     * @param closedTickets the by the developer closed tickets list.
+     * @return the performance of the developer.
+     */
     @Override
-    public double visitSenior(Developer senior, List<Ticket> closedTickets) {
+    public double visitSenior(final Developer senior, final List<Ticket> closedTickets) {
         int closedTicketsSize = closedTickets.size();
         if (closedTicketsSize == 0) {
             return 0;
         }
 
         int highPriorityTickets = (int) closedTickets.stream()
-                .filter(ticket -> ticket.getBusinessPriority().equals(Priority.HIGH) ||
-                        ticket.getBusinessPriority().equals(Priority.CRITICAL))
+                .filter(ticket -> ticket.getBusinessPriority().equals(Priority.HIGH)
+                        || ticket.getBusinessPriority().equals(Priority.CRITICAL))
                 .count();
 
         double averageResolutionTime = 0.0;

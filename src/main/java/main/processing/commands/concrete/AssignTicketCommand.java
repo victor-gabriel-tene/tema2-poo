@@ -12,7 +12,13 @@ import main.enums.Role;
 import main.enums.Seniority;
 import main.enums.TicketStatus;
 import main.processing.commands.Command;
-import main.processing.exceptions.*;
+import main.processing.exceptions.BaseException;
+import main.processing.exceptions.ExpertiseAssignationException;
+import main.processing.exceptions.SeniorityAssignationException;
+import main.processing.exceptions.OpenTicketAssignationException;
+import main.processing.exceptions.MilestoneAssignationException;
+import main.processing.exceptions.BlockedMilestoneAssignationException;
+
 
 import java.util.Comparator;
 import java.util.List;
@@ -20,12 +26,19 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Designs the assignTicket command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class AssignTicketCommand extends Command {
-    public AssignTicketCommand(CommandInput commandInput, Workflow workflow) {
-        List<Role> roles = List.of(Role.DEVELOPER);
-        super(commandInput, workflow, roles);
+    public AssignTicketCommand(final CommandInput commandInput, final Workflow workflow) {
+        super(commandInput, workflow, List.of(Role.DEVELOPER));
     }
 
+    /**
+     * Executes the assignTicket command.
+     * @throws BaseException exception thrown by the current command.
+     */
     @Override
     public void execute() throws BaseException {
         CommandInput commandInput = getCommandInput();
@@ -34,22 +47,28 @@ public class AssignTicketCommand extends Command {
         Developer developer = workflow.getDevelopers().stream()
                 .filter(dev -> dev.getUsername().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-        if (developer == null) { return; }
+        if (developer == null) {
+            return;
+        }
 
         Ticket ticket = workflow.getTickets().stream()
                 .filter(t -> t.getId().equals(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-        if (ticket == null) { return; }
+        if (ticket == null) {
+            return;
+        }
 
-        if (!Developer.expertiseAccess.get(developer.getExpertiseArea()).contains(ticket.getExpertiseArea())) {
+        if (!Developer.EXPERTISE_ACCESS.get(developer.getExpertiseArea())
+                .contains(ticket.getExpertiseArea())) {
             StringBuilder errorMessage = new StringBuilder();
 
             errorMessage.append("Developer ").append(developer.getUsername())
                     .append(" cannot assign ticket ").append(ticket.getId())
                     .append(" due to expertise area. ");
 
-            List<Expertise> requiredAreas = Developer.expertiseAccess.entrySet().stream()
-                    .filter(entry -> entry.getValue().contains(ticket.getExpertiseArea()))
+            List<Expertise> requiredAreas = Developer.EXPERTISE_ACCESS.entrySet().stream()
+                    .filter(entry -> entry.getValue()
+                            .contains(ticket.getExpertiseArea()))
                     .map(Map.Entry::getKey)
                     .sorted(Comparator.comparing(Expertise::name))
                     .toList();
@@ -64,8 +83,10 @@ public class AssignTicketCommand extends Command {
             throw new ExpertiseAssignationException(errorMessage.toString());
         }
 
-        if (!Developer.priorityAccess.get(developer.getSeniority()).contains(ticket.getBusinessPriority())
-                || !Developer.ticketTypeAccess.get(developer.getSeniority()).contains(ticket.getType())
+        if (!Developer.PRIORITY_ACCESS.get(developer.getSeniority())
+                .contains(ticket.getBusinessPriority())
+            || !Developer.TICKET_TYPE_ACCESS.get(developer.getSeniority())
+                .contains(ticket.getType())
         ) {
             StringBuilder errorMessage = new StringBuilder();
 
@@ -73,12 +94,12 @@ public class AssignTicketCommand extends Command {
                     .append(" cannot assign ticket ").append(ticket.getId())
                     .append(" due to seniority level. ");
 
-            Set<Seniority> requiredLevels1 = Developer.priorityAccess.entrySet().stream()
+            Set<Seniority> requiredLevels1 = Developer.PRIORITY_ACCESS.entrySet().stream()
                     .filter(entry -> entry.getValue().contains(ticket.getBusinessPriority()))
                     .map(Map.Entry::getKey)
                     .collect(Collectors.toSet());
 
-            Set<Seniority> requiredLevels2 = Developer.ticketTypeAccess.entrySet().stream()
+            Set<Seniority> requiredLevels2 = Developer.TICKET_TYPE_ACCESS.entrySet().stream()
                     .filter(entry -> entry.getValue().contains(ticket.getType()))
                     .map(Map.Entry::getKey)
                     .collect(Collectors.toSet());
@@ -105,7 +126,9 @@ public class AssignTicketCommand extends Command {
         Milestone milestone = workflow.getMilestones().stream()
                 .filter(m -> m.getTickets().contains(commandInput.getTicketID()))
                 .findFirst().orElse(null);
-        if (milestone == null) { return; }
+        if (milestone == null) {
+            return;
+        }
 
         if (!milestone.getAssignedDevs().contains(developer.getUsername())) {
             throw new MilestoneAssignationException("Developer "
@@ -128,8 +151,8 @@ public class AssignTicketCommand extends Command {
         ticket.setStatus(TicketStatus.IN_PROGRESS);
         ticket.setAssignedAt(commandInput.getTimestamp());
         ticket.setAssignedTo(commandInput.getUsername());
-        if (ticket.getActions().isEmpty() ||
-                !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+        if (ticket.getActions().isEmpty()
+                || !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
             ticket.getActions().add(
                     Action.builder()
                             .action("ASSIGNED")
@@ -151,7 +174,9 @@ public class AssignTicketCommand extends Command {
         Repartition currentRepartition = milestone.getRepartition().stream()
                 .filter(rep -> rep.getDeveloper().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-        if (currentRepartition == null) { return; }
+        if (currentRepartition == null) {
+            return;
+        }
 
         currentRepartition.getAssignedTickets().add(commandInput.getTicketID());
         currentRepartition.getAssignedTickets().sort(Integer::compareTo);

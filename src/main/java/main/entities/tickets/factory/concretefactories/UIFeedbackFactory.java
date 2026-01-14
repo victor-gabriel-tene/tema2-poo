@@ -7,11 +7,19 @@ import main.entities.tickets.builder.concretebuilders.UIFeedbackBuilder;
 import main.entities.tickets.factory.TicketFactory;
 import main.entities.tickets.types.UIFeedback;
 
+/**
+ * Defines the UI feedback factory.
+ * Used to implement the FACTORY design pattern.
+ */
 public class UIFeedbackFactory extends TicketFactory<UIFeedback> {
-    public UIFeedbackFactory(CommandInput commandInput, Workflow workflow) {
+    public UIFeedbackFactory(final CommandInput commandInput, final Workflow workflow) {
         super(commandInput, workflow);
     }
 
+    /**
+     * Creates a UI feedback.
+     * @return the created UI feedback.
+     */
     @Override
     public UIFeedback createTicket() {
         TicketDirector director = new TicketDirector(super.getCommandInput(), super.getWorkflow());

@@ -9,12 +9,19 @@ import main.processing.exceptions.TestingPhaseException;
 
 import java.util.List;
 
+/**
+ * Designs the startTestingPhase command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class StartTestingPhaseCommand extends Command {
-    public StartTestingPhaseCommand(CommandInput commandInput, Workflow workflow) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public StartTestingPhaseCommand(final CommandInput commandInput, final Workflow workflow) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
     }
 
+    /**
+     * Executes the startTestingPhase command.
+     * @throws TestingPhaseException exception thrown by the current command.
+     */
     @Override
     public void execute() throws TestingPhaseException {
         CommandInput commandInput = getCommandInput();

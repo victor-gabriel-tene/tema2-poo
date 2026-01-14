@@ -15,7 +15,7 @@ import java.util.List;
  * main.App represents the main application logic that processes input commands,
  * generates outputs, and writes them to a file
  */
-public class App {
+public final class App {
     private App() {
     }
 
@@ -31,26 +31,13 @@ public class App {
      * @param inputPath path to the input file containing commands
      * @param outputPath path to the file where results should be written
      */
-    public static void run(final String inputPath, final String outputPath) throws IOException, BaseException {
-        // feel free to change this if needed
-        // however keep 'outputs' variable name to be used for writing
+    public static void run(final String inputPath, final String outputPath)
+            throws IOException, BaseException {
         List<ObjectNode> outputs = new ArrayList<>();
 
-        /*
-            TODO 1 :
-            Load initial user data and commands. we strongly recommend using jackson library.
-            you can use the reading from hw1 as a reference.
-            however you can use some of the more advanced features of
-            jackson library, available here: https://www.baeldung.com/jackson-annotations
-        */
         CommandRunner commandRunner = new CommandRunner(INPUT_USERS_FIELD, inputPath, outputs);
-
-        // TODO 2: process commands.
         commandRunner.run();
 
-        // TODO 3: create objectnodes for output, add them to outputs list.
-
-        // DO NOT CHANGE THIS SECTION IN ANY WAY
         try {
             File outputFile = new File(outputPath);
             outputFile.getParentFile().mkdirs();

@@ -13,12 +13,20 @@ import main.processing.exceptions.MilestoneCreationException;
 
 import java.util.List;
 
+/**
+ * Designs the createMilestone command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class CreateMilestoneCommand extends Command {
-    public CreateMilestoneCommand(CommandInput commandInput, Workflow workflow) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public CreateMilestoneCommand(final CommandInput commandInput, final Workflow workflow) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
     }
 
+    /**
+     * Executes the createMilestone command.
+     * @throws MilestoneCreationException exception throw by the current command when creating the
+     *                                    milestone.
+     */
     @Override
     public void execute() throws MilestoneCreationException {
         CommandInput commandInput = getCommandInput();
@@ -45,8 +53,8 @@ public class CreateMilestoneCommand extends Command {
 
         for (Integer ticketId : newMilestone.getTickets()) {
             Ticket ticket = workflow.getTickets().get(ticketId);
-            if (ticket.getActions().isEmpty() ||
-                    !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
+            if (ticket.getActions().isEmpty()
+                    || !ticket.getActions().getLast().getAction().equals("DE-ASSIGNED")) {
                 ticket.getActions().add(
                         Action.builder()
                                 .action("ADDED_TO_MILESTONE")
@@ -59,9 +67,9 @@ public class CreateMilestoneCommand extends Command {
         }
 
         newMilestone.notifySubscribers(
-                "New milestone " + newMilestone.getName() +
-                        " has been created with due date " +
-                        newMilestone.getDueDate().toString() + "."
+                "New milestone " + newMilestone.getName()
+                        + " has been created with due date "
+                        + newMilestone.getDueDate().toString() + "."
         );
     }
 }

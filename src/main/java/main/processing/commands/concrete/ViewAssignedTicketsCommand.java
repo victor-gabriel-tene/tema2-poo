@@ -10,15 +10,22 @@ import main.processing.io.OutputHandler;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Designs the viewAssignedTickets command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class ViewAssignedTicketsCommand extends Command {
     private final OutputHandler outputHandler;
-    public ViewAssignedTicketsCommand(CommandInput commandInput, Workflow workflow,
-                                      OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.DEVELOPER);
-        super(commandInput, workflow, roles);
+    public ViewAssignedTicketsCommand(final CommandInput commandInput,
+                                      final Workflow workflow,
+                                      final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.DEVELOPER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the viewAssignedTickets command.
+     */
     @Override
     public void execute() {
         CommandInput commandInput = getCommandInput();

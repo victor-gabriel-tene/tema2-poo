@@ -11,24 +11,31 @@ import main.enums.TicketStatus;
 
 import java.util.ArrayList;
 
+/**
+ * Defines the ticket director that is able to make any ticket type.
+ * Used to implement the BUILDER design pattern.
+ */
 public class TicketDirector {
     private final CommandInput commandInput;
     private final Workflow workflow;
 
-    public TicketDirector(CommandInput commandInput, Workflow workflow) {
+    public TicketDirector(final CommandInput commandInput, final Workflow workflow) {
         this.commandInput = commandInput;
         this.workflow = workflow;
     }
 
-    private void makeTicket(TicketBuilder builder) {
+    /**
+     * Builds a ticket.
+     * @param builder the ticket builder.
+     */
+    private void makeTicket(final TicketBuilder builder) {
         ParamInput params = commandInput.getParams();
 
         builder.setId(workflow.getTickets().size());
         builder.setType(params.getType());
         builder.setTitle(params.getTitle());
-        builder.setBusinessPriority(params.getReportedBy().isEmpty() ?
-                Priority.LOW :
-                params.getBusinessPriority());
+        builder.setBusinessPriority(params.getReportedBy().isEmpty()
+                ? Priority.LOW : params.getBusinessPriority());
         builder.setStatus(TicketStatus.OPEN);
         builder.setCreatedAt(commandInput.getTimestamp());
         builder.setAssignedAt(null);
@@ -41,7 +48,11 @@ public class TicketDirector {
         builder.setActions(new ArrayList<>());
     }
 
-    public void makeBug(BugBuilder builder) {
+    /**
+     * Builds a bug.
+     * @param builder the bug builder.
+     */
+    public void makeBug(final BugBuilder builder) {
         ParamInput params = commandInput.getParams();
 
         makeTicket(builder);
@@ -53,7 +64,11 @@ public class TicketDirector {
         builder.setErrorCode(params.getErrorCode());
     }
 
-    public void makeFeatureRequest(FeatureRequestBuilder builder) {
+    /**
+     * Builds a feature request.
+     * @param builder the feature request builder.
+     */
+    public void makeFeatureRequest(final FeatureRequestBuilder builder) {
         ParamInput params = commandInput.getParams();
 
         makeTicket(builder);
@@ -61,7 +76,11 @@ public class TicketDirector {
         builder.setCustomerDemand(params.getCustomerDemand());
     }
 
-    public void makeUIFeedback(UIFeedbackBuilder builder) {
+    /**
+     * Builds an UI feedback.
+     * @param builder the UI feedback builder.
+     */
+    public void makeUIFeedback(final UIFeedbackBuilder builder) {
         ParamInput params = commandInput.getParams();
 
         makeTicket(builder);

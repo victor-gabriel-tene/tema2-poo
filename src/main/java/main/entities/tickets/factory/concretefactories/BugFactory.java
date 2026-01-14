@@ -7,11 +7,19 @@ import main.entities.tickets.builder.concretebuilders.BugBuilder;
 import main.entities.tickets.factory.TicketFactory;
 import main.entities.tickets.types.Bug;
 
+/**
+ * Defines the bug factory.
+ * Used to implement the FACTORY design pattern.
+ */
 public class BugFactory extends TicketFactory<Bug> {
-    public BugFactory(CommandInput commandInput, Workflow workflow) {
+    public BugFactory(final CommandInput commandInput, final Workflow workflow) {
         super(commandInput, workflow);
     }
 
+    /**
+     * Creates a bug.
+     * @return the created bug.
+     */
     @Override
     public Bug createTicket() {
         TicketDirector director = new TicketDirector(super.getCommandInput(), super.getWorkflow());

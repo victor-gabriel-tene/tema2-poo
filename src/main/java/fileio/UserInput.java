@@ -10,6 +10,9 @@ import main.enums.Seniority;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Represents the data model for user inputs.
+ */
 @Data
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)

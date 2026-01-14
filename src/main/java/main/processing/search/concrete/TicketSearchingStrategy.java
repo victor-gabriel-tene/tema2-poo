@@ -20,10 +20,21 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+/**
+ * Implements the ticket searching strategy used by the search command.
+ * Used to implement the STRATEGY design pattern.
+ */
 public class TicketSearchingStrategy implements SearchingStrategy {
+    /**
+     * Executes the ticket searching algorithm.
+     * @param commandInput the input of the search command.
+     * @param workflow the application database.
+     * @param outputHandler the output handler.
+     * @throws BaseException exception thrown when trying to find the author of the search command.
+     */
     @Override
-    public void execute(CommandInput commandInput, Workflow workflow,
-                        OutputHandler outputHandler) throws BaseException {
+    public void execute(final CommandInput commandInput, final Workflow workflow,
+                        final OutputHandler outputHandler) throws BaseException {
         User user = workflow.findUser(commandInput.getUsername());
 
         List<Ticket> ticketsToView = new ArrayList<>();
@@ -44,41 +55,52 @@ public class TicketSearchingStrategy implements SearchingStrategy {
                 }
             }
             case MANAGER -> ticketsToView.addAll(workflow.getTickets());
+            default -> { }
         }
 
         final FilterInput filterInput = commandInput.getFilters();
         final List<Predicate<Ticket>> filterPredicates = new ArrayList<>();
 
         if (filterInput.getBusinessPriority() != null) {
-            filterPredicates.add(ticket -> ticket.getBusinessPriority().equals(filterInput.getBusinessPriority()));
+            filterPredicates.add(ticket -> ticket.getBusinessPriority()
+                    .equals(filterInput.getBusinessPriority()));
         }
 
         if (filterInput.getType() != null) {
-            filterPredicates.add(ticket -> ticket.getType().equals(filterInput.getType()));
+            filterPredicates.add(ticket -> ticket.getType()
+                    .equals(filterInput.getType()));
         }
 
         if (filterInput.getCreatedAt() != null) {
-            filterPredicates.add(ticket -> ticket.getCreatedAt().equals(filterInput.getCreatedAt()));
+            filterPredicates.add(ticket -> ticket.getCreatedAt()
+                    .equals(filterInput.getCreatedAt()));
         }
 
         if (filterInput.getCreatedBefore() != null) {
-            filterPredicates.add(ticket -> ticket.getCreatedAt().isBefore(filterInput.getCreatedBefore()));
+            filterPredicates.add(ticket -> ticket.getCreatedAt()
+                    .isBefore(filterInput.getCreatedBefore()));
         }
 
         if (filterInput.getCreatedAfter() != null) {
-            filterPredicates.add(ticket -> ticket.getCreatedAt().isAfter(filterInput.getCreatedAfter()));
+            filterPredicates.add(ticket -> ticket.getCreatedAt()
+                    .isAfter(filterInput.getCreatedAfter()));
         }
 
         if (filterInput.getAvailableForAssignment() != null && user.getRole() == Role.DEVELOPER) {
             Developer developer = workflow.getDevelopers().stream()
                     .filter(dev -> dev.getUsername().equals(commandInput.getUsername()))
                     .findFirst().orElse(null);
-            if (developer == null) { return; }
+            if (developer == null) {
+                return;
+            }
 
             filterPredicates.add(ticket ->
-                    Developer.expertiseAccess.get(developer.getExpertiseArea()).contains(ticket.getExpertiseArea())
-                            && Developer.priorityAccess.get(developer.getSeniority()).contains(ticket.getBusinessPriority())
-                            && Developer.ticketTypeAccess.get(developer.getSeniority()).contains(ticket.getType())
+                    Developer.EXPERTISE_ACCESS.get(developer.getExpertiseArea())
+                            .contains(ticket.getExpertiseArea())
+                    && Developer.PRIORITY_ACCESS.get(developer.getSeniority())
+                            .contains(ticket.getBusinessPriority())
+                    && Developer.TICKET_TYPE_ACCESS.get(developer.getSeniority())
+                            .contains(ticket.getType())
             );
         }
 

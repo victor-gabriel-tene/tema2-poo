@@ -11,7 +11,7 @@ public enum Priority {
 
     private final int value;
 
-    Priority(int value) {
+    Priority(final int value) {
         this.value = value;
     }
 }

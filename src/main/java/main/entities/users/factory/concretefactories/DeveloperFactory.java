@@ -5,11 +5,19 @@ import main.entities.Workflow;
 import main.entities.users.factory.UserFactory;
 import main.entities.users.types.Developer;
 
+/**
+ * Defines the developer factory.
+ * Used to implement the FACTORY design pattern.
+ */
 public class DeveloperFactory extends UserFactory<Developer> {
-    public DeveloperFactory(UserInput userInput, Workflow workflow) {
+    public DeveloperFactory(final UserInput userInput, final Workflow workflow) {
         super(userInput, workflow);
     }
 
+    /**
+     * Creates a developer.
+     * @return the created developer.
+     */
     @Override
     public Developer createUser() {
         UserInput userInput = getUserInput();

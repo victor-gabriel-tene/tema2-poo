@@ -11,22 +11,30 @@ import main.processing.reports.visitors.ticketvisitors.concrete.CustomerImpactVi
 
 import java.util.List;
 
+/**
+ * Designs the generateCustomerImpactReport command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class GenerateCustomerImpactReportCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public GenerateCustomerImpactReportCommand(CommandInput commandInput, Workflow workflow,
-                                               OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public GenerateCustomerImpactReportCommand(final CommandInput commandInput,
+                                               final Workflow workflow,
+                                               final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the generateCustomerImpactReport command.
+     */
     @Override
     public void execute() {
         Workflow workflow = getWorkflow();
 
         CustomerImpactVisitor visitor = new CustomerImpactVisitor();
-        TicketsReport customerReport = new TicketsReport(workflow, visitor, ReportType.CUSTOMER_IMPACT);
+        TicketsReport customerReport = new TicketsReport(ReportType.CUSTOMER_IMPACT,
+                visitor, workflow);
 
         outputHandler.reportOutput(customerReport);
     }

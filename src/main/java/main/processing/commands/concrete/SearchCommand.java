@@ -13,15 +13,22 @@ import main.processing.search.concrete.TicketSearchingStrategy;
 
 import java.util.List;
 
+/**
+ * Designs the search command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class SearchCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public SearchCommand(CommandInput commandInput, Workflow workflow, OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.DEVELOPER, Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public SearchCommand(final CommandInput commandInput, final Workflow workflow,
+                         final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.DEVELOPER, Role.MANAGER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the search command.
+     */
     @Override
     public void execute() {
         CommandInput commandInput = getCommandInput();

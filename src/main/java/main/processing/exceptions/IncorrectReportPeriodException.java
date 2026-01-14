@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class IncorrectReportPeriodException extends BaseException {
-    public IncorrectReportPeriodException(String message) {
+    public IncorrectReportPeriodException(final String message) {
         super(message);
     }
 }

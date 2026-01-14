@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class ExpertiseAssignationException extends BaseException {
-    public ExpertiseAssignationException(String message) {
+    public ExpertiseAssignationException(final String message) {
         super(message);
     }
 }

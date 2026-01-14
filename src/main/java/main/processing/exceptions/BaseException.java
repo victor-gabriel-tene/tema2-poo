@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class BaseException extends RuntimeException {
-    public BaseException(String message) {
+    public BaseException(final String message) {
         super(message);
     }
 }

@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class ClosedTicketCommentException extends BaseException {
-    public ClosedTicketCommentException(String message) {
+    public ClosedTicketCommentException(final String message) {
         super(message);
     }
 }

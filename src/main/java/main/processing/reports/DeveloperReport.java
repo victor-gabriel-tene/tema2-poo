@@ -13,6 +13,9 @@ import java.time.Month;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+/**
+ * Defines a developers' performance report.
+ */
 @Getter
 public class DeveloperReport {
     private final String username;
@@ -21,25 +24,33 @@ public class DeveloperReport {
     private final double performanceScore;
     private final Seniority seniority;
 
-    public DeveloperReport(Developer developer, Month month, DeveloperVisitor visitor,
-                           Workflow workflow) {
+    /**
+     * Creates the Performance report.
+     * @param developer the developer whose Performance report is created.
+     * @param month the month of the report.
+     * @param visitor the visitor used for the creating the report.
+     * @param workflow the application database.
+     */
+    public DeveloperReport(final Developer developer, final Month month,
+                           final DeveloperVisitor visitor, final Workflow workflow) {
         this.username = developer.getUsername();
 
-        List<Ticket> closedTickets = workflow.getTickets().stream()
-                .filter(ticket -> ticket.getStatus().equals(TicketStatus.CLOSED) &&
-                        ticket.getAssignedTo().equals(developer.getUsername()) &&
-                        ticket.getSolvedAt().getMonth().equals(month))
+        List<Ticket> closedTicketsList = workflow.getTickets().stream()
+                .filter(ticket -> ticket.getStatus().equals(TicketStatus.CLOSED)
+                        && ticket.getAssignedTo().equals(developer.getUsername())
+                        && ticket.getSolvedAt().getMonth().equals(month))
                 .toList();
 
-        this.closedTickets = closedTickets.size();
+        this.closedTickets = closedTicketsList.size();
 
-        for (Ticket ticket : closedTickets) {
-            this.averageResolutionTime += ChronoUnit.DAYS.between(ticket.getAssignedAt(), ticket.getSolvedAt()) + 1;
+        for (Ticket ticket : closedTicketsList) {
+            this.averageResolutionTime +=
+                    ChronoUnit.DAYS.between(ticket.getAssignedAt(), ticket.getSolvedAt()) + 1;
         }
-        this.averageResolutionTime /= closedTickets.size();
+        this.averageResolutionTime /= closedTicketsList.size();
         this.averageResolutionTime = Utils.round(averageResolutionTime);
 
-        this.performanceScore = developer.accept(visitor, closedTickets);
+        this.performanceScore = developer.accept(visitor, closedTicketsList);
         developer.setPerformanceScore(this.performanceScore);
 
         this.seniority = developer.getSeniority();

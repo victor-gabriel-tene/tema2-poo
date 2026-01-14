@@ -14,14 +14,26 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+/**
+ * Implements the developer searching strategy used by the search command.
+ * Used to implement the STRATEGY design pattern.
+ */
 public class DeveloperSearchingStrategy implements SearchingStrategy {
+    /**
+     * Executes the developer searching algorithm.
+     * @param commandInput the input of the search command.
+     * @param workflow the application database.
+     * @param outputHandler the output handler.
+     */
     @Override
-    public void execute(CommandInput commandInput, Workflow workflow,
-                        OutputHandler outputHandler) {
+    public void execute(final CommandInput commandInput, final Workflow workflow,
+                        final OutputHandler outputHandler) {
         Manager manager = workflow.getManagers().stream()
                 .filter(m -> m.getUsername().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-        if (manager == null) { return; }
+        if (manager == null) {
+            return;
+        }
 
         List<Developer> developersToView = manager.getSubordinates().stream()
                 .map(name -> workflow.getDevelopers().stream()

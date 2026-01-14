@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class UnreportedTicketCommentException extends BaseException {
-    public UnreportedTicketCommentException(String message) {
+    public UnreportedTicketCommentException(final String message) {
         super(message);
     }
 }

@@ -3,8 +3,17 @@ package fileio;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import main.enums.*;
+import main.enums.TicketType;
+import main.enums.Priority;
+import main.enums.Expertise;
+import main.enums.Frequency;
+import main.enums.Severity;
+import main.enums.Impact;
+import main.enums.Demand;
 
+/**
+ * Represents the data model for parameter inputs of the reportTicket command.
+ */
 @Data
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)

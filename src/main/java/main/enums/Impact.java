@@ -11,7 +11,7 @@ public enum Impact {
 
     private final int value;
 
-    Impact(int value) {
+    Impact(final int value) {
         this.value = value;
     }
 }

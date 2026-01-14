@@ -9,16 +9,23 @@ import main.processing.io.OutputHandler;
 
 import java.util.List;
 
+/**
+ * Designs the viewNotifications command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class ViewNotificationsCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public ViewNotificationsCommand(CommandInput commandInput, Workflow workflow,
-                                    OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.DEVELOPER);
-        super(commandInput, workflow, roles);
+    public ViewNotificationsCommand(final CommandInput commandInput,
+                                    final Workflow workflow,
+                                    final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.DEVELOPER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the viewNotifications command.
+     */
     @Override
     public void execute() {
         CommandInput commandInput = getCommandInput();
@@ -27,7 +34,9 @@ public class ViewNotificationsCommand extends Command {
         Developer developer = workflow.getDevelopers().stream()
                 .filter(dev -> dev.getUsername().equals(commandInput.getUsername()))
                 .findFirst().orElse(null);
-        if (developer == null) { return; }
+        if (developer == null) {
+            return;
+        }
 
         outputHandler.viewNotificationsOutput(developer.getNotifications());
         developer.getNotifications().clear();

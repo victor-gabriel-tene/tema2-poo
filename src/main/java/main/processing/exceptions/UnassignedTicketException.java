@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class UnassignedTicketException extends BaseException {
-    public UnassignedTicketException(String message) {
+    public UnassignedTicketException(final String message) {
         super(message);
     }
 }

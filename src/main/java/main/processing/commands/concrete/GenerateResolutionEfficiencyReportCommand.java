@@ -11,23 +11,30 @@ import main.processing.reports.visitors.ticketvisitors.concrete.ResolutionEffici
 
 import java.util.List;
 
+/**
+ * Designs the generateResolutionEfficiencyReport command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class GenerateResolutionEfficiencyReportCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public GenerateResolutionEfficiencyReportCommand(CommandInput commandInput, Workflow workflow,
-                                                     OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public GenerateResolutionEfficiencyReportCommand(final CommandInput commandInput,
+                                                     final Workflow workflow,
+                                                     final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the generateResolutionEfficiencyReport command.
+     */
     @Override
     public void execute() {
         Workflow workflow = getWorkflow();
 
         ResolutionEfficiencyVisitor visitor = new ResolutionEfficiencyVisitor();
-        TicketsReport resolutionEfficiencyReport = new TicketsReport(workflow, visitor,
-                ReportType.RESOLUTION_EFFICIENCY);
+        TicketsReport resolutionEfficiencyReport =
+                new TicketsReport(ReportType.RESOLUTION_EFFICIENCY, visitor, workflow);
 
         outputHandler.reportOutput(resolutionEfficiencyReport);
     }

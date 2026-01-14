@@ -14,15 +14,22 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Designs the viewMilestones command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class ViewMilestonesCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public ViewMilestonesCommand(CommandInput commandInput, Workflow workflow, OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.MANAGER, Role.DEVELOPER);
-        super(commandInput, workflow, roles);
+    public ViewMilestonesCommand(final CommandInput commandInput, final Workflow workflow,
+                                 final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.MANAGER, Role.DEVELOPER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the viewMilestones command.
+     */
     @Override
     public void execute() {
         CommandInput commandInput = getCommandInput();
@@ -41,9 +48,12 @@ public class ViewMilestonesCommand extends Command {
                     .filter(milestone -> milestone.getAssignedDevs().contains(user.getUsername()))
                     .map(Milestone::new)
                     .collect(Collectors.toCollection(ArrayList::new));
+            default -> { }
         }
 
-        milestonesToView.sort(Comparator.comparing(Milestone::getDueDate).thenComparing(Milestone::getName));
+        milestonesToView.sort(Comparator
+                .comparing(Milestone::getDueDate)
+                .thenComparing(Milestone::getName));
         for (Milestone milestone : milestonesToView) {
             milestone.getTickets().sort(Integer::compareTo);
             milestone.getOpenTickets().sort(Integer::compareTo);

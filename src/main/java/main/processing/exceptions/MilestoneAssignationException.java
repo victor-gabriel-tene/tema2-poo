@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class MilestoneAssignationException extends BaseException {
-    public MilestoneAssignationException(String message) {
+    public MilestoneAssignationException(final String message) {
         super(message);
     }
 }

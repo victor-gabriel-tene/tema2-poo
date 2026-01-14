@@ -11,7 +11,7 @@ public enum Demand {
 
     private final int value;
 
-    Demand(int value) {
+    Demand(final int value) {
         this.value = value;
     }
 }

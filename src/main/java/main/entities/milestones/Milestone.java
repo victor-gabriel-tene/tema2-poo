@@ -9,6 +9,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Defines a milestone.
+ */
 @Getter
 @Setter
 public class Milestone extends NotificationsPublisher {
@@ -27,11 +30,14 @@ public class Milestone extends NotificationsPublisher {
     private List<Integer> closedTickets;
     private Double completionPercentage;
     private List<Repartition> repartition;
-    private Integer lastClosedTicketId;
 
-    public Milestone() {}
+    public Milestone() { }
 
-    public Milestone(Milestone copy) {
+    /**
+     * Copies another milestone to the current one.
+     * @param copy the copied milestone.
+     */
+    public Milestone(final Milestone copy) {
         this.name = copy.getName();
         this.blockingFor = new ArrayList<>(copy.getBlockingFor());
         this.dueDate = copy.getDueDate();
@@ -54,7 +60,5 @@ public class Milestone extends NotificationsPublisher {
                             new ArrayList<>(copyRepartition.getAssignedTickets()))
             );
         }
-
-        this.lastClosedTicketId = copy.getLastClosedTicketId();
     }
 }

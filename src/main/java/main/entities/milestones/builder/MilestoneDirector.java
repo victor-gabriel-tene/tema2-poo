@@ -16,18 +16,25 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Defines the milestone director that is able to make a milestone.
+ * Used to implement the BUILDER design pattern.
+ */
 public class MilestoneDirector {
     private final MilestoneBuilder builder;
     private final Workflow workflow;
     private final CommandInput commandInput;
 
-    public MilestoneDirector(MilestoneBuilder builder, Workflow workflow,
-                             CommandInput commandInput) {
+    public MilestoneDirector(final MilestoneBuilder builder, final Workflow workflow,
+                             final CommandInput commandInput) {
         this.builder = builder;
         this.workflow = workflow;
         this.commandInput = commandInput;
     }
 
+    /**
+     * Builds a milestone
+     */
     public void makeMilestone() {
         for (String milestoneName : commandInput.getBlockingFor()) {
             Milestone milestone = workflow.getMilestones().stream()
@@ -64,18 +71,20 @@ public class MilestoneDirector {
         }
 
         builder.setOpenTickets(commandInput.getTickets().stream()
-                .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.OPEN))
+                .filter(id -> workflow.getTickets().get(id).getStatus()
+                        .equals(TicketStatus.OPEN))
                 .collect(Collectors.toCollection(ArrayList::new))
         );
 
         builder.setClosedTickets(commandInput.getTickets().stream()
-                .filter(id -> workflow.getTickets().get(id).getStatus().equals(TicketStatus.CLOSED))
+                .filter(id -> workflow.getTickets().get(id).getStatus()
+                        .equals(TicketStatus.CLOSED))
                 .collect(Collectors.toCollection(ArrayList::new))
         );
 
         builder.setCompletionPercentage(Utils.round(
-                (double) builder.getMilestone().getClosedTickets().size() /
-                        builder.getMilestone().getTickets().size())
+                (double) builder.getMilestone().getClosedTickets().size()
+                        / builder.getMilestone().getTickets().size())
         );
 
         final List<Repartition> repartitions = new ArrayList<>();
@@ -98,12 +107,13 @@ public class MilestoneDirector {
             Developer developer = workflow.getDevelopers().stream()
                     .filter(dev -> dev.getUsername().equals(developerName))
                     .findFirst().orElse(null);
-            if (developer == null) { return; }
+            if (developer == null) {
+                return;
+            }
 
             subscribers.add(developer);
         }
 
-        builder.setLastClosedTicketId(null);
         builder.setSubscribers(subscribers);
     }
 }

@@ -14,23 +14,34 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-
+/**
+ * Reads the user and command input using the InputHandler, executes the given commands while also
+ * keeping the state of the application and its database up to date and prints different messages
+ * to the output using the OutputHandler.
+ */
 public class CommandRunner {
     private final String usersPath;
     private final String commandsPath;
     private final List<ObjectNode> outputs;
     private final Workflow workflow;
 
-    public CommandRunner(String usersPath, String commandsPath, List<ObjectNode> outputs) {
+    public CommandRunner(final String usersPath, final String commandsPath,
+                         final List<ObjectNode> outputs) {
         this.usersPath = usersPath;
         this.commandsPath = commandsPath;
         this.outputs = outputs;
         this.workflow = Workflow.getInstance();
     }
 
+    /**
+     * Runs the entire application.
+     * @throws IOException the exception thrown by the InputHandler while reading.
+     * @throws BaseException the exception thrown by the given commands.
+     */
     public void run() throws IOException, BaseException {
         OutputHandler outputHandler = new OutputHandler(outputs, workflow);
-        InputHandler inputHandler = new InputHandler(usersPath, commandsPath, workflow, outputHandler);
+        InputHandler inputHandler = new InputHandler(usersPath, commandsPath, workflow,
+                outputHandler);
         CommandInvoker invoker = new CommandInvoker();
 
         workflow.reset();

@@ -17,6 +17,9 @@ import main.processing.reports.visitors.ticketvisitors.TicketVisitor;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Defines a CustomerImpact, TicketRisk or ResolutionEfficiency report.
+ */
 @Getter
 @Setter
 public class TicketsReport {
@@ -44,80 +47,87 @@ public class TicketsReport {
     // app-stability report specific field
     private AppStability appStability;
 
-    public TicketsReport(Workflow workflow, TicketVisitor visitor, ReportType type) {
+    /**
+     * Creates the tickets' report.
+     * @param type the report type.
+     * @param visitor the visitor used to create the report.
+     * @param workflow the application database.
+     */
+    public TicketsReport(final ReportType type, final TicketVisitor visitor,
+                         final Workflow workflow) {
         this.type = type;
 
         List<Ticket> tickets = switch (this.type) {
             case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getTickets().stream()
                     .filter(ticket ->
-                            ticket.getStatus().equals(TicketStatus.OPEN) ||
-                            ticket.getStatus().equals(TicketStatus.IN_PROGRESS))
+                            ticket.getStatus().equals(TicketStatus.OPEN)
+                                    || ticket.getStatus().equals(TicketStatus.IN_PROGRESS))
                     .toList();
             case RESOLUTION_EFFICIENCY -> workflow.getTickets().stream()
                     .filter(ticket ->
-                            ticket.getStatus().equals(TicketStatus.RESOLVED) ||
-                            ticket.getStatus().equals(TicketStatus.CLOSED))
+                            ticket.getStatus().equals(TicketStatus.RESOLVED)
+                                    || ticket.getStatus().equals(TicketStatus.CLOSED))
                     .toList();
         };
 
-        List<Bug> bugs = switch (this.type) {
+        List<Bug> bugList = switch (this.type) {
             case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getBugs().stream()
                     .filter(bug ->
-                            bug.getStatus().equals(TicketStatus.OPEN) ||
-                            bug.getStatus().equals(TicketStatus.IN_PROGRESS))
+                            bug.getStatus().equals(TicketStatus.OPEN)
+                                    || bug.getStatus().equals(TicketStatus.IN_PROGRESS))
                     .toList();
             case RESOLUTION_EFFICIENCY -> workflow.getBugs().stream()
                     .filter(bug ->
-                            bug.getStatus().equals(TicketStatus.RESOLVED) ||
-                            bug.getStatus().equals(TicketStatus.CLOSED))
+                            bug.getStatus().equals(TicketStatus.RESOLVED)
+                                    || bug.getStatus().equals(TicketStatus.CLOSED))
                     .toList();
         };
 
-        List<FeatureRequest> featureRequests = switch (this.type) {
+        List<FeatureRequest> featureRequestList = switch (this.type) {
             case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getFeatureRequests().stream()
                     .filter(featureRequest ->
-                            featureRequest.getStatus().equals(TicketStatus.OPEN) ||
-                            featureRequest.getStatus().equals(TicketStatus.IN_PROGRESS))
+                            featureRequest.getStatus().equals(TicketStatus.OPEN)
+                                    || featureRequest.getStatus().equals(TicketStatus.IN_PROGRESS))
                     .toList();
             case RESOLUTION_EFFICIENCY -> workflow.getFeatureRequests().stream()
                     .filter(featureRequest ->
-                            featureRequest.getStatus().equals(TicketStatus.RESOLVED) ||
-                            featureRequest.getStatus().equals(TicketStatus.CLOSED))
+                            featureRequest.getStatus().equals(TicketStatus.RESOLVED)
+                                    || featureRequest.getStatus().equals(TicketStatus.CLOSED))
                     .toList();
         };
 
-        List<UIFeedback> uiFeedbacks = switch (this.type) {
+        List<UIFeedback> uiFeedbackList = switch (this.type) {
             case CUSTOMER_IMPACT, TICKET_RISK -> workflow.getUiFeedbacks().stream()
                     .filter(uiFeedback ->
-                            uiFeedback.getStatus().equals(TicketStatus.OPEN) ||
-                            uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
+                            uiFeedback.getStatus().equals(TicketStatus.OPEN)
+                                    || uiFeedback.getStatus().equals(TicketStatus.IN_PROGRESS))
                     .toList();
             case RESOLUTION_EFFICIENCY -> workflow.getUiFeedbacks().stream()
                     .filter(uiFeedback ->
-                            uiFeedback.getStatus().equals(TicketStatus.RESOLVED) ||
-                            uiFeedback.getStatus().equals(TicketStatus.CLOSED))
+                            uiFeedback.getStatus().equals(TicketStatus.RESOLVED)
+                                    || uiFeedback.getStatus().equals(TicketStatus.CLOSED))
                     .toList();
         };
 
         List<Double> bugScores = new ArrayList<>();
-        for (Bug bug : bugs) {
+        for (Bug bug : bugList) {
             bugScores.add(bug.accept(visitor));
         }
 
         List<Double> featureRequestScores = new ArrayList<>();
-        for (FeatureRequest featureRequest : featureRequests) {
+        for (FeatureRequest featureRequest : featureRequestList) {
             featureRequestScores.add(featureRequest.accept(visitor));
         }
 
         List<Double> uiFeedbackScores = new ArrayList<>();
-        for (UIFeedback uiFeedback : uiFeedbacks) {
+        for (UIFeedback uiFeedback : uiFeedbackList) {
             uiFeedbackScores.add(uiFeedback.accept(visitor));
         }
 
         this.totalTickets = tickets.size();
-        this.bugs = bugs.size();
-        this.featureRequests = featureRequests.size();
-        this.uiFeedbacks = uiFeedbacks.size();
+        this.bugs = bugList.size();
+        this.featureRequests = featureRequestList.size();
+        this.uiFeedbacks = uiFeedbackList.size();
 
         this.lowTickets = (int) tickets.stream()
                 .filter(t -> t.getBusinessPriority().equals(Priority.LOW))

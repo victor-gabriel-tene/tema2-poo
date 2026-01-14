@@ -9,18 +9,27 @@ import main.processing.exceptions.BaseException;
 
 import java.util.List;
 
+/**
+ * Defines a command template used by each concrete command.
+ * Used to implement the COMMAND design pattern.
+ */
 @Setter
 @Getter
 public abstract class Command {
-    private CommandInput commandInput;
-    private Workflow workflow;
-    private List<Role> allowedRoles;
+    private final CommandInput commandInput;
+    private final Workflow workflow;
+    private final List<Role> allowedRoles;
 
-    public Command(CommandInput commandInput, Workflow workflow, List<Role> allowedRoles) {
+    public Command(final CommandInput commandInput, final Workflow workflow,
+                   final List<Role> allowedRoles) {
         this.commandInput = commandInput;
         this.workflow = workflow;
         this.allowedRoles = allowedRoles;
     }
 
+    /**
+     * Executes the current command.
+     * @throws BaseException exception thrown by the current command.
+     */
     public abstract void execute() throws BaseException;
 }

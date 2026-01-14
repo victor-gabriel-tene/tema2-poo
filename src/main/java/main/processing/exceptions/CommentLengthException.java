@@ -1,7 +1,7 @@
 package main.processing.exceptions;
 
 public class CommentLengthException extends BaseException {
-    public CommentLengthException(String message) {
+    public CommentLengthException(final String message) {
         super(message);
     }
 }

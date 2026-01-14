@@ -13,16 +13,22 @@ import main.processing.reports.visitors.ticketvisitors.concrete.TicketRiskVisito
 
 import java.util.List;
 
+/**
+ * Designs the appStabilityReport command.
+ * Used to implement the COMMAND design pattern.
+ */
 public class AppStabilityReportCommand extends Command {
     private final OutputHandler outputHandler;
 
-    public AppStabilityReportCommand(CommandInput commandInput, Workflow workflow,
-                                     OutputHandler outputHandler) {
-        List<Role> roles = List.of(Role.MANAGER);
-        super(commandInput, workflow, roles);
+    public AppStabilityReportCommand(final CommandInput commandInput, final Workflow workflow,
+                                     final OutputHandler outputHandler) {
+        super(commandInput, workflow, List.of(Role.MANAGER));
         this.outputHandler = outputHandler;
     }
 
+    /**
+     * Executes the appStabilityReport command.
+     */
     @Override
     public void execute() {
         Workflow workflow = getWorkflow();
@@ -30,9 +36,10 @@ public class AppStabilityReportCommand extends Command {
         TicketRiskVisitor ticketRiskVisitor = new TicketRiskVisitor();
         CustomerImpactVisitor customerImpactVisitor = new CustomerImpactVisitor();
 
-        TicketsReport ticketRiskReport = new TicketsReport(workflow, ticketRiskVisitor, ReportType.TICKET_RISK);
-        TicketsReport customerImpactReport = new TicketsReport(workflow, customerImpactVisitor,
-                ReportType.CUSTOMER_IMPACT);
+        TicketsReport ticketRiskReport = new TicketsReport(ReportType.TICKET_RISK,
+                ticketRiskVisitor, workflow);
+        TicketsReport customerImpactReport = new TicketsReport(ReportType.CUSTOMER_IMPACT,
+                customerImpactVisitor, workflow);
 
         AppStability stability = computeStability(ticketRiskReport, customerImpactReport);
         outputHandler.appStabilityReportOutput(ticketRiskReport, customerImpactReport, stability);
@@ -42,23 +49,32 @@ public class AppStabilityReportCommand extends Command {
         }
     }
 
-    private AppStability computeStability(TicketsReport ticketRiskReport, TicketsReport customerImpactReport) {
+    /**
+     * Computes the stability of the application.
+     * @param ticketRiskReport the TicketRisk report used to determine the app stability.
+     * @param customerImpactReport the ConsumerImpact report used to determine the app stability.
+     * @return the application stability.
+     */
+    private AppStability computeStability(final TicketsReport ticketRiskReport,
+                                          final TicketsReport customerImpactReport) {
+        final int scoreThreshold = 50;
+
         if (ticketRiskReport.getTotalTickets() == 0) {
             return AppStability.STABLE;
         }
 
-        if (ticketRiskReport.getBugText().equals("NEGLIGIBLE") &&
-                ticketRiskReport.getFeatureRequestText().equals("NEGLIGIBLE") &&
-                ticketRiskReport.getUiFeedbackText().equals("NEGLIGIBLE") &&
-                customerImpactReport.getBugScore() < 50 &&
-                customerImpactReport.getFeatureRequestScore() < 50 &&
-                customerImpactReport.getUiFeedbackScore() < 50) {
+        if (ticketRiskReport.getBugText().equals("NEGLIGIBLE")
+                && ticketRiskReport.getFeatureRequestText().equals("NEGLIGIBLE")
+                && ticketRiskReport.getUiFeedbackText().equals("NEGLIGIBLE")
+                && customerImpactReport.getBugScore() < scoreThreshold
+                && customerImpactReport.getFeatureRequestScore() < scoreThreshold
+                && customerImpactReport.getUiFeedbackScore() < scoreThreshold) {
             return AppStability.STABLE;
         }
 
-        if (ticketRiskReport.getBugText().equals("SIGNIFICANT") ||
-                ticketRiskReport.getFeatureRequestText().equals("SIGNIFICANT") ||
-                ticketRiskReport.getUiFeedbackText().equals("SIGNIFICANT")) {
+        if (ticketRiskReport.getBugText().equals("SIGNIFICANT")
+                || ticketRiskReport.getFeatureRequestText().equals("SIGNIFICANT")
+                || ticketRiskReport.getUiFeedbackText().equals("SIGNIFICANT")) {
             return AppStability.UNSTABLE;
         }
 
