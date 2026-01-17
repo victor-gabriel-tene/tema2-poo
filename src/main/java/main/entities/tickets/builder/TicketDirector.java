@@ -3,9 +3,9 @@ package main.entities.tickets.builder;
 import fileio.CommandInput;
 import fileio.ParamInput;
 import main.entities.Workflow;
-import main.entities.tickets.builder.concretebuilders.BugBuilder;
-import main.entities.tickets.builder.concretebuilders.FeatureRequestBuilder;
-import main.entities.tickets.builder.concretebuilders.UIFeedbackBuilder;
+import main.entities.tickets.builder.concrete.BugBuilder;
+import main.entities.tickets.builder.concrete.FeatureRequestBuilder;
+import main.entities.tickets.builder.concrete.UIFeedbackBuilder;
 import main.enums.Priority;
 import main.enums.TicketStatus;
 
